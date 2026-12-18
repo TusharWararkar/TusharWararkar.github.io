@@ -429,6 +429,7 @@ main{overflow-x:clip}
 </dialog>
 
 <script src="assets/theme-switch.js"></script>
+<script src="assets/auto-scroll.js"></script>
 <script src="data/books.js"></script>
 <script>
 (function(){
@@ -636,6 +637,8 @@ main{overflow-x:clip}
     chip("all", "All subjects");
     Object.keys(t).sort(function(a, b){ return t[b] - t[a] || a.localeCompare(b); }).forEach(function(x){ chip(x, x, t[x]); });
   })();
+  /* The chips glide past until a subject is picked. */
+  if (window.AutoScroll) AutoScroll.drift(chips, { stop:function(){ return state.tag !== "all"; } });
 
   var visible = DATA.slice();
   function apply(){
