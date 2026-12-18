@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Reading Room: the books on Tushar Wararkar's shelf, with covers and catalogue cards.">
+<meta name="author" content="Tushar Wararkar">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0F2B47">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Reading Room · Tushar Wararkar">
+<meta property="og:description" content="The books on my shelf, with a catalogue card for each.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2B47'/%3E%3Cpath d='M9 8h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H9zM23 8h-6v16a2 2 0 0 1 2-2h4z' fill='none' stroke='%23F2F5F8' stroke-width='1.6' stroke-linejoin='round'/%3E%3Crect x='5' y='25' width='22' height='3' rx='1' fill='%23E8641B'/%3E%3C/svg%3E">
+<title>The Reading Room · Tushar Wararkar</title>
+<script>
+/* Apply the saved theme before first paint (shared by every page). */
+try{var t=localStorage.getItem("tw-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://openlibrary.org" crossorigin>
+<link rel="preconnect" href="https://covers.openlibrary.org">
+<link rel="preconnect" href="https://www.googleapis.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="assets/harbour.css">
+<link rel="stylesheet" href="assets/theme-switch.css">
+
+<style>
+/* The Reading Room's own styles. Colours, type and the shared pieces are in assets/harbour.css.
+   The books sit on orange warehouse racking; a quay lamp lights the pallet at night. */
+:root{
+  --paper:var(--ground); --paper-2:var(--surface-3); --card:var(--surface);
+  --accent:var(--teal); --brass:var(--orange-ink);
+  --wood:#E8641B; --wood-hi:#F38C4E; --wood-lo:#A8450C;     /* racking beams */
+  --ruled:rgba(60,110,170,.16);
+  --room-glow:rgba(134,199,239,.38);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --wood:#B4521A; --wood-hi:#C86A31; --wood-lo:#6E300C;
+    --ruled:rgba(130,170,220,.12); --room-glow:rgba(255,199,56,.07);
+  }
+}
+:root[data-theme="dark"]{
+  --wood:#B4521A; --wood-hi:#C86A31; --wood-lo:#6E300C;
+  --ruled:rgba(130,170,220,.12); --room-glow:rgba(255,199,56,.07);
+}
+body{
+  background-image:radial-gradient(80% 50% at 85% -5%,var(--room-glow),transparent 65%);
+  background-repeat:no-repeat;
+}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline-color:var(--accent)}
+.wrap{max-width:80rem}
+main{overflow-x:clip}
+
+/* ═════════ HERO ═════════ */
+.hero{padding-block:clamp(2rem,6vw,4.5rem) clamp(1.5rem,4vw,2.5rem)}
+.hero__grid{display:grid;gap:clamp(1.5rem,5vw,3.5rem);grid-template-columns:1fr;align-items:end}
+@media (min-width:860px){.hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,19rem)}}
+.hero__kicker{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
+.hero__kicker i{width:2.2rem;height:2px;background:var(--orange)}
+.hero__kicker .label{color:var(--orange-ink)}
+.hero__title{font-size:clamp(3rem,9vw,6.4rem);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.9}
+.hero__title em{font-style:normal;color:var(--red)}
+.hero__lede{margin-top:1.3rem;max-width:56ch;color:var(--ink-2);font-size:clamp(1rem,1.5vw,1.1rem)}
+.hero__lede strong{color:var(--ink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1.8rem;max-width:34rem}
+.fact{padding:.75rem .9rem .7rem;border-radius:8px;background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--orange);box-shadow:var(--shadow)}
+.fact:nth-child(2){border-top-color:var(--teal)}
+.fact:nth-child(3){border-top-color:var(--red)}
+.fact b{display:block;font-family:var(--f-display);font-weight:800;font-size:clamp(1.9rem,3.8vw,2.5rem);line-height:1;font-variant-numeric:tabular-nums}
+.fact span{display:block;margin-top:.35rem}
+
+/* The quay lamp over a pallet of books. Tap it to switch day and night. */
+.lamp{position:relative;justify-self:center;width:min(100%,clamp(12rem,42vw,17rem));border:0;padding:0;background:none;cursor:pointer}
+.lamp svg{display:block;width:100%;height:auto;overflow:visible}
+.lamp .post{fill:var(--pole)}
+.lamp .head{fill:var(--chassis)}
+.lamp .bulb{fill:#FFE7A8}
+.lamp .halo{fill:rgba(255,226,150,.35)}
+.lamp .beam{fill:url(#beam)}
+.lamp .q{fill:var(--quay-top)} .lamp .q2{fill:var(--quay)}
+.lamp .pallet{fill:var(--floor)}
+.lamp .bk1{fill:var(--c1)} .lamp .bk2{fill:var(--c3)} .lamp .bk3{fill:var(--c5)} .lamp .bk4{fill:var(--c4)} .lamp .bk5{fill:var(--c2)}
+.lamp .pages{fill:#EFE6D4}
+.lamp .tagline{fill:none;stroke:var(--ink-3);stroke-width:1}
+.lamp .tagc{fill:var(--yellow)}
+.lamp .gull{fill:none;stroke:var(--gull);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lamp .gullb{fill:var(--white)}
+.lamp:hover .head{fill:var(--red)}
+.lamp__cap{display:block;text-align:center;margin-top:.5rem;color:var(--ink-3)}
+
+/* ═════════ CONTROLS ═════════ */
+.controls{
+  position:sticky;top:calc(3.6rem + 1px);z-index:20;margin-top:1rem;padding-block:.8rem;border-bottom:1px solid var(--rule);
+  background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.controls__row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .8rem}
+.search{
+  flex:1 1 14rem;display:flex;align-items:center;gap:.5rem;min-width:0;
+  border:1px solid var(--rule-strong);border-radius:6px;padding:.45rem .85rem;background:var(--card);
+}
+.search svg{width:.95rem;height:.95rem;color:var(--ink-3);flex:none}
+.search input{border:0;background:none;outline:none;width:100%;font-size:.95rem;min-width:0}
+.search:focus-within{border-color:var(--accent)}
+.select{
+  border:1px solid var(--rule-strong);border-radius:6px;background:var(--card);
+  padding:.5rem 2rem .5rem .85rem;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.04em;cursor:pointer;
+  appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);
+  background-position:calc(100% - 1.05rem) 52%,calc(100% - .75rem) 52%;background-size:5px 5px;background-repeat:no-repeat;
+}
+.count{margin-left:auto;color:var(--ink-3);white-space:nowrap}
+.chips{display:flex;gap:.4rem;overflow-x:auto;padding:.7rem 0 .1rem;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 2rem),transparent);mask:linear-gradient(90deg,#000 calc(100% - 2rem),transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);cursor:pointer;
+  padding:.3rem .7rem;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);
+  transition:background .18s,color .18s,border-color .18s;
+}
+.chip:hover{border-color:var(--ink-2);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.chip small{opacity:.7;margin-left:.3rem;font-size:.6rem}
+
+/* ═════════ THE STACKS: covers on orange racking beams ═════════ */
+.stacks{
+  --gap:clamp(1rem,3vw,2.25rem);
+  display:grid;gap:clamp(2.25rem,4vw,3rem) var(--gap);
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));
+  padding-block:clamp(2.5rem,5vw,3.5rem) 2rem;
+}
+@media (max-width:420px){.stacks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.stacks{grid-template-columns:repeat(auto-fill,minmax(11rem,1fr))}}
+
+.book{position:relative;display:flex;flex-direction:column;border:0;padding:0;background:none;text-align:left;cursor:pointer;min-width:0}
+.book[hidden]{display:none}
+.cover{position:relative;padding:0 9% 0;perspective:900px}
+.cover__in{
+  position:relative;aspect-ratio:2/3;border-radius:2px 4px 4px 2px;overflow:hidden;background:var(--paper-2);
+  box-shadow:var(--shadow);transform-origin:left bottom;
+  transition:transform .4s cubic-bezier(.2,.7,.3,1),box-shadow .4s ease;
+}
+/* the spine crease and page edge, so a flat image reads as a book */
+.cover__in::before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(255,255,255,.18) 2.5%,rgba(0,0,0,.12) 5%,transparent 9%,transparent 94%,rgba(0,0,0,.1));
+}
+.book:hover .cover__in,.book:focus-visible .cover__in{transform:translateY(-6px) rotateY(-14deg);box-shadow:var(--shadow-hi)}
+.cover__in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;z-index:1}
+.cover__in img.is-loaded{opacity:1}
+/* a racking beam: orange steel with a darker lip and two bolts */
+.ledge{
+  height:11px;margin:0 calc(var(--gap) / -2);border-radius:1px;position:relative;z-index:1;
+  background:
+    radial-gradient(circle at 7px 50%,rgba(0,0,0,.42) 0 1.5px,transparent 2px),
+    radial-gradient(circle at calc(100% - 7px) 50%,rgba(0,0,0,.42) 0 1.5px,transparent 2px),
+    linear-gradient(var(--wood-hi),var(--wood) 55%,var(--wood-lo));
+  box-shadow:0 10px 14px -10px rgba(0,0,0,.6);
+}
+.flag{
+  position:absolute;z-index:3;top:-.35rem;right:14%;width:1.1rem;height:2.1rem;background:var(--red);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+}
+
+/* Fallback: a cloth-bound cover in the book's own colour. */
+.cloth{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
+  padding:16% 12% 12%;color:#F1E0B4;background:var(--c);
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 4px);
+}
+.cloth::after{content:"";position:absolute;inset:7%;border:1px solid rgba(241,224,180,.45);pointer-events:none}
+.cloth__t{font-family:var(--f-display);font-weight:700;font-size:clamp(1rem,2.2vw,1.25rem);line-height:1.05;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.cloth__o{font-size:1.1rem;opacity:.75}
+.cloth__a{font-family:var(--f-mono);font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+
+.catcard{display:flex;flex-direction:column;gap:.15rem;padding:.85rem .15rem 0}
+.catcard__no{color:var(--red);font-size:.6rem;letter-spacing:.12em}
+.catcard__t{font-family:var(--f-display);font-weight:700;font-size:1.12rem;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.catcard__a{font-family:var(--f-mono);font-size:.64rem;color:var(--ink-3);line-height:1.5}
+
+.empty{padding:4rem 0;text-align:center;color:var(--ink-2)}
+.empty b{display:block;font-family:var(--f-display);font-weight:800;font-size:1.7rem;text-transform:uppercase;color:var(--ink);margin-bottom:.4rem}
+.linkish{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+
+/* ═════════ THE INDEX CARD (detail dialog) ═════════ */
+.index{
+  width:min(56rem,calc(100% - 1.5rem));max-height:calc(100dvh - 1.5rem);padding:0;overflow:auto;
+  border:1px solid var(--rule-strong);border-radius:6px;color:var(--ink);
+  background:
+    linear-gradient(var(--red),var(--red)) 0 4.1rem/100% 1.5px no-repeat,
+    repeating-linear-gradient(transparent 0 1.7rem,var(--ruled) 1.7rem calc(1.7rem + 1px)) 0 4.1rem/100% 100% no-repeat,
+    var(--card);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.7);
+}
+.index::before{content:"";display:block;height:6px;background:repeating-linear-gradient(-45deg,var(--haz-1) 0 9px,var(--haz-2) 9px 18px)}
+.index::backdrop{background:rgba(7,18,29,.72);backdrop-filter:blur(3px)}
+.index[open]{animation:rise .32s cubic-bezier(.2,.7,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.index__head{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:calc(4.1rem - 6px);padding:0 clamp(1rem,3vw,1.75rem)}
+.index__no{color:var(--red);letter-spacing:.14em}
+.x{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--rule-strong);background:none;cursor:pointer;display:grid;place-items:center;color:var(--ink-2);flex:none}
+.x:hover{color:var(--red);border-color:var(--red)}
+.x svg{width:1rem;height:1rem}
+.index__in{display:grid;grid-template-columns:1fr;gap:clamp(1rem,3vw,2rem);padding:clamp(1rem,3vw,1.75rem)}
+@media (min-width:720px){.index__in{grid-template-columns:minmax(0,14rem) minmax(0,1fr)}}
+.index__art{display:flex;justify-content:center;align-items:flex-start}
+.index__art .cover{width:min(100%,10rem);padding:0}
+@media (min-width:720px){.index__art .cover{width:100%}}
+.index__body{display:flex;flex-direction:column;gap:.85rem;min-width:0}
+.index__t{font-size:clamp(1.9rem,4.4vw,2.7rem);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.95}
+.index__s{font-style:italic;font-size:1.05rem;color:var(--ink-2);margin-top:-.35rem}
+.dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 1.1rem;margin:0}
+.dl dt,.dl dd{padding:.4rem 0;border-bottom:1px dashed var(--rule-strong);font-family:var(--f-mono);font-size:.7rem;line-height:1.5}
+.dl dt{color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase}
+.dl dd{margin:0;overflow-wrap:anywhere}
+.index__note{font-style:italic;font-size:1.05rem;border-left:3px solid var(--orange);padding-left:.8rem}
+.index__sum{color:var(--ink-2);font-size:.96rem;line-height:1.7;max-width:62ch}
+.index__sum.is-wait{color:var(--ink-3);font-style:italic}
+.index__more{align-self:flex-start;background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:.9rem}
+.index__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.3rem}
+.pager,.links{display:flex;flex-wrap:wrap;gap:.4rem}
+.cbtn{
+  display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--rule-strong);border-radius:5px;background:var(--card);
+  padding:.45rem .85rem;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;color:var(--ink-2);
+  transition:color .18s,border-color .18s;
+}
+.cbtn:hover{color:var(--accent);border-color:var(--accent)}
+.cbtn:disabled{opacity:.45;cursor:default}
+.cbtn svg{width:.85rem;height:.85rem}
+.index__hole{width:1.1rem;height:1.1rem;border-radius:50%;margin:0 auto .9rem;background:var(--paper);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+
+/* ═════════ FOOTER ═════════ */
+.foot{border-top:1px solid var(--rule);margin-top:2rem;padding-block:1.6rem 2.6rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;color:var(--ink-3)}
+.foot a{color:var(--ink-2)}
+.foot a:hover{color:var(--red)}
+</style>
+</head>
+<body>
+<a class="skip" href="#stacks">Skip to the books</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="back" href="index.html#reading" aria-label="Back to Tushar Wararkar's portfolio">
+      <span class="back__box" aria-hidden="true">TW</span>
+      <span class="back__txt"><small>← Back to the portfolio</small><b>Tushar Wararkar</b></span>
+    </a>
+    <span class="bar__mid">Bay 06 · The Reading Room</span>
+    <button class="tswitch" id="themeBtn" type="button" aria-label="Dark mode"></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <div class="hero__grid">
+      <div>
+        <div class="hero__kicker"><i></i><span class="label">Bay 06 · Open stacks</span></div>
+        <h1 class="hero__title">The <em>Reading</em> Room</h1>
+        <p class="hero__lede">
+          The shelf from the other room, catalogued. It started with <strong>history</strong> and never narrowed:
+          memoir, philosophy, a courtroom or two, the occasional thriller. No plan and no list to get through,
+          just whatever looked interesting next. Pull any book out for its card.
+        </p>
+        <div class="facts" id="facts"></div>
+      </div>
+      <button class="lamp" id="lamp" type="button" aria-label="The quay lamp. Switch between day and night">
+        <svg viewBox="0 0 240 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFE3A0" stop-opacity=".62"/>
+              <stop offset="1" stop-color="#FFE3A0" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="haz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" style="fill:var(--haz-1)"/><rect x="6" width="6" height="12" style="fill:var(--haz-2)"/></pattern>
+          </defs>
+          <!-- the light falls on the pallet at night -->
+          <path class="beam n-only" d="M98 42 34 182H222Z"/>
+          <!-- the quay -->
+          <rect class="q" x="0" y="180" width="240" height="12"/>
+          <rect class="q2" x="0" y="192" width="240" height="8"/>
+          <rect x="0" y="190" width="240" height="3" fill="url(#haz)"/>
+          <!-- a bollard -->
+          <rect class="post" x="12" y="166" width="22" height="6" rx="2.5"/>
+          <rect class="post" x="16" y="171" width="14" height="10"/>
+          <!-- the lamp post -->
+          <rect class="post" x="52" y="34" width="7" height="146"/>
+          <rect class="post" x="47" y="172" width="17" height="9" rx="1.5"/>
+          <path class="post" d="M52 44Q52 24 74 24H100V30H74Q59 30 59 44Z"/>
+          <path class="head" d="M88 24H116L111 37H93Z"/>
+          <circle class="halo n-only" cx="102" cy="40" r="9"/>
+          <rect class="bulb" x="95" y="36" width="14" height="4" rx="2"/>
+          <!-- a gull on the arm, by day -->
+          <g class="d-only">
+            <path class="gullb" d="M66 23q6-7 13-2l3-1-1 3H66z"/>
+            <path class="gull" d="M70 21l-3-5M75 21l2-4"/>
+          </g>
+          <!-- a pallet of books, tagged for the shelf -->
+          <rect class="pallet" x="118" y="171" width="96" height="4" rx="1"/>
+          <rect class="pallet" x="122" y="175" width="10" height="5"/><rect class="pallet" x="161" y="175" width="10" height="5"/><rect class="pallet" x="200" y="175" width="10" height="5"/>
+          <rect class="bk1" x="124" y="161" width="84" height="10" rx="1.5"/><rect class="pages" x="204" y="162.5" width="3" height="7"/>
+          <rect class="bk2" x="128" y="151" width="76" height="10" rx="1.5"/><rect class="pages" x="200" y="152.5" width="3" height="7"/>
+          <rect class="bk3" x="121" y="141" width="80" height="10" rx="1.5"/><rect class="pages" x="197" y="142.5" width="3" height="7"/>
+          <rect class="bk4" x="131" y="132" width="64" height="9" rx="1.5"/><rect class="pages" x="191" y="133.4" width="3" height="6"/>
+          <rect class="bk5" x="136" y="124" width="56" height="8" rx="1.5"/>
+          <path class="pages" d="M144 124Q154 116 164 122Q174 116 184 124Z"/>
+          <path class="tagline" d="M124 151l-9 6"/>
+          <rect class="tagc" x="104" y="156" width="14" height="9" rx="1.5" transform="rotate(-12 111 160)"/>
+        </svg>
+        <span class="lamp__cap mono">Tap the lamp</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="wrap">
+      <div class="controls__row">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+          <span class="sr">Search by title, author or subject</span>
+          <input id="q" type="search" placeholder="Title, author or subject" autocomplete="off">
+        </label>
+        <label>
+          <span class="sr">Sort</span>
+          <select class="select" id="sort">
+            <option value="shelf">Shelf order</option>
+            <option value="title">Title A to Z</option>
+            <option value="author">Author A to Z</option>
+          </select>
+        </label>
+        <span class="count mono" id="count" aria-live="polite"></span>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by subject"></div>
+    </div>
+  </div>
+
+  <section class="wrap" aria-label="The books">
+    <div class="stacks" id="stacks"></div>
+    <div class="empty" id="empty" hidden>
+      <b>That shelf is empty.</b>
+      Nothing matches. <button class="linkish" type="button" id="reset">Show every book</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot mono">
+  <span>The Reading Room · <a href="index.html">Tushar Wararkar</a> · <a href="workshop.html">The Workshop</a></span>
+  <span>Covers and descriptions courtesy of <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> and <a href="https://books.google.com" target="_blank" rel="noopener">Google Books</a>.</span>
+</footer>
+
+<dialog class="index" id="card" aria-labelledby="cT">
+  <div class="index__head">
+    <span class="mono index__no" id="cNo"></span>
+    <button class="x" type="button" id="cClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="index__in">
+    <div class="index__art"><div class="cover"><div class="cover__in" id="cCover"></div></div></div>
+    <div class="index__body">
+      <h2 class="index__t" id="cT"></h2>
+      <p class="index__s" id="cS" hidden></p>
+      <dl class="dl" id="cDl"></dl>
+      <p class="index__note" id="cNote" hidden></p>
+      <p class="index__sum" id="cSum"></p>
+      <button class="index__more" type="button" id="cMore" hidden>Read more</button>
+      <div class="index__foot">
+        <div class="pager">
+          <button class="cbtn" type="button" id="cPrev" aria-label="Previous book">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Prev
+          </button>
+          <button class="cbtn" type="button" id="cNext" aria-label="Next book">
+            Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="links" id="cLinks"></div>
+      </div>
+    </div>
+  </div>
+  <div class="index__hole" aria-hidden="true"></div>
+</dialog>
+<script src="assets/theme-switch.js"></script>
+<script src="assets/auto-scroll.js"></script>
+<script src="data/books.js"></script>
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var DATA = (window.BOOKS || []).map(function(b, i){ b.i = i; return b; });
+
+  /* ═══ Theme (shared with the portfolio). The quay lamp is a switch too. ═══ */
+  function isDark(){
+    var t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function flip(){
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("tw-theme", next); } catch(e){}
+  }
+  document.getElementById("themeBtn").addEventListener("click", flip);
+  document.getElementById("lamp").addEventListener("click", flip);
+
+  /* ═══ Helpers ═══ */
+  function pad(n){ return String(n + 1).padStart(3, "0"); }
+  function norm(s){ return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+  function el(tag, cls, text){ var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function stripHtml(h){ return new DOMParser().parseFromString(h || "", "text/html").body.textContent.trim(); }
+  function surname(a){ var p = String(a || "").trim().split(/\s+/); return p[p.length - 1] || ""; }
+  /* How well does a found title/author match ours? */
+  function match(e, title, authors){
+    var sc = 0, want = norm(e.t), got = norm(title);
+    if (got === want) sc += 3; else if (got.indexOf(want) > -1 || want.indexOf(got) > -1) sc += 2;
+    var sn = norm(surname(e.a));
+    if (sn && (authors || []).some(function(a){ return norm(a).indexOf(sn) > -1; })) sc += 3;
+    return sc;
+  }
+
+  /* ═══ Covers: Open Library first, Google Books for the rest. Cached 30 days. ═══ */
+  var CACHE_KEY = "tw-reading-v1", TTL = 30 * 864e5;
+  var cache = {};
+  try { cache = JSON.parse(localStorage.getItem(CACHE_KEY)) || {}; } catch(e){}
+  function saveCache(){ try { localStorage.setItem(CACHE_KEY, JSON.stringify(cache)); } catch(e){} }
+  function ckey(e){ return e.isbn ? "isbn:" + e.isbn : "t:" + norm(e.t) + "|" + norm(e.a); }
+
+  var queue = [], active = 0;
+  function getJSON(url){
+    return new Promise(function(res){ queue.push({ url:url, res:res }); pump(); });
+  }
+  function pump(){
+    if (active >= 3 || !queue.length) return;
+    var job = queue.shift(); active++;
+    fetch(job.url).then(function(r){ return r.ok ? r.json() : null; })
+      .catch(function(){ return null; })
+      .then(function(j){ job.res(j); active--; pump(); });
+    pump();
+  }
+
+  function fromOpenLibrary(e){
+    var url = e.isbn
+      ? "https://openlibrary.org/search.json?isbn=" + encodeURIComponent(e.isbn) + "&limit=1"
+      : "https://openlibrary.org/search.json?title=" + encodeURIComponent(e.t) + (e.a ? "&author=" + encodeURIComponent(surname(e.a)) : "") + "&limit=8";
+    url += "&fields=key,title,author_name,cover_i,first_publish_year,number_of_pages_median,subject";
+    return getJSON(url).then(function(j){
+      var docs = (j && j.docs) || [], best = null, bs = -1;
+      docs.forEach(function(d, i){
+        var sc = match(e, d.title, d.author_name) + (d.cover_i ? 2 : 0) - i * 0.05;
+        if (sc > bs) { bs = sc; best = d; }
+      });
+      if (!best || (!e.isbn && bs < 3)) return null;
+      return {
+        img: best.cover_i ? "https://covers.openlibrary.org/b/id/" + best.cover_i + "-M.jpg" : "",
+        big: best.cover_i ? "https://covers.openlibrary.org/b/id/" + best.cover_i + "-L.jpg" : "",
+        year: best.first_publish_year || "", pages: best.number_of_pages_median || "",
+        ol: "https://openlibrary.org" + best.key
+      };
+    });
+  }
+  function fromGoogle(e){
+    var q = e.isbn ? "isbn:" + e.isbn : "intitle:" + e.t + (e.a ? " inauthor:" + surname(e.a) : "");
+    return getJSON("https://www.googleapis.com/books/v1/volumes?maxResults=6&printType=books&q=" + encodeURIComponent(q)).then(function(j){
+      var items = (j && j.items) || [], best = null, bs = -1;
+      items.forEach(function(it, i){
+        var v = it.volumeInfo || {};
+        var sc = match(e, v.title, v.authors) + (v.imageLinks ? 1 : 0) + (v.description ? 1 : 0) - i * 0.05;
+        if (sc > bs) { bs = sc; best = v; }
+      });
+      if (!best || (!e.isbn && bs < 3)) return null;
+      var th = best.imageLinks && (best.imageLinks.thumbnail || best.imageLinks.smallThumbnail);
+      if (th) th = th.replace(/^http:/, "https:").replace("&edge=curl", "");
+      return {
+        img: th || "", big: th || "",
+        year: (best.publishedDate || "").slice(0, 4), pages: best.pageCount || "",
+        pub: best.publisher || "", desc: stripHtml(best.description),
+        gb: best.infoLink ? best.infoLink.replace(/^http:/, "https:") : ""
+      };
+    });
+  }
+
+  var pending = {};
+  function resolve(e){
+    var k = ckey(e), hit = cache[k];
+    if (hit && Date.now() - hit.at < TTL) return Promise.resolve(hit);
+    if (pending[k]) return pending[k];
+    return (pending[k] = Promise.all([fromOpenLibrary(e), fromGoogle(e)]).then(function(r){
+      var ol = r[0] || {}, gb = r[1] || {};
+      if (!r[0] && !r[1]) return null;
+      var rec = {
+        at: Date.now(),
+        img: ol.img || gb.img || "", big: ol.big || gb.big || "",
+        year: ol.year || gb.year || "", pages: ol.pages || gb.pages || "",
+        pub: gb.pub || "", desc: gb.desc || "", ol: ol.ol || "", gb: gb.gb || ""
+      };
+      cache[k] = rec; saveCache();
+      return rec;
+    }));
+  }
+
+  /* ═══ Covers on the page ═══ */
+  function drawCloth(box, e){
+    box.textContent = "";
+    var c = el("div", "cloth");
+    c.style.setProperty("--c", e.colour || "#4A5A52");
+    c.setAttribute("aria-hidden", "true");
+    c.appendChild(el("span", "cloth__t", e.t));
+    c.appendChild(el("span", "cloth__o", "❦"));
+    c.appendChild(el("span", "cloth__a", e.a || ""));
+    box.appendChild(c);
+  }
+  function putImage(box, src, fallback){
+    if (!src) return;
+    var img = new Image();
+    img.alt = ""; img.decoding = "async";
+    img.onload = function(){
+      /* Open Library sends a 1px image when it has no cover. */
+      if (img.naturalWidth < 20) { img.remove(); if (fallback) putImage(box, fallback); return; }
+      img.classList.add("is-loaded");
+    };
+    img.onerror = function(){ img.remove(); if (fallback) putImage(box, fallback); };
+    img.src = src;
+    box.appendChild(img);
+  }
+  function fillCover(box, e, big){
+    drawCloth(box, e);
+    if (e.img) { putImage(box, e.img); return; }
+    resolve(e).then(function(rec){
+      if (!rec || box.dataset.i !== String(e.i)) return;
+      putImage(box, big ? (rec.big || rec.img) : rec.img, big ? rec.img : "");
+    });
+  }
+
+  /* ═══ The stacks ═══ */
+  var stacks = document.getElementById("stacks");
+  DATA.forEach(function(e){
+    var b = el("button", "book");
+    b.type = "button"; b.dataset.i = e.i;
+    b.setAttribute("aria-label", e.t + (e.a ? " by " + e.a : "") + ". Open catalogue card.");
+    var cover = el("div", "cover"), inner = el("div", "cover__in");
+    inner.dataset.i = e.i;
+    cover.appendChild(inner);
+    if (e.fav) cover.appendChild(el("span", "flag"));
+    b.appendChild(cover);
+    b.appendChild(el("div", "ledge"));
+    var cc = el("div", "catcard");
+    cc.appendChild(el("span", "mono catcard__no", "CAT. " + pad(e.i) + (e.tag ? " · " + e.tag.toUpperCase() : "")));
+    cc.appendChild(el("span", "catcard__t", e.t));
+    if (e.a) cc.appendChild(el("span", "catcard__a", e.a));
+    b.appendChild(cc);
+    b.addEventListener("click", function(){ openCard(e.i); });
+    e.node = b; e.box = inner;
+    drawCloth(inner, e);
+    stacks.appendChild(b);
+  });
+  function load(e){ if (e.loaded) return; e.loaded = true; fillCover(e.box, e, false); }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(list){
+      list.forEach(function(x){ if (x.isIntersecting) { io.unobserve(x.target); load(DATA[+x.target.dataset.i]); } });
+    }, { rootMargin:"600px 0px" });
+    DATA.forEach(function(e){ io.observe(e.node); });
+  } else DATA.forEach(load);
+
+  /* ═══ Facts ═══ */
+  (function(){
+    var subj = {}, auth = {};
+    DATA.forEach(function(e){ if (e.tag) subj[e.tag] = 1; if (e.a) auth[e.a] = 1; });
+    var facts = document.getElementById("facts");
+    [[DATA.length, DATA.length === 1 ? "Book" : "Books"],
+     [Object.keys(subj).length, "Subjects"],
+     [Object.keys(auth).length, "Authors"]].forEach(function(f){
+      var d = el("div", "fact"); d.appendChild(el("b", "", String(f[0]))); d.appendChild(el("span", "label", f[1])); facts.appendChild(d);
+    });
+  })();
+
+  /* ═══ Filter, search, sort ═══ */
+  var state = { tag:"all", q:"", sort:"shelf" };
+  var chips = document.getElementById("chips");
+  function chip(val, text, n){
+    var c = el("button", "chip", text);
+    c.type = "button"; c.dataset.val = val;
+    if (n != null) c.appendChild(el("small", "", String(n)));
+    c.addEventListener("click", function(){ state.tag = (state.tag === val && val !== "all") ? "all" : val; apply(); });
+    chips.appendChild(c);
+  }
+  (function(){
+    var t = {};
+    DATA.forEach(function(e){ if (e.tag) t[e.tag] = (t[e.tag] || 0) + 1; });
+    chip("all", "All subjects");
+    Object.keys(t).sort(function(a, b){ return t[b] - t[a] || a.localeCompare(b); }).forEach(function(x){ chip(x, x, t[x]); });
+  })();
+  /* The chips glide past until a subject is picked. */
+  if (window.AutoScroll) AutoScroll.drift(chips, { stop:function(){ return state.tag !== "all"; } });
+
+  var visible = DATA.slice();
+  function apply(){
+    var q = norm(state.q);
+    visible = DATA.filter(function(e){
+      if (state.tag !== "all" && e.tag !== state.tag) return false;
+      if (q && norm([e.t, e.sub, e.a, e.tag, e.note].join(" ")).indexOf(q) < 0) return false;
+      return true;
+    });
+    var sorted = DATA.slice();
+    if (state.sort === "title")  sorted.sort(function(a, b){ return norm(a.t).replace(/^the /, "").localeCompare(norm(b.t).replace(/^the /, "")); });
+    if (state.sort === "author") sorted.sort(function(a, b){ return norm(surname(a.a)).localeCompare(norm(surname(b.a))) || a.i - b.i; });
+    visible.sort(function(a, b){ return sorted.indexOf(a) - sorted.indexOf(b); });
+    sorted.forEach(function(e){ stacks.appendChild(e.node); e.node.hidden = visible.indexOf(e) < 0; });
+    Array.prototype.forEach.call(chips.querySelectorAll(".chip"), function(c){
+      c.setAttribute("aria-pressed", String(state.tag === c.dataset.val));
+    });
+    document.getElementById("count").textContent = visible.length === DATA.length
+      ? DATA.length + " books" : visible.length + " of " + DATA.length;
+    document.getElementById("empty").hidden = visible.length > 0;
+  }
+  document.getElementById("q").addEventListener("input", function(ev){ state.q = ev.target.value; apply(); });
+  document.getElementById("sort").addEventListener("change", function(ev){ state.sort = ev.target.value; apply(); });
+  document.getElementById("reset").addEventListener("click", function(){
+    state.tag = "all"; state.q = ""; document.getElementById("q").value = ""; apply();
+  });
+  apply();
+
+  /* ═══ The index card ═══ */
+  var dlg = document.getElementById("card"), cur = null;
+  function row(dl, k, v){ if (!v) return null; var dt = el("dt", "", k), dd = el("dd", "", String(v)); dl.appendChild(dt); dl.appendChild(dd); return dd; }
+  function linkBtn(box, href, text){ var a = el("a", "cbtn", text); a.href = href; a.target = "_blank"; a.rel = "noopener"; box.appendChild(a); }
+  function openCard(i){
+    var e = DATA[i]; cur = i;
+    document.getElementById("cNo").textContent = "CAT. " + pad(e.i) + (e.tag ? " · " + e.tag.toUpperCase() : "");
+    document.getElementById("cT").textContent = e.t;
+    var s = document.getElementById("cS"); s.hidden = !e.sub; s.textContent = e.sub || "";
+    var note = document.getElementById("cNote"); note.hidden = !e.note; note.textContent = e.note || "";
+    var dl = document.getElementById("cDl"); dl.textContent = "";
+    row(dl, "Author", e.a);
+    row(dl, "Subject", e.tag);
+    var sum = document.getElementById("cSum"), more = document.getElementById("cMore"), links = document.getElementById("cLinks");
+    sum.textContent = "Looking it up in the catalogue…"; sum.classList.add("is-wait");
+    more.hidden = true; links.textContent = "";
+    var box = document.getElementById("cCover"); box.dataset.i = e.i;
+    fillCover(box, e, true);
+
+    resolve(e).then(function(rec){
+      if (cur !== i) return;
+      if (rec) {
+        row(dl, "First published", rec.year);
+        row(dl, "Pages", rec.pages);
+        row(dl, "Publisher", rec.pub);
+        if (rec.ol) linkBtn(links, rec.ol, "Open Library ↗");
+        if (rec.gb) linkBtn(links, rec.gb, "Google Books ↗");
+      }
+      if (rec && rec.desc) {
+        sum.classList.remove("is-wait");
+        var full = rec.desc, cut = full.length > 420 ? full.slice(0, 400).replace(/\s+\S*$/, "") + "…" : full;
+        sum.textContent = cut;
+        if (cut !== full) {
+          more.hidden = false;
+          more.onclick = function(){ sum.textContent = full; more.hidden = true; };
+        }
+      } else sum.textContent = "No description in the catalogue for this one yet.";
+    });
+
+    var pos = visible.indexOf(e);
+    document.getElementById("cPrev").disabled = pos <= 0;
+    document.getElementById("cNext").disabled = pos < 0 || pos >= visible.length - 1;
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
+    if (history.replaceState) history.replaceState(null, "", "#no-" + pad(e.i));
+  }
+  function step(d){ var nx = visible[visible.indexOf(DATA[cur]) + d]; if (nx) openCard(nx.i); }
+  document.getElementById("cPrev").addEventListener("click", function(){ step(-1); });
+  document.getElementById("cNext").addEventListener("click", function(){ step(1); });
+  document.getElementById("cClose").addEventListener("click", function(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); });
+  dlg.addEventListener("click", function(ev){ if (ev.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", function(ev){
+    if (ev.key === "ArrowLeft") step(-1);
+    if (ev.key === "ArrowRight") step(1);
+  });
+  dlg.addEventListener("close", function(){
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    var e = DATA[cur];
+    if (e && e.node && !e.node.hidden) e.node.focus({ preventScroll:true });
+  });
+
+  /* Arriving from a spine on the portfolio shelf: library.html#no-003 */
+  var m = /^#no-(\d+)$/.exec(location.hash);
+  if (m && DATA[+m[1] - 1]) {
+    var target = DATA[+m[1] - 1];
+    target.node.scrollIntoView({ block:"center" });
+    openCard(target.i);
+  }
+})();
+</script>
+</body>
+</html>

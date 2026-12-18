@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Know Your Chemical</title>
+<meta name="description" content="Know Your Chemical — explore the periodic table and common chemicals: structures, CAS numbers, properties and hazard info." />
+<meta name="theme-color" content="#EEF3F9" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Know Your Chemical" />
+<meta name="mobile-web-app-capable" content="yes" />
+</head>
+<body>
+  <div class="app-bg"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner glass" style="padding:10px 14px; border-radius: 22px;">
+      <div class="brand">
+        <div class="brand-mark">🧪</div>
+        <div class="brand-text">
+          <h1>Know Your Chemical</h1>
+          <span id="topbarSubtitle">Elements &amp; compounds, explained</span>
+        </div>
+      </div>
+      <button class="topbar-action glass-strong" id="favNavBtn" aria-label="Favorites">❤️</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <nav class="tabbar glass-strong">
+    <button class="tab" data-route="home">
+      <span class="tab-icon">⚛️</span>
+      <span class="tab-label">Home</span>
+    </button>
+    <button class="tab" data-route="periodic">
+      <span class="tab-icon">🧫</span>
+      <span class="tab-label">Elements</span>
+    </button>
+    <button class="tab" data-route="chemicals">
+      <span class="tab-icon">🧬</span>
+      <span class="tab-label">Chemicals</span>
+    </button>
+    <button class="tab" data-route="favorites">
+      <span class="tab-icon">⭐</span>
+      <span class="tab-label">Saved</span>
+    </button>
+    <button class="tab" data-route="about">
+      <span class="tab-icon">👤</span>
+      <span class="tab-label">About</span>
+    </button>
+  </nav>
+
+  <script src="js/data/elements.js?v=3"></script>
+  <script src="js/data/chemicals.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+  <script src="js/views/home.js?v=3"></script>
+  <script src="js/views/periodic.js?v=3"></script>
+  <script src="js/views/element.js?v=3"></script>
+  <script src="js/views/chemicals.js?v=3"></script>
+  <script src="js/views/chemical.js?v=3"></script>
+  <script src="js/views/favorites.js?v=3"></script>
+  <script src="js/views/about.js?v=3"></script>
+  <script src="js/boot.js?v=3"></script>
+</body>
+</html>
