@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Workshop: side projects by Tushar Wararkar, built outside procurement. Know Your Chemical and Spendly.">
+<meta name="author" content="Tushar Wararkar">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Workshop · Tushar Wararkar">
+<meta property="og:description" content="Side projects, built after hours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E6A4E'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23EEF1ED'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5.2' fill='none' stroke='%23EEF1ED' stroke-width='1.6' transform='rotate(-24 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5.2' fill='none' stroke='%23EEF1ED' stroke-width='1.6' transform='rotate(46 16 16)'/%3E%3C/svg%3E">
+<title>The Workshop · Tushar Wararkar</title>
+<script>
+/* Apply the saved theme before first paint (shared with watchlist.html). */
+try{var t=localStorage.getItem("tw-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
+/* Motion is on unless the visitor asked for less (or ?still=1). */
+try{if(!/[?&]still=1/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion")}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/theme-switch.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+/* ═════════════════════════════════════════════════════════════
+   REAGENT: chemistry as the visual language, procurement as the
+   substance. Light (lab bench) is default; dark is the same bench
+   at night. Every token defined in both.
+   ═════════════════════════════════════════════════════════════ */
+:root{
+  --ground:#EEF1ED;
+  --surface:#FFFFFF;
+  --surface-2:#F5F7F4;
+  --surface-3:#E8EDE7;
+  --ink:#0E140F;
+  --ink-2:#4C584F;
+  --ink-3:#7B877E;
+  --rule:#D6DCD5;
+  --rule-strong:#B4BDB3;
+  --accent:#0E6A4E;          /* viridian, the primary reagent */
+  --accent-hi:#0A5340;
+  --accent-2:#A8450F;        /* copper, energy and heat (5.24:1 on --ground) */
+  --accent-3:#1F5F93;        /* cupric blue, data and analysis */
+  --doodle:rgba(14,20,15,.22);
+  --glow:rgba(14,106,78,.10);
+  --glow-2:rgba(168,69,15,.10);
+  --shadow:0 1px 0 rgba(14,20,15,.03), 0 20px 46px -30px rgba(14,20,15,.45);
+
+  --f-display:"Chakra Petch","Bahnschrift","Arial Narrow",system-ui,sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+
+  --step:clamp(4rem,8vw,7rem);
+  --pad:clamp(1.15rem,4vw,2.5rem);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#080D0A;
+    --surface:#0F1613;
+    --surface-2:#151E19;
+    --surface-3:#1B2721;
+    --ink:#E6EDE8;
+    --ink-2:#93A29A;
+    --ink-3:#66766D;
+    --rule:#1B2721;
+    --rule-strong:#2B3B33;
+    --accent:#45D6A0;
+    --accent-hi:#79E8BE;
+    --accent-2:#FF8A4C;
+    --accent-3:#6BB6F0;
+    --doodle:rgba(230,237,232,.18);
+    --glow:rgba(69,214,160,.13);
+    --glow-2:rgba(255,138,76,.12);
+    --shadow:0 1px 0 rgba(255,255,255,.03), 0 24px 56px -32px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#080D0A;
+  --surface:#0F1613;
+  --surface-2:#151E19;
+  --surface-3:#1B2721;
+  --ink:#E6EDE8;
+  --ink-2:#93A29A;
+  --ink-3:#66766D;
+  --rule:#1B2721;
+  --rule-strong:#2B3B33;
+  --accent:#45D6A0;
+  --accent-hi:#79E8BE;
+  --accent-2:#FF8A4C;
+  --accent-3:#6BB6F0;
+  --doodle:rgba(230,237,232,.18);
+  --glow:rgba(69,214,160,.13);
+  --glow-2:rgba(255,138,76,.12);
+  --shadow:0 1px 0 rgba(255,255,255,.03), 0 24px 56px -32px rgba(0,0,0,.9);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{
+  position:relative;
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--f-body);font-size:1rem;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-family:var(--f-display);font-weight:700;line-height:1.03}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+.mono{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.label{font-family:var(--f-mono);font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+:root[data-still] *,:root[data-still] *::before,:root[data-still] *::after{animation:none!important;transition:none!important}
+html{scroll-behavior:smooth}
+
+
+:root{--ease-out:cubic-bezier(.16,1,.3,1)}
+.skip{position:absolute;left:-999px;top:.5rem;z-index:99;background:var(--ink);color:var(--ground);padding:.5rem .8rem;border-radius:3px}
+.skip:focus{left:.5rem}
+.wrap{max-width:80rem;margin:0 auto;padding-inline:var(--pad)}
+.bar{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--ground) 90%,transparent);backdrop-filter:blur(10px)}
+.bar__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.75rem}
+.back{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.04em;color:var(--ink-2)}
+.back svg{width:1rem;height:1rem;transition:translate .2s ease}
+.back:hover{color:var(--accent)}
+.back:hover svg{translate:-3px 0}
+.bar__mid{font-family:var(--f-display);font-weight:600;color:var(--ink-2);display:none}
+@media (min-width:640px){.bar__mid{display:block}}
+.hero{display:grid;gap:2rem;align-items:center;padding-block:clamp(2.5rem,7vw,5rem) clamp(2rem,5vw,3.5rem)}
+@media (min-width:800px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:4rem}}
+.hero__title{font-size:clamp(2.9rem,8vw,6rem);letter-spacing:-.03em;line-height:1;margin:.9rem 0 1.3rem}
+.hero__title em{font-style:normal;color:var(--accent)}
+.hero__lede{color:var(--ink-2);font-size:1.05rem;max-width:54ch}
+.board{display:block;width:100%;max-width:25rem;height:auto;margin-inline:auto;filter:drop-shadow(0 18px 20px rgba(0,0,0,.22))}
+.benches{display:flex;flex-direction:column;gap:clamp(1.1rem,2.5vw,1.6rem);padding-bottom:clamp(2.5rem,6vw,4.5rem)}
+.build{scroll-margin-top:5rem}
+.foot{border-top:1px solid var(--rule);padding-block:1.6rem 2.6rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;color:var(--ink-3)}
+.foot a{color:var(--ink-2)}
+.foot a:hover{color:var(--accent)}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;font-family:var(--f-mono);font-size:.73rem;letter-spacing:.05em;
+  padding:.62rem 1rem;border-radius:2px;text-decoration:none;
+  border:1px solid var(--rule-strong);color:var(--ink);background:var(--surface);
+  transition:border-color .18s ease,color .18s ease,box-shadow .18s ease,translate .18s ease;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--glow);translate:0 -1px}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:500}
+.btn--primary:hover{background:var(--accent-hi);border-color:var(--accent-hi);color:var(--surface)}
+.btn svg{width:.9rem;height:.9rem;flex:none}
+.card__stack{margin-top:auto;padding-top:.8rem;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:.28rem}
+.tag{font-family:var(--f-mono);font-size:.64rem;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--rule);padding:.15rem .45rem;border-radius:2px}
+
+/* ═════════ BUILT AFTER HOURS ═════════ */
+.builds{margin-top:clamp(3rem,7vw,5rem);display:flex;flex-direction:column;gap:clamp(1.1rem,2.5vw,1.6rem);scroll-margin-top:5rem}
+.builds__head{display:flex;flex-direction:column;gap:.6rem;max-width:60ch;margin-bottom:.4rem}
+.builds__title{font-size:clamp(1.45rem,3.4vw,2.2rem);letter-spacing:-.02em;line-height:1.08}
+.builds__lede{color:var(--ink-2);font-size:.9375rem;line-height:1.65}
+.build{
+  position:relative;display:grid;grid-template-columns:1fr;overflow:hidden;
+  border:1px solid var(--rule);border-radius:28px;background:var(--surface);box-shadow:var(--shadow);
+}
+@media (min-width:900px){
+  .build{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:27rem}
+  .build--spendly{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}
+}
+.build__copy{display:flex;flex-direction:column;gap:.85rem;padding:clamp(1.5rem,4vw,2.6rem);min-width:0}
+.build__kind{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2)}
+.build__name{font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.025em;line-height:1}
+.build__desc{color:var(--ink-2);font-size:.93rem;line-height:1.65;max-width:52ch}
+.build__desc strong{color:var(--ink);font-weight:500}
+.build__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;max-width:26rem;margin-top:.2rem}
+.build__facts li{display:flex;flex-direction:column;gap:.1rem;padding:.6rem .7rem;border-radius:14px;background:var(--surface-2);border:1px solid var(--rule)}
+.build__facts b{font-family:var(--f-display);font-weight:700;font-size:1.25rem;line-height:1.1;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.build__facts span{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.06em;color:var(--ink-3)}
+.build__cta{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:.3rem}
+.build__cta .btn{border-radius:999px;padding:.7rem 1.15rem}
+.build__size{font-size:.62rem;opacity:.75;padding-left:.45rem;margin-left:.1rem;border-left:1px solid currentColor}
+.build__note{color:var(--ink-3);font-size:.62rem;line-height:1.5}
+.build .card__stack{margin-top:auto}
+
+.build__stage{
+  position:relative;display:block;min-height:22rem;overflow:hidden;text-decoration:none;
+  background:
+    radial-gradient(70% 60% at 30% 20%,rgba(140,230,200,.55),transparent 70%),
+    radial-gradient(60% 60% at 80% 80%,rgba(190,170,255,.5),transparent 70%),
+    linear-gradient(160deg,#EAF7F2,#EEEAFB);
+}
+.build--spendly .build__stage{
+  background:
+    radial-gradient(70% 70% at 20% 10%,rgba(255,200,120,.45),transparent 70%),
+    radial-gradient(60% 60% at 90% 90%,rgba(255,170,150,.35),transparent 70%),
+    linear-gradient(160deg,#FFF8EC,#FCEFE6);
+}
+:root[data-theme="dark"] .build__stage{filter:saturate(.9) brightness(.82)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .build__stage{filter:saturate(.9) brightness(.82)}}
+.phone{
+  position:absolute;width:clamp(8.5rem,34%,11.5rem);aspect-ratio:780/1688;padding:6px;border-radius:30px;
+  background:#101412;box-shadow:0 2px 0 rgba(255,255,255,.08) inset,0 30px 60px -24px rgba(10,20,30,.55),0 10px 20px -12px rgba(10,20,30,.35);
+  transition:transform .9s var(--ease-out);
+}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:24px}
+.phone--front{left:50%;top:12%;transform:translateX(-14%) rotate(2deg)}
+.phone--back{left:50%;top:20%;transform:translateX(-96%) rotate(-6deg) scale(.92);opacity:.95}
+.build__stage:hover .phone--front{transform:translateX(-10%) translateY(-10px) rotate(0deg)}
+.build__stage:hover .phone--back{transform:translateX(-104%) translateY(-4px) rotate(-8deg) scale(.92)}
+.build__stage--wide{display:grid;place-items:center;padding:clamp(1.2rem,3vw,2.2rem)}
+.build__shot{
+  display:block;width:100%;height:auto;border-radius:20px;
+  box-shadow:0 30px 60px -28px rgba(60,40,20,.45),0 8px 18px -10px rgba(60,40,20,.25);
+  transition:transform .9s var(--ease-out);
+}
+.build:hover .build__shot{transform:translateY(-6px) scale(1.015)}
+@media (max-width:899px){
+  .build__stage{min-height:auto;aspect-ratio:4/3.3}
+  .build--kyc .build__stage{order:-1}
+  .build--spendly .build__stage{order:-1;aspect-ratio:auto}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the projects</a>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="back" href="index.html#builds">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      Tushar Wararkar
+    </a>
+    <span class="bar__mid">The Workshop</span>
+    <button class="tswitch" id="themeBtn" type="button" aria-label="Dark mode"></button>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="label">Side projects · built after hours</p>
+      <h1 class="hero__title">The <em>Workshop</em></h1>
+      <p class="hero__lede">Away from procurement, I like building the things I wish I had: one for the chemistry I trained in, one for the money I spend. Both designed and built end to end.</p>
+    </div>
+    <svg class="board" viewBox="0 0 200 132" aria-hidden="true">
+  <defs><pattern id="pegs" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.1" fill="rgba(58,36,16,.45)"/></pattern></defs>
+  <rect x="2" y="2" width="196" height="128" rx="4" fill="#7A5232"/><rect x="8" y="8" width="184" height="116" rx="2" fill="#D2AE7C"/><rect x="8" y="8" width="184" height="116" fill="url(#pegs)"/>
+  <g class="tool"><rect x="33" y="38" width="8" height="66" rx="3.5" fill="#A8450F"/><path d="M18 24h30q9 0 11 10H46v6H28v-6H18z" fill="#4C584F"/></g>
+  <g class="tool"><rect x="75" y="22" width="12" height="34" rx="5" fill="#0E6A4E"/><path d="M79 56h4v42l-2 6-2-6z" fill="#7B877E"/></g>
+  <g class="tool" fill="#5E6A72"><path d="M107 20a12 12 0 0 1 4 22v46a12 12 0 1 1-8 0V42a12 12 0 0 1-4-22v12l4 4h0l4-4z"/></g>
+  <g class="tool"><rect x="134" y="24" width="28" height="80" rx="5" fill="#101412"/><rect x="137" y="30" width="22" height="66" rx="2" fill="#8FE3C7"/><path d="M144 46l-4 5 4 5M152 46l4 5-4 5" fill="none" stroke="#0E4F3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 70h16M140 77h11" stroke="#0E4F3B" stroke-width="2" stroke-linecap="round"/></g>
+  <g class="tool"><path d="M172 22h12v82h-12z" fill="#F6C544"/><path d="M172 32h5M172 42h7M172 52h5M172 62h7M172 72h5M172 82h7M172 92h5" stroke="#3A2A14" stroke-width="1.3"/></g>
+  <g fill="#3A2A14"><circle cx="37" cy="20" r="1.8"/><circle cx="81" cy="19" r="1.8"/><circle cx="107" cy="17" r="1.8"/><circle cx="148" cy="20" r="1.8"/><circle cx="178" cy="18" r="1.8"/></g>
+</svg>
+  </section>
+
+  <!-- To add a project: copy one <article class="build"> block and change its text, link and picture. -->
+  <section class="wrap benches" id="main" aria-label="Projects">
+        <article class="build build--kyc" id="kyc">
+          <div class="build__copy">
+            <span class="build__kind">Web app · works on any phone</span>
+            <h2 class="build__name">Know Your Chemical</h2>
+            <p class="build__desc">A pocket reference for chemistry: an interactive periodic table of every element and a library of everyday compounds, each with its structure, CAS number, physical properties and <strong>GHS hazard class</strong>. Compound data comes from NIH PubChem.</p>
+            <ul class="build__facts">
+              <li><b>118</b><span>elements</span></li>
+              <li><b>92</b><span>compounds</span></li>
+              <li><b>GHS</b><span>hazard info</span></li>
+            </ul>
+            <div class="build__cta">
+              <a class="btn btn--primary" href="projects/kyc/" target="_blank" rel="noopener">Open the app <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="card__stack"><span class="tag">HTML · CSS · JavaScript</span><span class="tag">PubChem data</span><span class="tag">Saved favourites</span></div>
+          </div>
+          <a class="build__stage" href="projects/kyc/" target="_blank" rel="noopener" aria-label="Open Know Your Chemical">
+            <span class="phone phone--back"><img src="assets/projects/kyc-periodic.jpg" alt="" width="780" height="1688" decoding="async"></span>
+            <span class="phone phone--front"><img src="assets/projects/kyc-home.jpg" alt="Know Your Chemical home screen" width="780" height="1688" decoding="async"></span>
+          </a>
+        </article>
+
+        <article class="build build--spendly" id="spendly">
+          <div class="build__copy">
+            <span class="build__kind">Android app · Flutter</span>
+            <h2 class="build__name">Spendly</h2>
+            <p class="build__desc">A calm, offline expense tracker. Log income and spending in a couple of taps, keep bank, card and investment accounts apart, set <strong>monthly budgets with overspend alerts</strong>, and see where it all went in category and daily-trend charts. Everything stays on the phone; export to CSV any time.</p>
+            <ul class="build__facts">
+              <li><b>Offline</b><span>on-device data</span></li>
+              <li><b>Budgets</b><span>&amp; alerts</span></li>
+              <li><b>CSV</b><span>export</span></li>
+            </ul>
+            <div class="build__cta">
+              <a class="btn btn--primary" href="https://github.com/TusharWararkar/TusharWararkar.github.io/releases/download/spendly-v1.0.0/Spendly-v1.0.0.apk">Download APK <span class="build__size">54 MB</span></a>
+              <span class="build__note mono">Android only · allow installs from your browser when asked</span>
+            </div>
+            <div class="card__stack"><span class="tag">Flutter</span><span class="tag">Riverpod</span><span class="tag">SQLite</span><span class="tag">fl_chart</span></div>
+          </div>
+          <div class="build__stage build__stage--wide">
+            <img class="build__shot" src="assets/projects/spendly.jpg" alt="Spendly: home, transactions and stats screens" width="1600" height="1038" decoding="async">
+          </div>
+        </article>
+  </section>
+</main>
+
+<footer class="wrap foot mono">
+  <span>The Workshop · <a href="index.html">Tushar Wararkar</a> · <a href="library.html">The Reading Room</a> · <a href="watchlist.html">The Screening Room</a></span>
+</footer>
+
+<script src="assets/theme-switch.js"></script>
+<script>
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var r = document.documentElement, t = r.getAttribute("data-theme");
+  var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  var next = dark ? "light" : "dark";
+  r.setAttribute("data-theme", next);
+  try { localStorage.setItem("tw-theme", next); } catch(e){}
+});
+</script>
+</body>
+</html>
