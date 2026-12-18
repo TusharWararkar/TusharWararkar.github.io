@@ -1,8 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════════
    AUTO-SCROLL: sideways rows that move by themselves.
-   Shared by all three pages. Load it before the page's own script.
+   Shared by every page. Load it before the page's own script.
 
-     AutoScroll.steps(row, { every:3200 })   one item at a time (shelves)
+     AutoScroll.steps(row, { every:3200 })   one item at a time
      AutoScroll.drift(row, { speed:26 })     slow, steady glide (chips)
      AutoScroll.watch(row)                   only tells you when to hold off
 
@@ -23,7 +23,7 @@ window.AutoScroll = (function () {
   document.addEventListener("keydown", function () { keys = true; }, true);
   document.addEventListener("pointerdown", function () { keys = false; }, true);
 
-  /* also: other elements that count as using the row (a shelf's arrows) */
+  /* also: other elements that count as using the row (a row's arrow buttons) */
   function watch(row, also) {
     var over = 0, touching = false, until = 0, seen = !("IntersectionObserver" in window);
     function rest() { until = Date.now() + REST; }

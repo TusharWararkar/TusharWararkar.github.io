@@ -2,7 +2,7 @@
    THEME SWITCH: a sun over drifting clouds by day, a cratered moon among
    twinkling stars by night. Soft halo rings radiate from the knob. The
    knob rolls across on a spring, squishes as it lands and lets off a few
-   bubbles. Shared by index, library and watchlist.
+   bubbles. Shared by index, library and workshop.
    Markup: <button class="tswitch" id="themeBtn" type="button"></button>
    (assets/theme-switch.js fills it in and keeps aria-checked in step).
    Everything is sized in em, so font-size scales the whole switch.

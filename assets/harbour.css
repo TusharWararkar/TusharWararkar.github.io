@@ -1,0 +1,218 @@
+/* ═══════════════════════════════════════════════════════════════════
+   HARBOUR: the shared look of every page (index, library, workshop).
+   Colours for day and night, type, the basics, and the pieces more than
+   one page uses: buttons, tags and the shipping-container strip.
+   Change a colour here and every page follows.
+   ═══════════════════════════════════════════════════════════════════ */
+/* Chemical procurement as a working port: ships, cranes, containers and
+   trucks. Light is the harbour by day; dark is the same port at night
+   with its lights on. Every token is defined in both. The --sky, --sea,
+   --crane... tokens paint the port scene on the home page. */
+:root{
+  --ground:#F2F5F8;
+  --surface:#FFFFFF;
+  --surface-2:#F6F8FB;
+  --surface-3:#E6ECF2;
+  --ink:#0B1A2A;
+  --ink-2:#3D5065;
+  --ink-3:#586B80;
+  --rule:#D7E0E9;
+  --rule-strong:#B3C1CF;
+  --red:#C81E32;            /* container red, the accent */
+  --red-hi:#A3172A;
+  --on-red:#FFFFFF;
+  --orange:#E8641B;         /* safety orange */
+  --orange-ink:#B0490C;
+  --yellow:#F2B705;         /* crane yellow */
+  --teal:#0B7A84;
+  --navy:#0F2B47;
+  --glow:rgba(200,30,50,.12);
+  --hl:rgba(242,183,5,.42);
+  --grid:rgba(15,43,71,.045);
+  --shadow:0 1px 0 rgba(11,26,42,.04),0 18px 40px -26px rgba(11,26,42,.45);
+  --shadow-hi:0 2px 0 rgba(11,26,42,.04),0 30px 60px -30px rgba(11,26,42,.55);
+  --chip-bg:rgba(255,255,255,.72);
+  --chip-line:rgba(11,26,42,.12);
+  --btn-bg:rgba(255,255,255,.78);
+  --btn-line:rgba(11,26,42,.2);
+  --panel:#0D1B2A;
+  --panel-2:#14273B;
+  --panel-ink:#E8EEF5;
+  --panel-ink-2:#9FB2C6;
+  --hold-1:#E3E9EF;
+  --hold-2:#CDD6DF;
+  --floor:#8B6B4C;
+  --haz-1:#F2B705;
+  --haz-2:#1B232C;
+
+  /* the scene, by day */
+  --sky-top:#86C7EF; --sky-mid:#C4E5F9; --sky-low:#EAF6FD;
+  --sea-1:#3A8CC4; --sea-2:#1A5D93; --wave:rgba(255,255,255,.55);
+  --far:#9DB6CB; --far-2:#BCCFDF;
+  --quay:#AEB9C5; --quay-2:#8D9AA8; --quay-top:#D3DBE3; --lane:#FFFFFF;
+  --crane:#F2B705; --crane-2:#D29A00; --crane-3:#8C6600;
+  --hull:#173A5E; --boot:#C81E32; --white:#F4F7FA; --win:#5E7C99; --glass:#CFE7F6;
+  --plant:#EEF2F6; --plant-2:#C3CFDA; --roof:#7F95AA; --roof-2:#61778C; --door:#2C3A48; --roller:#9AA9B8; --sign:#C81E32;
+  --truck:#C81E32; --truck-2:#9E1426; --chassis:#27313C; --tyre:#1A2027; --hub:#C3CDD6; --light:#FFE9A8;
+  --c1:#C81E32; --c2:#0E8A94; --c3:#1F4E79; --c4:#E8641B; --c5:#2E8B57; --c6:#E3E9EF; --c7:#7D8C9B;
+  --tank:#DDE5EC; --tankf:#0E8A94;
+  --skin:#C98B5E; --hair:#1D1A17; --coat:#FFFFFF; --labwall:#EAF4FA; --liq:#22B5A6;
+  --steam:rgba(255,255,255,.85); --flame:#FF8A2A; --stay:#8C6600; --cable:#3A4450; --pole:#5D6B79; --gull:#2C3A48;
+
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-stencil:"Saira Stencil One","Barlow Condensed","Arial Narrow",sans-serif;
+  --pad:clamp(1.15rem,4vw,2.5rem);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#07121D; --surface:#0C1A28; --surface-2:#102233; --surface-3:#16293D;
+    --ink:#E7EEF6; --ink-2:#A3B4C6; --ink-3:#7F93A9;
+    --rule:#182B3F; --rule-strong:#2A445E;
+    --red:#FF5C6B; --red-hi:#FF8590; --on-red:#07121D;
+    --orange:#FF9147; --orange-ink:#FF9147; --yellow:#FFC738; --teal:#39C3CC; --navy:#0A1C2E;
+    --glow:rgba(255,92,107,.16); --hl:rgba(255,199,56,.26); --grid:rgba(160,190,220,.035);
+    --shadow:0 1px 0 rgba(255,255,255,.03),0 24px 50px -30px rgba(0,0,0,.9);
+    --shadow-hi:0 2px 0 rgba(255,255,255,.03),0 32px 64px -30px rgba(0,0,0,.95);
+    --chip-bg:rgba(10,24,40,.6); --chip-line:rgba(255,255,255,.12);
+    --btn-bg:rgba(10,24,40,.55); --btn-line:rgba(255,255,255,.2);
+    --panel:#0A1622; --panel-2:#13283D; --panel-ink:#E8EEF5; --panel-ink-2:#9FB2C6;
+    --hold-1:#132436; --hold-2:#0B1724; --floor:#4E3A27;
+    --haz-1:#C99A12; --haz-2:#0B1118;
+    --sky-top:#030A14; --sky-mid:#0A1E35; --sky-low:#173A5C;
+    --sea-1:#0E2D49; --sea-2:#05182A; --wave:rgba(150,190,235,.22);
+    --far:#12273B; --far-2:#0E2033;
+    --quay:#1A2735; --quay-2:#121D2A; --quay-top:#243444; --lane:#46596D;
+    --crane:#B48A12; --crane-2:#8A6709; --crane-3:#5A4406;
+    --hull:#1D3954; --boot:#8C1A28; --white:#A9B6C3; --win:#FFD27A; --glass:#FFE6AA;
+    --plant:#273544; --plant-2:#1C2836; --roof:#33465A; --roof-2:#27394B; --door:#090F16; --roller:#3C4E61; --sign:#B51B2E;
+    --truck:#A51B2C; --truck-2:#7A1220; --chassis:#0E141B; --tyre:#06080B; --hub:#56646F; --light:#FFF3C4;
+    --c1:#8E1F2D; --c2:#0F6168; --c3:#163654; --c4:#9E4818; --c5:#225E3D; --c6:#7A8794; --c7:#4A5764;
+    --tank:#8C99A6; --tankf:#0F6168;
+    --skin:#A8724D; --hair:#0E0C0A; --coat:#E5EAF0; --labwall:#FFE6AA; --liq:#3FE0CF;
+    --steam:rgba(170,190,215,.35); --flame:#FFA040; --stay:#5A4406; --cable:#7D8B99; --pole:#3E4C5A; --gull:#8FA3B8;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#07121D; --surface:#0C1A28; --surface-2:#102233; --surface-3:#16293D;
+  --ink:#E7EEF6; --ink-2:#A3B4C6; --ink-3:#7F93A9;
+  --rule:#182B3F; --rule-strong:#2A445E;
+  --red:#FF5C6B; --red-hi:#FF8590; --on-red:#07121D;
+  --orange:#FF9147; --orange-ink:#FF9147; --yellow:#FFC738; --teal:#39C3CC; --navy:#0A1C2E;
+  --glow:rgba(255,92,107,.16); --hl:rgba(255,199,56,.26); --grid:rgba(160,190,220,.035);
+  --shadow:0 1px 0 rgba(255,255,255,.03),0 24px 50px -30px rgba(0,0,0,.9);
+  --shadow-hi:0 2px 0 rgba(255,255,255,.03),0 32px 64px -30px rgba(0,0,0,.95);
+  --chip-bg:rgba(10,24,40,.6); --chip-line:rgba(255,255,255,.12);
+  --btn-bg:rgba(10,24,40,.55); --btn-line:rgba(255,255,255,.2);
+  --panel:#0A1622; --panel-2:#13283D; --panel-ink:#E8EEF5; --panel-ink-2:#9FB2C6;
+  --hold-1:#132436; --hold-2:#0B1724; --floor:#4E3A27;
+  --haz-1:#C99A12; --haz-2:#0B1118;
+  --sky-top:#030A14; --sky-mid:#0A1E35; --sky-low:#173A5C;
+  --sea-1:#0E2D49; --sea-2:#05182A; --wave:rgba(150,190,235,.22);
+  --far:#12273B; --far-2:#0E2033;
+  --quay:#1A2735; --quay-2:#121D2A; --quay-top:#243444; --lane:#46596D;
+  --crane:#B48A12; --crane-2:#8A6709; --crane-3:#5A4406;
+  --hull:#1D3954; --boot:#8C1A28; --white:#A9B6C3; --win:#FFD27A; --glass:#FFE6AA;
+  --plant:#273544; --plant-2:#1C2836; --roof:#33465A; --roof-2:#27394B; --door:#090F16; --roller:#3C4E61; --sign:#B51B2E;
+  --truck:#A51B2C; --truck-2:#7A1220; --chassis:#0E141B; --tyre:#06080B; --hub:#56646F; --light:#FFF3C4;
+  --c1:#8E1F2D; --c2:#0F6168; --c3:#163654; --c4:#9E4818; --c5:#225E3D; --c6:#7A8794; --c7:#4A5764;
+  --tank:#8C99A6; --tankf:#0F6168;
+  --skin:#A8724D; --hair:#0E0C0A; --coat:#E5EAF0; --labwall:#FFE6AA; --liq:#3FE0CF;
+  --steam:rgba(170,190,215,.35); --flame:#FFA040; --stay:#5A4406; --cable:#7D8B99; --pole:#3E4C5A; --gull:#8FA3B8;
+}
+
+/* What shows by day, and what switches on at night */
+.n-only{opacity:0;transition:opacity 1s ease}
+.d-only{opacity:1;transition:opacity 1s ease}
+:root[data-theme="dark"] .n-only{opacity:1}
+:root[data-theme="dark"] .d-only{opacity:0}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .n-only{opacity:1}
+  :root:not([data-theme="light"]) .d-only{opacity:0}
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--f-body);font-size:1.0625rem;line-height:1.62;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  transition:background-color .6s ease,color .6s ease;
+}
+h1,h2,h3,h4{margin:0;font-family:var(--f-display);font-weight:700;line-height:1;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:3px}
+img{max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:.5rem;z-index:99;background:var(--ink);color:var(--ground);padding:.5rem .8rem;border-radius:4px}
+.skip:focus{left:.5rem}
+.wrap{max-width:76rem;margin:0 auto;padding-inline:var(--pad)}
+.mono{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.label{font-family:var(--f-mono);font-size:.6875rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+:root[data-still] *,:root[data-still] *::before,:root[data-still] *::after{animation:none!important;transition:none!important}
+
+/* ── shared pieces ── */
+.led{flex:none;width:.5rem;height:.5rem;border-radius:50%;background:#2FBF71;box-shadow:0 0 0 3px rgba(47,191,113,.22);animation:led 2.4s ease-in-out infinite}
+@keyframes led{50%{box-shadow:0 0 0 6px rgba(47,191,113,.08)}}
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;padding:.66rem 1.1rem;border-radius:6px;text-decoration:none;cursor:pointer;
+  border:1.5px solid var(--btn-line);background:var(--btn-bg);color:var(--ink);
+  font-family:var(--f-display);font-weight:700;font-size:1rem;letter-spacing:.07em;text-transform:uppercase;
+  transition:translate .4s var(--ease-out),box-shadow .4s var(--ease-out),background-color .25s ease,border-color .25s ease,color .25s ease;
+}
+.btn svg{width:1.05rem;height:1.05rem;flex:none}
+.btn:hover{translate:0 -2px;box-shadow:0 12px 22px -14px rgba(11,26,42,.55);border-color:var(--ink-2)}
+.btn--primary{background:var(--red);border-color:var(--red);color:var(--on-red)}
+.btn--primary:hover{background:var(--red-hi);border-color:var(--red-hi)}
+.cbox{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:.6rem;min-height:6.4rem;padding:.95rem 3.6rem .9rem 1.15rem;color:#fff;
+  background-color:var(--cc,var(--c1));
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 2px,rgba(0,0,0,.16) 2px 4px,transparent 4px 11px);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.12),inset 0 -4px 0 rgba(0,0,0,.25);
+}
+.cbox::before{
+  content:"";position:absolute;inset:.4rem;pointer-events:none;
+  background:
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)) left top/.8rem .55rem no-repeat,
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)) right top/.8rem .55rem no-repeat,
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)) left bottom/.8rem .55rem no-repeat,
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)) right bottom/.8rem .55rem no-repeat;
+}
+.cbox::after{content:"";position:absolute;right:1.25rem;top:1rem;bottom:1rem;width:1.3rem;border-left:2px solid rgba(0,0,0,.28);border-right:2px solid rgba(0,0,0,.28)}
+.cbox__name{font-family:var(--f-stencil);font-size:1.6rem;line-height:1;letter-spacing:.04em;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.cbox__code{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;opacity:.9}
+.tags{margin-top:auto;padding-top:.85rem;border-top:1px dashed var(--rule-strong);display:flex;flex-wrap:wrap;gap:.3rem}
+.tag{font-family:var(--f-mono);font-size:.64rem;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--rule);padding:.16rem .5rem;border-radius:3px}
+.go{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--f-display);font-weight:700;font-size:1rem;letter-spacing:.07em;text-transform:uppercase;color:var(--red);text-decoration:none}
+.go span{transition:translate .35s var(--ease-out)}
+.go:hover span{translate:4px 0}
+
+/* ── the top bar of the sub-pages (Reading Room, Workshop) ── */
+.bar{
+  position:sticky;top:0;z-index:30;border-bottom:1px solid var(--rule);
+  background:color-mix(in srgb,var(--ground) 82%,transparent);
+  backdrop-filter:saturate(1.5) blur(14px);-webkit-backdrop-filter:saturate(1.5) blur(14px);
+}
+.bar__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:3.6rem}
+.back{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+.back__box{
+  display:grid;place-items:center;width:2.5rem;height:1.5rem;border-radius:3px;flex:none;
+  background:var(--red);color:#fff;font-family:var(--f-stencil);font-size:.88rem;letter-spacing:.08em;
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1.5px,transparent 1.5px 5px);
+}
+.back__txt{display:flex;flex-direction:column;line-height:1.1}
+.back__txt small{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.08em;color:var(--ink-3);transition:color .2s ease}
+.back__txt b{font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase}
+.back:hover small{color:var(--red)}
+.bar__mid{display:none;font-family:var(--f-display);font-weight:700;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+@media (min-width:640px){.bar__mid{display:block}}
+.bar .tswitch{font-size:13px}

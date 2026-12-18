@@ -6,13 +6,14 @@
 <meta name="description" content="The Reading Room: the books on Tushar Wararkar's shelf, with covers and catalogue cards.">
 <meta name="author" content="Tushar Wararkar">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0F2B47">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Reading Room · Tushar Wararkar">
 <meta property="og:description" content="The books on my shelf, with a catalogue card for each.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232F5D50'/%3E%3Cpath d='M9 8h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H9zM23 8h-6v16a2 2 0 0 1 2-2h4z' fill='none' stroke='%23F7F2EA' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2B47'/%3E%3Cpath d='M9 8h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H9zM23 8h-6v16a2 2 0 0 1 2-2h4z' fill='none' stroke='%23F2F5F8' stroke-width='1.6' stroke-linejoin='round'/%3E%3Crect x='5' y='25' width='22' height='3' rx='1' fill='%23E8641B'/%3E%3C/svg%3E">
 <title>The Reading Room · Tushar Wararkar</title>
 <script>
-/* Apply the saved theme before first paint (shared with the portfolio). */
+/* Apply the saved theme before first paint (shared by every page). */
 try{var t=localStorage.getItem("tw-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,159 +21,93 @@ try{var t=localStorage.getItem("tw-theme");if(t==="light"||t==="dark")document.d
 <link rel="preconnect" href="https://openlibrary.org" crossorigin>
 <link rel="preconnect" href="https://covers.openlibrary.org">
 <link rel="preconnect" href="https://www.googleapis.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="assets/harbour.css">
 <link rel="stylesheet" href="assets/theme-switch.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 
 <style>
-/* ═════════════════════════════════════════════════════════════
-   THE READING ROOM: a small library after hours.
-   Light = a reading room by day, paper and oak.
-   Dark  = the same room under one green banker's lamp.
-   ═════════════════════════════════════════════════════════════ */
+/* The Reading Room's own styles. Colours, type and the shared pieces are in assets/harbour.css.
+   The books sit on orange warehouse racking; a quay lamp lights the pallet at night. */
 :root{
-  --paper:#F2ECE1;
-  --paper-2:#E8DFD0;
-  --card:#FBF7EF;
-  --ink:#1F1A14;
-  --ink-2:#554A3D;
-  --ink-3:#6C5F50;
-  --rule:#D8CCB9;
-  --rule-strong:#B9A891;
-  --accent:#2F5D50;           /* banker's-lamp green */
-  --red:#A33A2C;              /* the red rule on a catalogue card */
-  --brass:#806226;
-  --wood:#7A5232; --wood-hi:#94683F; --wood-lo:#553621;
-  --glow:rgba(255,226,160,.6);
+  --paper:var(--ground); --paper-2:var(--surface-3); --card:var(--surface);
+  --accent:var(--teal); --brass:var(--orange-ink);
+  --wood:#E8641B; --wood-hi:#F38C4E; --wood-lo:#A8450C;     /* racking beams */
   --ruled:rgba(60,110,170,.16);
-  --shadow:0 2px 2px rgba(31,26,20,.06), 0 18px 28px -18px rgba(31,26,20,.55);
-  --shadow-hi:0 4px 4px rgba(31,26,20,.08), 0 28px 40px -18px rgba(31,26,20,.6);
-
-  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
-  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
-  --pad:clamp(1.1rem,4vw,2.75rem);
+  --room-glow:rgba(134,199,239,.38);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#0E110F; --paper-2:#151A16; --card:#1B201C;
-    --ink:#EEE6D8; --ink-2:#BBAF9E; --ink-3:#93887A;
-    --rule:#242B26; --rule-strong:#38423B;
-    --accent:#86C9AD; --red:#E28472; --brass:#DCB86E;
-    --wood:#5A3B24; --wood-hi:#6E4A2D; --wood-lo:#3E2716;
-    --glow:rgba(255,200,120,.14); --ruled:rgba(130,170,220,.12);
-    --shadow:0 2px 2px rgba(0,0,0,.3), 0 22px 34px -18px rgba(0,0,0,.95);
-    --shadow-hi:0 4px 4px rgba(0,0,0,.35), 0 30px 46px -18px rgba(0,0,0,1);
+    --wood:#B4521A; --wood-hi:#C86A31; --wood-lo:#6E300C;
+    --ruled:rgba(130,170,220,.12); --room-glow:rgba(255,199,56,.07);
   }
 }
 :root[data-theme="dark"]{
-  --paper:#0E110F; --paper-2:#151A16; --card:#1B201C;
-  --ink:#EEE6D8; --ink-2:#BBAF9E; --ink-3:#93887A;
-  --rule:#242B26; --rule-strong:#38423B;
-  --accent:#86C9AD; --red:#E28472; --brass:#DCB86E;
-  --wood:#5A3B24; --wood-hi:#6E4A2D; --wood-lo:#3E2716;
-  --glow:rgba(255,200,120,.14); --ruled:rgba(130,170,220,.12);
-  --shadow:0 2px 2px rgba(0,0,0,.3), 0 22px 34px -18px rgba(0,0,0,.95);
-  --shadow-hi:0 4px 4px rgba(0,0,0,.35), 0 30px 46px -18px rgba(0,0,0,1);
+  --wood:#B4521A; --wood-hi:#C86A31; --wood-lo:#6E300C;
+  --ruled:rgba(130,170,220,.12); --room-glow:rgba(255,199,56,.07);
 }
-
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--f-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(80% 50% at 85% -5%,var(--glow),transparent 65%);
+  background-image:radial-gradient(80% 50% at 85% -5%,var(--room-glow),transparent 65%);
   background-repeat:no-repeat;
 }
-h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:600;line-height:1.05;text-wrap:balance}
-p{margin:0}
-a{color:inherit}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
-.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.label{font-family:var(--f-mono);font-size:.66rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:-999px;top:.5rem;z-index:99;background:var(--ink);color:var(--paper);padding:.5rem .8rem;border-radius:3px}
-.skip:focus{left:.5rem}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
-.wrap{max-width:80rem;margin:0 auto;padding-inline:var(--pad)}
+:focus-visible{outline-color:var(--accent)}
+.wrap{max-width:80rem}
 main{overflow-x:clip}
-
-/* ═════════ TOP BAR ═════════ */
-.bar{
-  position:sticky;top:0;z-index:30;border-bottom:1px solid var(--rule);
-  background:color-mix(in srgb,var(--paper) 88%,transparent);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-}
-.bar__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.75rem}
-.back{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.04em;color:var(--ink-2)}
-.back svg{width:1rem;height:1rem;transition:translate .2s ease}
-.back:hover{color:var(--accent)}
-.back:hover svg{translate:-3px 0}
-.bar__mid{font-family:var(--f-display);font-style:italic;color:var(--ink-2);display:none}
-@media (min-width:700px){.bar__mid{display:block}}
-.toggle{
-  display:inline-flex;align-items:center;gap:.5rem;background:none;cursor:pointer;
-  border:1px solid var(--rule-strong);border-radius:999px;padding:.34rem .72rem;
-  color:var(--ink-2);font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;
-  transition:color .18s,border-color .18s;
-}
-.toggle:hover{color:var(--accent);border-color:var(--accent)}
-.toggle svg{width:.85rem;height:.85rem}
 
 /* ═════════ HERO ═════════ */
 .hero{padding-block:clamp(2rem,6vw,4.5rem) clamp(1.5rem,4vw,2.5rem)}
 .hero__grid{display:grid;gap:clamp(1.5rem,5vw,3.5rem);grid-template-columns:1fr;align-items:end}
-@media (min-width:860px){.hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,17rem)}}
-.hero__kicker{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.4rem}
-.hero__kicker i{width:2rem;height:1px;background:var(--brass)}
-.hero__kicker .label{color:var(--brass)}
-.hero__title{font-size:clamp(2.7rem,9vw,6.4rem);font-weight:500;letter-spacing:-.025em;line-height:.92}
-.hero__title em{font-style:italic;font-weight:400;color:var(--accent)}
-.hero__lede{margin-top:1.3rem;max-width:56ch;color:var(--ink-2);font-size:clamp(.98rem,1.5vw,1.08rem)}
-.hero__lede strong{color:var(--ink);font-weight:500}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1.8rem;border-top:1px solid var(--rule-strong);max-width:34rem}
-.fact{padding:.85rem .2rem 0 0}
-.fact b{display:block;font-family:var(--f-display);font-weight:500;font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1;letter-spacing:-.02em}
+@media (min-width:860px){.hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,19rem)}}
+.hero__kicker{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
+.hero__kicker i{width:2.2rem;height:2px;background:var(--orange)}
+.hero__kicker .label{color:var(--orange-ink)}
+.hero__title{font-size:clamp(3rem,9vw,6.4rem);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.9}
+.hero__title em{font-style:normal;color:var(--red)}
+.hero__lede{margin-top:1.3rem;max-width:56ch;color:var(--ink-2);font-size:clamp(1rem,1.5vw,1.1rem)}
+.hero__lede strong{color:var(--ink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1.8rem;max-width:34rem}
+.fact{padding:.75rem .9rem .7rem;border-radius:8px;background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--orange);box-shadow:var(--shadow)}
+.fact:nth-child(2){border-top-color:var(--teal)}
+.fact:nth-child(3){border-top-color:var(--red)}
+.fact b{display:block;font-family:var(--f-display);font-weight:800;font-size:clamp(1.9rem,3.8vw,2.5rem);line-height:1;font-variant-numeric:tabular-nums}
 .fact span{display:block;margin-top:.35rem}
 
-/* The banker's lamp. Click it to switch the room's lights. */
-.lamp{
-  position:relative;justify-self:center;width:min(100%,clamp(11rem,40vw,15rem));border:0;padding:0;background:none;cursor:pointer;
-}
+/* The quay lamp over a pallet of books. Tap it to switch day and night. */
+.lamp{position:relative;justify-self:center;width:min(100%,clamp(12rem,42vw,17rem));border:0;padding:0;background:none;cursor:pointer}
 .lamp svg{display:block;width:100%;height:auto;overflow:visible}
-.lamp .shade{fill:#2F6B55}
-.lamp .shade-hi{fill:#4C8C73}
-.lamp .brass{fill:#C9A458}
-.lamp .brass-lo{fill:#9C7A36}
+.lamp .post{fill:var(--pole)}
+.lamp .head{fill:var(--chassis)}
 .lamp .bulb{fill:#FFE7A8}
-.lamp .beam{fill:url(#beam);opacity:.0;transition:opacity .5s ease}
-.lamp .desk{fill:var(--wood)}
-.lamp .desk-hi{fill:var(--wood-hi)}
-.lamp .bk1{fill:#7A2F3A}.lamp .bk2{fill:#2B4A6F}.lamp .bk3{fill:#B07A1E}
+.lamp .halo{fill:rgba(255,226,150,.35)}
+.lamp .beam{fill:url(#beam)}
+.lamp .q{fill:var(--quay-top)} .lamp .q2{fill:var(--quay)}
+.lamp .pallet{fill:var(--floor)}
+.lamp .bk1{fill:var(--c1)} .lamp .bk2{fill:var(--c3)} .lamp .bk3{fill:var(--c5)} .lamp .bk4{fill:var(--c4)} .lamp .bk5{fill:var(--c2)}
 .lamp .pages{fill:#EFE6D4}
-:root[data-theme="dark"] .lamp .beam{opacity:1}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lamp .beam{opacity:1}}
+.lamp .tagline{fill:none;stroke:var(--ink-3);stroke-width:1}
+.lamp .tagc{fill:var(--yellow)}
+.lamp .gull{fill:none;stroke:var(--gull);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lamp .gullb{fill:var(--white)}
+.lamp:hover .head{fill:var(--red)}
 .lamp__cap{display:block;text-align:center;margin-top:.5rem;color:var(--ink-3)}
 
 /* ═════════ CONTROLS ═════════ */
 .controls{
-  position:sticky;top:3.3rem;z-index:20;margin-top:1rem;padding-block:.8rem;border-bottom:1px solid var(--rule);
+  position:sticky;top:calc(3.6rem + 1px);z-index:20;margin-top:1rem;padding-block:.8rem;border-bottom:1px solid var(--rule);
   background:color-mix(in srgb,var(--paper) 92%,transparent);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 }
 .controls__row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .8rem}
 .search{
   flex:1 1 14rem;display:flex;align-items:center;gap:.5rem;min-width:0;
-  border:1px solid var(--rule-strong);border-radius:999px;padding:.42rem .85rem;background:var(--card);
+  border:1px solid var(--rule-strong);border-radius:6px;padding:.45rem .85rem;background:var(--card);
 }
 .search svg{width:.95rem;height:.95rem;color:var(--ink-3);flex:none}
-.search input{border:0;background:none;outline:none;width:100%;font-size:.9rem;min-width:0}
+.search input{border:0;background:none;outline:none;width:100%;font-size:.95rem;min-width:0}
 .search:focus-within{border-color:var(--accent)}
 .select{
-  border:1px solid var(--rule-strong);border-radius:999px;background:var(--card);
-  padding:.45rem 2rem .45rem .85rem;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.04em;cursor:pointer;
+  border:1px solid var(--rule-strong);border-radius:6px;background:var(--card);
+  padding:.5rem 2rem .5rem .85rem;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.04em;cursor:pointer;
   appearance:none;-webkit-appearance:none;
   background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);
   background-position:calc(100% - 1.05rem) 52%,calc(100% - .75rem) 52%;background-size:5px 5px;background-repeat:no-repeat;
@@ -181,15 +116,15 @@ main{overflow-x:clip}
 .chips{display:flex;gap:.4rem;overflow-x:auto;padding:.7rem 0 .1rem;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 2rem),transparent);mask:linear-gradient(90deg,#000 calc(100% - 2rem),transparent)}
 .chips::-webkit-scrollbar{display:none}
 .chip{
-  flex:none;border:1px solid var(--rule-strong);border-radius:999px;background:none;cursor:pointer;
-  padding:.28rem .7rem;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;color:var(--ink-2);
+  flex:none;border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);cursor:pointer;
+  padding:.3rem .7rem;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);
   transition:background .18s,color .18s,border-color .18s;
 }
 .chip:hover{border-color:var(--ink-2);color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 .chip small{opacity:.7;margin-left:.3rem;font-size:.6rem}
 
-/* ═════════ THE STACKS: covers on wooden ledges ═════════ */
+/* ═════════ THE STACKS: covers on orange racking beams ═════════ */
 .stacks{
   --gap:clamp(1rem,3vw,2.25rem);
   display:grid;gap:clamp(2.25rem,4vw,3rem) var(--gap);
@@ -215,9 +150,13 @@ main{overflow-x:clip}
 .book:hover .cover__in,.book:focus-visible .cover__in{transform:translateY(-6px) rotateY(-14deg);box-shadow:var(--shadow-hi)}
 .cover__in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;z-index:1}
 .cover__in img.is-loaded{opacity:1}
+/* a racking beam: orange steel with a darker lip and two bolts */
 .ledge{
-  height:11px;margin:0 calc(var(--gap) / -2);border-radius:2px;position:relative;z-index:1;
-  background:linear-gradient(var(--wood-hi),var(--wood) 60%,var(--wood-lo));
+  height:11px;margin:0 calc(var(--gap) / -2);border-radius:1px;position:relative;z-index:1;
+  background:
+    radial-gradient(circle at 7px 50%,rgba(0,0,0,.42) 0 1.5px,transparent 2px),
+    radial-gradient(circle at calc(100% - 7px) 50%,rgba(0,0,0,.42) 0 1.5px,transparent 2px),
+    linear-gradient(var(--wood-hi),var(--wood) 55%,var(--wood-lo));
   box-shadow:0 10px 14px -10px rgba(0,0,0,.6);
 }
 .flag{
@@ -234,33 +173,34 @@ main{overflow-x:clip}
     repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 4px);
 }
 .cloth::after{content:"";position:absolute;inset:7%;border:1px solid rgba(241,224,180,.45);pointer-events:none}
-.cloth__t{font-family:var(--f-display);font-weight:600;font-size:clamp(.9rem,2vw,1.15rem);line-height:1.15;overflow-wrap:anywhere}
-.cloth__o{font-family:var(--f-display);font-size:1.1rem;opacity:.75}
+.cloth__t{font-family:var(--f-display);font-weight:700;font-size:clamp(1rem,2.2vw,1.25rem);line-height:1.05;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.cloth__o{font-size:1.1rem;opacity:.75}
 .cloth__a{font-family:var(--f-mono);font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 
 .catcard{display:flex;flex-direction:column;gap:.15rem;padding:.85rem .15rem 0}
 .catcard__no{color:var(--red);font-size:.6rem;letter-spacing:.12em}
-.catcard__t{font-family:var(--f-display);font-weight:600;font-size:1rem;line-height:1.2;overflow-wrap:anywhere}
+.catcard__t{font-family:var(--f-display);font-weight:700;font-size:1.12rem;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
 .catcard__a{font-family:var(--f-mono);font-size:.64rem;color:var(--ink-3);line-height:1.5}
 
 .empty{padding:4rem 0;text-align:center;color:var(--ink-2)}
-.empty b{display:block;font-family:var(--f-display);font-style:italic;font-weight:500;font-size:1.5rem;color:var(--ink);margin-bottom:.4rem}
+.empty b{display:block;font-family:var(--f-display);font-weight:800;font-size:1.7rem;text-transform:uppercase;color:var(--ink);margin-bottom:.4rem}
 .linkish{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
 
 /* ═════════ THE INDEX CARD (detail dialog) ═════════ */
 .index{
   width:min(56rem,calc(100% - 1.5rem));max-height:calc(100dvh - 1.5rem);padding:0;overflow:auto;
-  border:1px solid var(--rule-strong);border-radius:5px;color:var(--ink);
+  border:1px solid var(--rule-strong);border-radius:6px;color:var(--ink);
   background:
     linear-gradient(var(--red),var(--red)) 0 4.1rem/100% 1.5px no-repeat,
     repeating-linear-gradient(transparent 0 1.7rem,var(--ruled) 1.7rem calc(1.7rem + 1px)) 0 4.1rem/100% 100% no-repeat,
     var(--card);
   box-shadow:0 40px 90px -30px rgba(0,0,0,.7);
 }
-.index::backdrop{background:rgba(10,12,10,.7);backdrop-filter:blur(3px)}
+.index::before{content:"";display:block;height:6px;background:repeating-linear-gradient(-45deg,var(--haz-1) 0 9px,var(--haz-2) 9px 18px)}
+.index::backdrop{background:rgba(7,18,29,.72);backdrop-filter:blur(3px)}
 .index[open]{animation:rise .32s cubic-bezier(.2,.7,.3,1)}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.index__head{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4.1rem;padding:0 clamp(1rem,3vw,1.75rem)}
+.index__head{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:calc(4.1rem - 6px);padding:0 clamp(1rem,3vw,1.75rem)}
 .index__no{color:var(--red);letter-spacing:.14em}
 .x{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--rule-strong);background:none;cursor:pointer;display:grid;place-items:center;color:var(--ink-2);flex:none}
 .x:hover{color:var(--red);border-color:var(--red)}
@@ -271,32 +211,32 @@ main{overflow-x:clip}
 .index__art .cover{width:min(100%,10rem);padding:0}
 @media (min-width:720px){.index__art .cover{width:100%}}
 .index__body{display:flex;flex-direction:column;gap:.85rem;min-width:0}
-.index__t{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.015em}
-.index__s{font-family:var(--f-display);font-style:italic;font-size:1.05rem;color:var(--ink-2);margin-top:-.35rem}
+.index__t{font-size:clamp(1.9rem,4.4vw,2.7rem);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.95}
+.index__s{font-style:italic;font-size:1.05rem;color:var(--ink-2);margin-top:-.35rem}
 .dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 1.1rem;margin:0}
 .dl dt,.dl dd{padding:.4rem 0;border-bottom:1px dashed var(--rule-strong);font-family:var(--f-mono);font-size:.7rem;line-height:1.5}
 .dl dt{color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase}
 .dl dd{margin:0;overflow-wrap:anywhere}
-.index__note{font-family:var(--f-display);font-style:italic;font-size:1.05rem;border-left:2px solid var(--red);padding-left:.8rem}
-.index__sum{color:var(--ink-2);font-size:.93rem;line-height:1.7;max-width:62ch}
+.index__note{font-style:italic;font-size:1.05rem;border-left:3px solid var(--orange);padding-left:.8rem}
+.index__sum{color:var(--ink-2);font-size:.96rem;line-height:1.7;max-width:62ch}
 .index__sum.is-wait{color:var(--ink-3);font-style:italic}
-.index__more{align-self:flex-start;background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:.85rem}
+.index__more{align-self:flex-start;background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:.9rem}
 .index__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.3rem}
-.nav,.links{display:flex;flex-wrap:wrap;gap:.4rem}
-.btn{
-  display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--rule-strong);border-radius:999px;background:var(--card);
-  padding:.42rem .85rem;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.04em;text-decoration:none;cursor:pointer;color:var(--ink-2);
+.pager,.links{display:flex;flex-wrap:wrap;gap:.4rem}
+.cbtn{
+  display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--rule-strong);border-radius:5px;background:var(--card);
+  padding:.45rem .85rem;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;color:var(--ink-2);
   transition:color .18s,border-color .18s;
 }
-.btn:hover{color:var(--accent);border-color:var(--accent)}
-.btn:disabled{opacity:.45;cursor:default}
-.btn svg{width:.85rem;height:.85rem}
+.cbtn:hover{color:var(--accent);border-color:var(--accent)}
+.cbtn:disabled{opacity:.45;cursor:default}
+.cbtn svg{width:.85rem;height:.85rem}
 .index__hole{width:1.1rem;height:1.1rem;border-radius:50%;margin:0 auto .9rem;background:var(--paper);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
 
 /* ═════════ FOOTER ═════════ */
 .foot{border-top:1px solid var(--rule);margin-top:2rem;padding-block:1.6rem 2.6rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;color:var(--ink-3)}
 .foot a{color:var(--ink-2)}
-.foot a:hover{color:var(--accent)}
+.foot a:hover{color:var(--red)}
 </style>
 </head>
 <body>
@@ -304,11 +244,11 @@ main{overflow-x:clip}
 
 <header class="bar">
   <div class="wrap bar__in">
-    <a class="back" href="index.html#reading">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-      Tushar Wararkar
+    <a class="back" href="index.html#reading" aria-label="Back to Tushar Wararkar's portfolio">
+      <span class="back__box" aria-hidden="true">TW</span>
+      <span class="back__txt"><small>← Back to the portfolio</small><b>Tushar Wararkar</b></span>
     </a>
-    <span class="bar__mid">The Reading Room</span>
+    <span class="bar__mid">Bay 06 · The Reading Room</span>
     <button class="tswitch" id="themeBtn" type="button" aria-label="Dark mode"></button>
   </div>
 </header>
@@ -317,7 +257,7 @@ main{overflow-x:clip}
   <section class="wrap hero">
     <div class="hero__grid">
       <div>
-        <div class="hero__kicker"><i></i><span class="label">Library · Open stacks</span></div>
+        <div class="hero__kicker"><i></i><span class="label">Bay 06 · Open stacks</span></div>
         <h1 class="hero__title">The <em>Reading</em> Room</h1>
         <p class="hero__lede">
           The shelf from the other room, catalogued. It started with <strong>history</strong> and never narrowed:
@@ -326,34 +266,47 @@ main{overflow-x:clip}
         </p>
         <div class="facts" id="facts"></div>
       </div>
-      <button class="lamp" id="lamp" type="button" aria-label="The desk lamp. Switch between light and dark">
+      <button class="lamp" id="lamp" type="button" aria-label="The quay lamp. Switch between day and night">
         <svg viewBox="0 0 240 200" aria-hidden="true">
           <defs>
-            <radialGradient id="beam" cx="50%" cy="0%" r="90%">
-              <stop offset="0" stop-color="#FFE3A0" stop-opacity=".55"/>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFE3A0" stop-opacity=".62"/>
               <stop offset="1" stop-color="#FFE3A0" stop-opacity="0"/>
-            </radialGradient>
+            </linearGradient>
+            <pattern id="haz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" style="fill:var(--haz-1)"/><rect x="6" width="6" height="12" style="fill:var(--haz-2)"/></pattern>
           </defs>
-          <path class="beam" d="M58 70 182 70 236 176H4z"/>
-          <rect class="desk" x="0" y="176" width="240" height="14" rx="3"/>
-          <rect class="desk-hi" x="0" y="176" width="240" height="4" rx="2"/>
-          <!-- a small stack of books -->
-          <rect class="bk1" x="150" y="158" width="66" height="9" rx="1.5"/>
-          <rect class="pages" x="212" y="159" width="3" height="7"/>
-          <rect class="bk2" x="146" y="167" width="72" height="9" rx="1.5"/>
-          <rect class="pages" x="214" y="168" width="3" height="7"/>
-          <rect class="bk3" x="156" y="149" width="56" height="9" rx="1.5"/>
-          <!-- lamp -->
-          <rect class="brass-lo" x="88" y="164" width="64" height="12" rx="5"/>
-          <rect class="brass" x="114" y="78" width="12" height="88"/>
-          <path class="brass" d="M120 78v-8"/>
-          <circle class="brass" cx="120" cy="70" r="5"/>
-          <path class="shade" d="M54 70c0-18 30-28 66-28s66 10 66 28z"/>
-          <path class="shade-hi" d="M66 56c14-8 36-11 54-11v6c-18 0-38 2-54 5z"/>
-          <rect class="brass" x="52" y="68" width="136" height="5" rx="2.5"/>
-          <ellipse class="bulb" cx="120" cy="74" rx="16" ry="3"/>
-          <path d="M152 73v26" stroke="#9C7A36" stroke-width="1.6" stroke-dasharray="2 1.6" fill="none"/>
-          <circle class="brass" cx="152" cy="101" r="3"/>
+          <!-- the light falls on the pallet at night -->
+          <path class="beam n-only" d="M98 42 34 182H222Z"/>
+          <!-- the quay -->
+          <rect class="q" x="0" y="180" width="240" height="12"/>
+          <rect class="q2" x="0" y="192" width="240" height="8"/>
+          <rect x="0" y="190" width="240" height="3" fill="url(#haz)"/>
+          <!-- a bollard -->
+          <rect class="post" x="12" y="166" width="22" height="6" rx="2.5"/>
+          <rect class="post" x="16" y="171" width="14" height="10"/>
+          <!-- the lamp post -->
+          <rect class="post" x="52" y="34" width="7" height="146"/>
+          <rect class="post" x="47" y="172" width="17" height="9" rx="1.5"/>
+          <path class="post" d="M52 44Q52 24 74 24H100V30H74Q59 30 59 44Z"/>
+          <path class="head" d="M88 24H116L111 37H93Z"/>
+          <circle class="halo n-only" cx="102" cy="40" r="9"/>
+          <rect class="bulb" x="95" y="36" width="14" height="4" rx="2"/>
+          <!-- a gull on the arm, by day -->
+          <g class="d-only">
+            <path class="gullb" d="M66 23q6-7 13-2l3-1-1 3H66z"/>
+            <path class="gull" d="M70 21l-3-5M75 21l2-4"/>
+          </g>
+          <!-- a pallet of books, tagged for the shelf -->
+          <rect class="pallet" x="118" y="171" width="96" height="4" rx="1"/>
+          <rect class="pallet" x="122" y="175" width="10" height="5"/><rect class="pallet" x="161" y="175" width="10" height="5"/><rect class="pallet" x="200" y="175" width="10" height="5"/>
+          <rect class="bk1" x="124" y="161" width="84" height="10" rx="1.5"/><rect class="pages" x="204" y="162.5" width="3" height="7"/>
+          <rect class="bk2" x="128" y="151" width="76" height="10" rx="1.5"/><rect class="pages" x="200" y="152.5" width="3" height="7"/>
+          <rect class="bk3" x="121" y="141" width="80" height="10" rx="1.5"/><rect class="pages" x="197" y="142.5" width="3" height="7"/>
+          <rect class="bk4" x="131" y="132" width="64" height="9" rx="1.5"/><rect class="pages" x="191" y="133.4" width="3" height="6"/>
+          <rect class="bk5" x="136" y="124" width="56" height="8" rx="1.5"/>
+          <path class="pages" d="M144 124Q154 116 164 122Q174 116 184 124Z"/>
+          <path class="tagline" d="M124 151l-9 6"/>
+          <rect class="tagc" x="104" y="156" width="14" height="9" rx="1.5" transform="rotate(-12 111 160)"/>
         </svg>
         <span class="lamp__cap mono">Tap the lamp</span>
       </button>
@@ -392,7 +345,7 @@ main{overflow-x:clip}
 </main>
 
 <footer class="wrap foot mono">
-  <span>The Reading Room · <a href="index.html">Tushar Wararkar</a> · <a href="watchlist.html">The Screening Room</a> · <a href="workshop.html">The Workshop</a></span>
+  <span>The Reading Room · <a href="index.html">Tushar Wararkar</a> · <a href="workshop.html">The Workshop</a></span>
   <span>Covers and descriptions courtesy of <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> and <a href="https://books.google.com" target="_blank" rel="noopener">Google Books</a>.</span>
 </footer>
 
@@ -413,11 +366,11 @@ main{overflow-x:clip}
       <p class="index__sum" id="cSum"></p>
       <button class="index__more" type="button" id="cMore" hidden>Read more</button>
       <div class="index__foot">
-        <div class="nav">
-          <button class="btn" type="button" id="cPrev" aria-label="Previous book">
+        <div class="pager">
+          <button class="cbtn" type="button" id="cPrev" aria-label="Previous book">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Prev
           </button>
-          <button class="btn" type="button" id="cNext" aria-label="Next book">
+          <button class="cbtn" type="button" id="cNext" aria-label="Next book">
             Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </button>
         </div>
@@ -427,7 +380,6 @@ main{overflow-x:clip}
   </div>
   <div class="index__hole" aria-hidden="true"></div>
 </dialog>
-
 <script src="assets/theme-switch.js"></script>
 <script src="assets/auto-scroll.js"></script>
 <script src="data/books.js"></script>
@@ -437,7 +389,7 @@ main{overflow-x:clip}
   var root = document.documentElement;
   var DATA = (window.BOOKS || []).map(function(b, i){ b.i = i; return b; });
 
-  /* ═══ Theme (shared with the portfolio). The lamp is a switch too. ═══ */
+  /* ═══ Theme (shared with the portfolio). The quay lamp is a switch too. ═══ */
   function isDark(){
     var t = root.getAttribute("data-theme");
     if (t) return t === "dark";
@@ -670,7 +622,7 @@ main{overflow-x:clip}
   /* ═══ The index card ═══ */
   var dlg = document.getElementById("card"), cur = null;
   function row(dl, k, v){ if (!v) return null; var dt = el("dt", "", k), dd = el("dd", "", String(v)); dl.appendChild(dt); dl.appendChild(dd); return dd; }
-  function linkBtn(box, href, text){ var a = el("a", "btn", text); a.href = href; a.target = "_blank"; a.rel = "noopener"; box.appendChild(a); }
+  function linkBtn(box, href, text){ var a = el("a", "cbtn", text); a.href = href; a.target = "_blank"; a.rel = "noopener"; box.appendChild(a); }
   function openCard(i){
     var e = DATA[i]; cur = i;
     document.getElementById("cNo").textContent = "CAT. " + pad(e.i) + (e.tag ? " · " + e.tag.toUpperCase() : "");
