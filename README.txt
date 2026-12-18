@@ -17,6 +17,9 @@ assets/logos/       company logos for Experience (transparent PNG + a -dark twin
 assets/projects/    screenshots for the "Built after hours" cards
 assets/theme-switch.css / .js
                     the sun/moon theme switch, shared by all three pages
+assets/auto-scroll.js
+                    moves the sideways rows by themselves (watchlist shelves,
+                    filter chips, the buying cycle), shared by all three pages
 projects/kyc/       Know Your Chemical, served live from the portfolio
 projects/spendly/   Spendly-v1.0.0.apk (54 MB) for download
 
