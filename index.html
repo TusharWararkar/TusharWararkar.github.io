@@ -1574,6 +1574,7 @@ html{scroll-behavior:smooth}
 </div>
 
 <script src="assets/theme-switch.js"></script>
+<script src="assets/auto-scroll.js"></script>
 <script src="data/books.js"></script>
 <script src="data/watchlist.js"></script>
 <script>
@@ -1767,14 +1768,25 @@ html{scroll-behavior:smooth}
   var steps = Array.prototype.slice.call(document.querySelectorAll("#pathRow .step"));
   var cycleTimer = null, hot = 0, cycleVisible = true;
 
+  /* Where the pathway is wider than its box, it scrolls along with the lit
+     step, and each step stays lit longer so it can be read. */
+  var track = document.querySelector(".path__scroll");
+  var trackUse = window.AutoScroll ? AutoScroll.watch(track) : null;
+
   function tick(){
+    var wide = trackUse && trackUse.overflows();
     steps.forEach(function(s, i){ s.classList.toggle("is-hot", i === hot); });
+    if (wide && !trackUse.held()) {
+      var s = steps[hot].getBoundingClientRect(), t = track.getBoundingClientRect();
+      track.scrollBy({ left: s.left - t.left - (t.width - s.width) / 2, behavior: "smooth" });
+    }
     hot = (hot + 1) % steps.length;
+    cycleTimer = setTimeout(tick, wide ? 2000 : 1100);
   }
   function syncCycle(){
     var run = cycleVisible && !noMotion && !document.hidden;
-    if (run && !cycleTimer) { tick(); cycleTimer = setInterval(tick, 1100); }
-    if (!run && cycleTimer) { clearInterval(cycleTimer); cycleTimer = null; }
+    if (run && !cycleTimer) tick();
+    if (!run && cycleTimer) { clearTimeout(cycleTimer); cycleTimer = null; }
   }
   document.addEventListener("visibilitychange", syncCycle);
 
