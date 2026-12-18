@@ -533,6 +533,7 @@ main{overflow-x:clip}  /* spotlights spill past the edge columns */
 </dialog>
 
 <script src="assets/theme-switch.js"></script>
+<script src="assets/auto-scroll.js"></script>
 <script src="data/watchlist.js"></script>
 <script>
 (function(){
@@ -782,6 +783,7 @@ main{overflow-x:clip}  /* spotlights spill past the edge columns */
       requestAnimationFrame(function(){ ticking = false; sh.update(); });
     }, { passive:true });
     sh.sec = sec; sh.row = row;
+    if (window.AutoScroll) AutoScroll.steps(row, { also:[nav], delay:SHELVES.indexOf(sh) * 900 });
   });
   window.addEventListener("resize", function(){ SHELVES.forEach(function(sh){ sh.update(); }); });
 
@@ -860,6 +862,8 @@ main{overflow-x:clip}  /* spotlights spill past the edge columns */
     chip("genre", "all", "All genres");
     Object.keys(g).sort(function(a, b){ return g[b] - g[a] || a.localeCompare(b); }).forEach(function(x){ chip("genre", x, x, g[x]); });
   })();
+  /* The chips glide past until a filter is picked. */
+  if (window.AutoScroll) AutoScroll.drift(chips, { stop:function(){ return state.shelf !== "all" || state.genre !== "all"; } });
 
   var ORDER = {
     col: function(a, b){ return a.i - b.i; },
