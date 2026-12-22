@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Workshop · Tushar Wararkar">
 <meta property="og:description" content="Side projects, built after hours: a chemistry reference, an expense tracker and a budget meter.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2B47'/%3E%3Crect x='5' y='10' width='22' height='13' rx='1.5' fill='%230E8A94'/%3E%3Cpath d='M9 12v9M12.5 12v9M16 12v9M19.5 12v9M23 12v9' stroke='%230F2B47' stroke-opacity='.4' stroke-width='1.3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2B47'/%3E%3Cpath fill='%23fff' d='M3.5 6L13.5 6L13.5 10.4L10.09 10.4L10.09 13.1L6.91 13.1L6.91 10.4L3.5 10.4ZM14.41 6L17.48 6L18.22 13.1L19.28 13.1L20.09 6L22.82 6L23.62 13.1L24.69 13.1L25.43 6L28.5 6L27.73 13.1L15.18 13.1ZM10.09 18.9L10.09 26L6.91 26L6.91 18.9ZM27.11 18.9L26.34 26L22.93 26L22.03 18.9L20.88 18.9L19.98 26L16.57 26L15.8 18.9Z'/%3E%3Cpath fill='%2312A3AE' d='M1.5 14H30.5Q29.5 16.5 28 18H4Q2.2 16.5 1.5 14Z'/%3E%3C/svg%3E">
 <title>The Workshop · Tushar Wararkar</title>
 <script>
 /* Apply the saved theme before first paint (shared by every page). */
@@ -23,6 +23,7 @@ try{if(!/[?&]still=1/.test(location.search)&&!matchMedia("(prefers-reduced-motio
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Saira+Stencil+One&display=swap">
 <link rel="stylesheet" href="assets/harbour.css">
 <link rel="stylesheet" href="assets/theme-switch.css">
+<link rel="stylesheet" href="assets/effects.css">
 
 <style>
 /* The Workshop's own styles. Colours, type and the shared pieces are in assets/harbour.css. */
@@ -168,8 +169,8 @@ try{if(!/[?&]still=1/.test(location.search)&&!matchMedia("(prefers-reduced-motio
 <header class="bar">
   <div class="wrap bar__in">
     <a class="back" href="index.html#builds" aria-label="Back to Tushar Wararkar's portfolio">
-      <span class="back__box" aria-hidden="true">TW</span>
-      <span class="back__txt"><small>← Back to the portfolio</small><b>Tushar Wararkar</b></span>
+      <svg class="twlogo" viewBox="-8 -1 238 102" aria-hidden="true"><path class="twlogo__t" d="M0 0L88 0L88 22L58 22L58 33.5L30 33.5L30 22L0 22ZM96 0L123 0L129.14 33.5L139.3 33.5L146 0L170 0L176.7 33.5L186.86 33.5L193 0L220 0L213.63 33.5L102.36 33.5Z"/><path class="twlogo__b" d="M58 66.5L58 100L30 100L30 66.5ZM207.37 66.5L201 100L171 100L163.49 66.5L152.51 66.5L145 100L115 100L108.64 66.5Z"/><g class="twlogo__hull"><path class="twlogo__red" d="M-7 37H229Q224 52 214 63H4Q-5 54 -7 37Z"/><path class="twlogo__name" d="M14 44.4H23.4M18.7 44.4V57M28.69 43V52.4Q28.69 55.6 31.89 55.6H32.09Q35.29 55.6 35.29 52.4V43M49.18 44.4H44.68Q41.98 44.4 41.98 47.2Q41.98 50 44.68 50H45.68Q48.38 50 48.38 52.8Q48.38 55.6 45.68 55.6H41.18M55.08 43V57M61.68 43V57M55.08 50H61.68M68.37 57V47.6Q68.37 44.4 71.57 44.4H71.77Q74.97 44.4 74.97 47.6V57M68.37 51.8H74.97M81.66 57V44.4H85.36Q88.26 44.4 88.26 47.2V48.2Q88.26 51 85.36 51H81.66M85.16 51L88.46 57M101.95 43V52.6Q101.95 55.6 104.45 55.6Q106.85 55.6 106.85 52.6V45.6M106.85 52.6Q106.85 55.6 109.25 55.6Q111.75 55.6 111.75 52.6V43M118.45 57V47.6Q118.45 44.4 121.65 44.4H121.85Q125.05 44.4 125.05 47.6V57M118.45 51.8H125.05M131.74 57V44.4H135.44Q138.34 44.4 138.34 47.2V48.2Q138.34 51 135.44 51H131.74M135.24 51L138.54 57M145.03 57V47.6Q145.03 44.4 148.23 44.4H148.43Q151.63 44.4 151.63 47.6V57M145.03 51.8H151.63M158.32 57V44.4H162.02Q164.92 44.4 164.92 47.2V48.2Q164.92 51 162.02 51H158.32M161.82 51L165.12 57M171.62 43V57M178.62 43L173.12 50L178.82 57M184.71 57V47.6Q184.71 44.4 187.91 44.4H188.11Q191.31 44.4 191.31 47.6V57M184.71 51.8H191.31M198 57V44.4H201.7Q204.6 44.4 204.6 47.2V48.2Q204.6 51 201.7 51H198M201.5 51L204.8 57"/></g></svg>
+      <span class="back__txt"><small>← Back to the</small><b>Portfolio</b></span>
     </a>
     <span class="bar__mid">Bay 06 · The Workshop</span>
     <button class="tswitch" id="themeBtn" type="button" aria-label="Dark mode"></button>
@@ -289,7 +290,7 @@ try{if(!/[?&]still=1/.test(location.search)&&!matchMedia("(prefers-reduced-motio
           </div>
           <div class="tags"><span class="tag">HTML · CSS · JavaScript</span><span class="tag">PubChem data</span><span class="tag">Saved favourites</span></div>
         </div>
-        <a class="stage" href="projects/kyc/" target="_blank" rel="noopener" aria-label="Open Know Your Chemical">
+        <a class="stage" data-cursor="Open" href="projects/kyc/" target="_blank" rel="noopener" aria-label="Open Know Your Chemical">
           <span class="phone phone--back"><img src="assets/projects/kyc-periodic.jpg" alt="" width="780" height="1688" decoding="async"></span>
           <span class="phone phone--front"><img src="assets/projects/kyc-home.jpg" alt="Know Your Chemical home screen" width="780" height="1688" decoding="async"></span>
         </a>
@@ -339,7 +340,7 @@ try{if(!/[?&]still=1/.test(location.search)&&!matchMedia("(prefers-reduced-motio
           </div>
           <div class="tags"><span class="tag">HTML · CSS · JavaScript</span><span class="tag">Installable web app</span><span class="tag">Android WebView</span><span class="tag">Works offline</span></div>
         </div>
-        <a class="stage" href="projects/money-meter/" target="_blank" rel="noopener" aria-label="Open Money meter">
+        <a class="stage" data-cursor="Open" href="projects/money-meter/" target="_blank" rel="noopener" aria-label="Open Money meter">
           <span class="phone phone--solo"><img src="assets/projects/money-meter.jpg" alt="Money meter's first screen: Your money, on a meter" width="693" height="1500" loading="lazy" decoding="async"></span>
           <img class="mm-icon" src="projects/money-meter/icon-192.png" alt="" width="192" height="192" loading="lazy" decoding="async">
         </a>
@@ -355,6 +356,7 @@ try{if(!/[?&]still=1/.test(location.search)&&!matchMedia("(prefers-reduced-motio
 </footer>
 
 <script src="assets/theme-switch.js"></script>
+<script src="assets/effects.js"></script>
 <script>
 (function(){
   "use strict";

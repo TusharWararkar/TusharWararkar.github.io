@@ -3,27 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tushar Wararkar, Assistant Manager, Common Commodities at Mahindra (Automotive &amp; Farm Sector). Chemical engineer with four years in sourcing, procurement and tendering across chemicals, oil and gas. Mumbai, India.">
+<meta name="description" content="Tushar Wararkar, Assistant Manager, Common Commodities at Mahindra (Automotive &amp; Farm Sector). Chemical engineer with four years in sourcing and procurement across chemicals, oil and gas. Mumbai, India.">
 <meta name="author" content="Tushar Wararkar">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0F2B47">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tushar Wararkar · Assistant Manager, Common Commodities · Mahindra">
-<meta property="og:description" content="Tushar Wararkar, Assistant Manager, Common Commodities at Mahindra (Automotive &amp; Farm Sector). Chemical engineer with four years in sourcing, procurement and tendering across chemicals, oil and gas. Mumbai, India.">
+<meta property="og:description" content="Tushar Wararkar, Assistant Manager, Common Commodities at Mahindra (Automotive &amp; Farm Sector). Chemical engineer with four years in sourcing and procurement across chemicals, oil and gas. Mumbai, India.">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2B47'/%3E%3Crect x='5' y='10' width='22' height='13' rx='1.5' fill='%23C81E32'/%3E%3Cpath d='M9 12v9M12.5 12v9M16 12v9M19.5 12v9M23 12v9' stroke='%230F2B47' stroke-opacity='.4' stroke-width='1.3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2B47'/%3E%3Cpath fill='%23fff' d='M3.5 6L13.5 6L13.5 10.4L10.09 10.4L10.09 13.1L6.91 13.1L6.91 10.4L3.5 10.4ZM14.41 6L17.48 6L18.22 13.1L19.28 13.1L20.09 6L22.82 6L23.62 13.1L24.69 13.1L25.43 6L28.5 6L27.73 13.1L15.18 13.1ZM10.09 18.9L10.09 26L6.91 26L6.91 18.9ZM27.11 18.9L26.34 26L22.93 26L22.03 18.9L20.88 18.9L19.98 26L16.57 26L15.8 18.9Z'/%3E%3Cpath fill='%23E5283E' d='M1.5 14H30.5Q29.5 16.5 28 18H4Q2.2 16.5 1.5 14Z'/%3E%3C/svg%3E">
 <title>Tushar Wararkar</title>
 <script>
 /* Apply the saved theme before first paint (shared by every page). */
 try{var t=localStorage.getItem("tw-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
 /* Motion is on unless the visitor asked for less (or ?still=1). */
 try{if(!/[?&]still=1/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion")}catch(e){}
+/* The harbour is pinned and driven by the scroll, unless the window is too short for it. */
+try{if(document.documentElement.classList.contains("js-motion")&&innerHeight>=500)document.documentElement.classList.add("pin")}catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Saira+Stencil+One&display=swap">
 <link rel="stylesheet" href="assets/harbour.css">
 <link rel="stylesheet" href="assets/theme-switch.css">
+<link rel="stylesheet" href="assets/effects.css">
 
 <style>
 /* The portfolio's own styles. Colours, type and the shared pieces are in assets/harbour.css. */
@@ -36,17 +39,10 @@ try{if(!/[?&]still=1/.test(location.search)&&!matchMedia("(prefers-reduced-motio
   border-bottom:1px solid var(--rule);
   transition:background-color .6s ease,border-color .6s ease;
 }
-.top__in{max-width:84rem;margin:0 auto;padding:.55rem var(--pad);display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
+.top__in{max-width:84rem;margin:0 auto;padding:.5rem var(--pad);display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;flex:none;margin-right:auto}
-.brand__box{
-  display:grid;place-items:center;width:2.7rem;height:1.6rem;border-radius:3px;flex:none;
-  background:var(--red);color:#fff;font-family:var(--f-stencil);font-size:.95rem;letter-spacing:.08em;
-  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1.5px,transparent 1.5px 5px);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.28);
-}
-.brand__txt{display:flex;flex-direction:column;line-height:1.08}
-.brand__txt b{font-family:var(--f-display);font-weight:700;font-size:1.12rem;letter-spacing:.05em;text-transform:uppercase}
-.brand__txt span{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.08em;color:var(--ink-3)}
+.brand .twlogo{height:2.85rem}
+.brand__txt{padding-left:.7rem;border-left:1px solid var(--rule-strong);font-family:var(--f-mono);font-size:.6rem;line-height:1.35;letter-spacing:.06em;color:var(--ink-3)}
 .top .tswitch{order:2;font-size:13px}
 .nav{
   order:3;position:relative;display:flex;align-items:center;gap:.1rem;width:100%;
@@ -76,17 +72,24 @@ try{if(!/[?&]still=1/.test(location.search)&&!matchMedia("(prefers-reduced-motio
   .brand{margin-right:0}
   .nav{order:0;width:auto;margin:0 0 0 auto;padding:0;overflow:visible;-webkit-mask:none;mask:none}
   .nav .nav__out,.nav__sep{display:none}
-  .nav__ind{bottom:calc(-.55rem - 1px)}
+  .nav__ind{bottom:calc(-.76rem - 1px)}
   .top .tswitch{order:0;margin-left:.6rem}
 }
 
-/* ═════════ HERO: the harbour ═════════ */
+/* ═════════ HERO: the harbour ═════════
+   The sky is painted on .voyage, behind the ripples (assets/effects.js),
+   so the pointer leaves its wake across the sky as well. */
+.voyage{position:relative}
+.voyage::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 48%,var(--sky-low) 100%);
+}
 .hero{
   --sh:max(15rem,min(32.5vw,31rem));
   position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
-  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 48%,var(--sky-low) 100%);
 }
 .sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+.orb{position:absolute;inset:0}
 .sun,.moon{
   position:absolute;right:1.1rem;top:1.3rem;width:3.1rem;aspect-ratio:1;border-radius:50%;
   transition:opacity 1.1s ease,translate 1.4s var(--ease-out);
@@ -160,7 +163,7 @@ try{if(!/[?&]still=1/.test(location.search)&&!matchMedia("(prefers-reduced-motio
   :root:not([data-theme="light"]) .cloud{opacity:.07}
 }
 
-.hero__copy{position:relative;z-index:2;padding-top:clamp(2rem,5vw,3.6rem);padding-bottom:clamp(1rem,2.5vw,1.6rem)}
+.hero__copy{position:relative;z-index:3;width:100%;padding-top:clamp(2rem,5vw,3.6rem);padding-bottom:clamp(1rem,2.5vw,1.6rem)}
 .hero__eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-bottom:1.1rem;max-width:calc(100% - 3.4rem)}
 @media (min-width:900px){.hero__eyebrow{max-width:none}}
 .chip{
@@ -190,9 +193,78 @@ try{if(!/[?&]still=1/.test(location.search)&&!matchMedia("(prefers-reduced-motio
   .actions .btn svg{display:none}
 }
 
-.scene{position:relative;z-index:1;height:var(--sh);margin-top:0}
+.scene{position:relative;z-index:2;height:var(--sh);margin-top:0;pointer-events:none}
 @media (min-width:900px){.scene{margin-top:calc(var(--sh) * -.16)}}
-.scene__svg{position:absolute;left:0;bottom:0;display:block;height:100%;width:max(100%,calc(var(--sh) * 3.0769));will-change:transform}
+.scene__svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+
+/* ── the voyage: the hero stays put while the scroll carries the cargo from ship
+      to plant. (.pin is set in the head: motion allowed, window tall enough.) ── */
+:root{--top-h:5.75rem}
+@media (min-width:1180px){:root{--top-h:3.94rem}}
+.leg,.note,.rail,.cue{display:none}
+.pin{--edge:max(var(--pad),calc((100% - 76rem) / 2 + var(--pad)));--under:0px}
+@supports (height:100svh){.pin{--under:calc(100lvh - 100svh)}}   /* what a phone's address bar hides */
+.pin .voyage{height:calc(430vh - var(--top-h));height:calc(430lvh - var(--top-h))}
+@media (max-width:760px){.pin .voyage{height:calc(370vh - var(--top-h));height:calc(370lvh - var(--top-h))}}
+.pin .voyage::before,.pin .hero{position:sticky;top:var(--top-h);height:calc(100vh - var(--top-h));height:calc(100lvh - var(--top-h))}
+.pin .voyage::before{display:block;margin-bottom:calc(var(--top-h) - 100vh);margin-bottom:calc(var(--top-h) - 100lvh)}
+.pin .scene{position:absolute;inset:0;height:auto;margin:0}
+@media (min-width:900px){.pin .sun,.pin .moon{bottom:auto;top:31%}}
+.pin .hero__copy{padding-top:min(clamp(1.6rem,5vw,3.6rem),5.5vh);padding-bottom:0}
+.pin .hero__name{font-size:min(clamp(3.3rem,12.5vw,7.4rem),16.5vh)}
+@media (min-width:900px) and (max-height:780px){
+  .pin .hero__eyebrow{margin-bottom:.7rem}
+  .pin .hero__role{max-width:52rem;margin-top:.8rem;font-size:1.12rem}
+  .pin .actions{margin-top:1.05rem}
+}
+@media (max-width:520px){
+  .pin .hero__where{display:none}
+  .pin .hero__eyebrow{margin-bottom:.8rem}
+  .pin .hero__role{margin-top:.8rem;font-size:.98rem;line-height:1.45}
+  .pin .actions{gap:.45rem;margin-top:1rem}
+  .pin .actions .btn{padding:.55rem .78rem;font-size:.92rem;letter-spacing:.05em}
+  .pin .actions .btn svg{display:none}
+}
+.pin .leg{
+  position:absolute;z-index:1;left:0;right:0;top:clamp(1.4rem,6.5vh,4rem);display:block;text-align:center;visibility:hidden;will-change:transform,opacity;
+  font-family:var(--f-display);font-weight:800;font-size:min(22.5vw,46vh);line-height:.86;text-transform:uppercase;white-space:nowrap;
+  color:var(--ink);background:linear-gradient(180deg,var(--ink) 30%,color-mix(in srgb,var(--ink) 52%,transparent) 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.pin .leg--red{color:var(--red);background-image:linear-gradient(180deg,var(--red) 30%,color-mix(in srgb,var(--red) 60%,transparent) 90%)}
+.pin .note{
+  position:absolute;z-index:4;left:var(--edge);bottom:calc(4.9rem + var(--under));display:block;visibility:hidden;will-change:transform,opacity;
+  width:min(24rem,calc(100% - var(--pad) * 2));padding:.9rem 1.1rem 1rem;border-radius:12px;color:var(--ink);
+  background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--chip-line);box-shadow:var(--shadow-hi);
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+}
+.note .label{display:block;margin-bottom:.35rem;color:var(--red)}
+.note p{font-size:1.02rem;line-height:1.5}
+.pin .rail{
+  position:absolute;z-index:4;left:var(--edge);right:var(--edge);bottom:calc(1.1rem + var(--under));
+  display:flex;align-items:flex-end;gap:.6rem;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s;
+}
+.pin .rail.is-on{opacity:1;visibility:visible;transition-delay:0s}
+.rail button,.rail a{
+  flex:1;display:flex;flex-direction:column;gap:.4rem;padding:.5rem 0;border:0;background:none;cursor:pointer;text-align:left;text-decoration:none;
+  font-family:var(--f-mono);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(5,15,28,.8);
+}
+.rail a{flex:none;padding-left:.6rem}
+.rail i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.42);overflow:hidden;box-shadow:0 1px 3px rgba(5,15,28,.4)}
+.rail i::before{content:"";display:block;height:100%;border-radius:2px;background:var(--yellow);transform:scaleX(var(--f,0));transform-origin:left}
+.pin .cue{
+  position:absolute;z-index:4;left:50%;bottom:calc(.8rem + var(--under));display:flex;align-items:center;gap:.6rem;transform:translateX(-50%);
+  padding:.42rem .95rem .42rem .6rem;border-radius:999px;background:rgba(6,18,32,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-family:var(--f-mono);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#fff;text-decoration:none;
+  transition:opacity .4s ease,visibility 0s;
+}
+.pin .cue.is-off{opacity:0;visibility:hidden;transition-delay:0s,.4s}
+.cue i{position:relative;flex:none;width:1.05rem;height:1.6rem;border-radius:1rem;border:1.5px solid #fff}
+.cue i::before{content:"";position:absolute;left:50%;top:.25rem;width:3px;height:.38rem;margin-left:-1.5px;border-radius:2px;background:var(--yellow);animation:cue 1.8s var(--ease-out) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+@media (max-width:640px){
+  .rail{gap:.4rem}.rail button,.rail a{font-size:.58rem;letter-spacing:.03em}.rail a{padding-left:.15rem}
+  .pin .note{bottom:calc(4.3rem + var(--under))}.note p{font-size:.95rem}
+}
 
 /* scene paint */
 .k-sea{fill:url(#gSea)}
@@ -239,8 +311,8 @@ try{if(!/[?&]still=1/.test(location.search)&&!matchMedia("(prefers-reduced-motio
 .k-ok{fill:#35D07F} .k-wait{fill:#FFB020}
 .k-beacon{fill:#E5322D;animation:beacon 1.6s steps(1) infinite}
 @keyframes beacon{50%{opacity:.2}}
-.k-beam{fill:rgba(255,212,120,.14)}
-.k-headbeam{fill:rgba(255,236,170,.22)}
+.k-beam{fill:url(#gLamp)}
+.k-headbeam{fill:url(#gHead)}
 .k-lamp{fill:#FFE2A0}
 .k-refl{fill:rgba(255,210,122,.45);animation:shimmer 2.6s ease-in-out infinite}
 @keyframes shimmer{50%{opacity:.35}}
@@ -290,25 +362,18 @@ main{position:relative}
 .stats span{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.04em;line-height:1.45;color:var(--ink-3)}
 
 .pass{position:relative;border-radius:16px;background:var(--surface);border:1px solid var(--rule);box-shadow:var(--shadow);overflow:hidden}
-.pass__head{
-  position:relative;display:flex;justify-content:space-between;gap:1rem;padding:1.05rem 1.1rem .65rem;
-  color:var(--ink-3);border-bottom:1px dashed var(--rule-strong);
+/* the photo runs edge to edge, with no frame, and melts into the card */
+.pass__photo{position:relative;aspect-ratio:1;overflow:hidden;margin-bottom:-2.6rem}
+.pass__photo img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:linear-gradient(#000 66%,transparent 98%);mask-image:linear-gradient(#000 66%,transparent 98%);
 }
-.pass__head::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,var(--haz-1) 0 9px,var(--haz-2) 9px 18px)}
-.porthole{
-  container-type:inline-size;position:relative;width:min(13.5rem,64%);aspect-ratio:1;margin:1.5rem auto .9rem;border-radius:50%;padding:14px;
-  background:radial-gradient(circle at 32% 26%,#F1F4F7,#A7B4C1 55%,#6C7B8A);
-  box-shadow:inset 0 0 0 2px rgba(0,0,0,.22),inset 0 -6px 12px rgba(0,0,0,.25),0 18px 30px -16px rgba(11,26,42,.6);
-}
-.porthole img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px rgba(0,0,0,.28)}
-.porthole::after{
-  content:"";position:absolute;inset:14px;border-radius:50%;pointer-events:none;
-  background:linear-gradient(140deg,rgba(255,255,255,.32),rgba(255,255,255,0) 38%),radial-gradient(circle at 50% 50%,transparent 62%,rgba(0,0,0,.25));
-}
-.porthole i{
-  position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#FBFCFD,#7E8C99 72%);box-shadow:0 1px 1px rgba(0,0,0,.4);
-  transform:rotate(var(--a)) translateY(calc(-50cqw + 7px));
+.pass__name,.pass__sub{position:relative}
+@media (min-width:600px) and (max-width:959px){
+  .pass{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center}
+  .pass__photo{grid-row:1 / span 3;height:100%;aspect-ratio:auto;margin:0}
+  .pass__photo img{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent 99%);mask-image:linear-gradient(90deg,#000 70%,transparent 99%)}
+  .pass__name{align-self:end;padding-top:1.1rem}
 }
 .pass__name{text-align:center;font-family:var(--f-display);font-weight:800;font-size:1.65rem;letter-spacing:.04em;text-transform:uppercase;line-height:1}
 .pass__sub{text-align:center;color:var(--ink-3);margin:.35rem 0 1rem}
@@ -348,37 +413,49 @@ main{position:relative}
 
 /* ── 01 Profile ── */
 .prof{display:grid;gap:2.2rem}
-@media (min-width:960px){.prof{grid-template-columns:minmax(0,1fr) minmax(0,26rem);align-items:center}}
+@media (min-width:960px){.prof{grid-template-columns:minmax(0,1fr) minmax(0,33rem);align-items:center}}
 .bullets li{position:relative;padding-left:1.55rem;margin-bottom:.8rem;color:var(--ink-2)}
 .bullets li:last-child{margin-bottom:0}
 .bullets li::before{content:"";position:absolute;left:.18rem;top:.58em;width:.5rem;height:.5rem;background:var(--orange);transform:rotate(45deg);border-radius:1px}
 .bullets strong{color:var(--ink);font-weight:600}
 .bullets em{font-style:normal;color:var(--red);font-weight:600}
-.labwrap{margin:0;border-radius:16px;background:var(--surface);border:1px solid var(--rule);box-shadow:var(--shadow);padding:1rem 1rem .75rem}
-.lab{display:block;width:100%;height:auto}
-.lab .rule-l{stroke:var(--rule-strong);stroke-width:2}
-.lab .bottle{stroke:var(--ink-3);stroke-width:1.5}
-.lab .bench{fill:var(--ink-3)}
-.lab .glass{fill:none;stroke:var(--ink-2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.lab .liquid{fill:var(--teal);opacity:.6;animation:liq2 9s ease-in-out infinite}
-@keyframes liq2{0%,100%{fill:var(--teal)}40%{fill:var(--orange)}70%{fill:#7B5CE6}}
-.lab .liquid-2{fill:var(--orange);opacity:.55}
-.lab .bub{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center;animation:labbub 2.6s ease-in infinite}
-@keyframes labbub{0%{opacity:0;transform:translateY(0)}25%{opacity:.9}100%{opacity:0;transform:translateY(-22px)}}
-.lab .flame{fill:var(--orange);transform-box:fill-box;transform-origin:50% 100%;animation:flick .45s ease-in-out infinite alternate}
-.lab .vap{fill:none;stroke:var(--ink-3);stroke-width:1.5;stroke-linecap:round;opacity:0;animation:vap 3s ease-out infinite}
-@keyframes vap{0%{opacity:0;transform:translateY(0)}30%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
-.lab .coat{fill:var(--surface);stroke:var(--ink-2);stroke-width:1.6}
-.lab .badge{fill:var(--red)}
-.lab .arm{transform-box:view-box;transform-origin:300px 203px;animation:pour 4.2s ease-in-out infinite}
-@keyframes pour{0%,100%{transform:rotate(0)}45%{transform:rotate(-5deg)}}
-.lab .skin{fill:var(--skin)}
-.lab .hair{fill:var(--hair)}
-.lab .specs{fill:rgba(127,216,224,.35);stroke:var(--ink);stroke-width:2}
-.lab .screen{fill:var(--panel);stroke:var(--ink-2);stroke-width:1.5}
-.lab .bar{fill:var(--teal);transform-box:fill-box;transform-origin:50% 100%;animation:bars 3.2s ease-in-out infinite}
-@keyframes bars{50%{transform:scaleY(.55)}}
-.lab__cap{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);text-align:center;margin-top:.35rem}
+/* the in-house lab: room, glassware and person are SVG, the liquids are drawn by assets/lab.js */
+.labwrap{
+  --lb-wall1:#D3E0EA; --lb-wall2:#9FB5C6; --lb-tile:rgba(255,255,255,.3); --lb-frame:#F4F7FA;
+  --lb-top1:#F2F5F7; --lb-top2:#AEBBC6; --lb-fr1:#5C6E7F; --lb-fr2:#394857;
+  --lb-coat1:#FFFFFF; --lb-coat2:#EEF3F7; --lb-coat3:#BFCDD9; --lb-seam:#9DB0C0; --lb-glass:rgba(52,84,112,.62);
+  margin:0;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--rule);box-shadow:var(--shadow-hi);
+}
+:root[data-theme="dark"] .labwrap{
+  --lb-wall1:#1B3044; --lb-wall2:#0B1826; --lb-tile:rgba(255,255,255,.035); --lb-frame:#33475A;
+  --lb-top1:#5B6D7E; --lb-top2:#2B3A49; --lb-fr1:#1C2937; --lb-fr2:#0E1722;
+  --lb-coat1:#DDE6EE; --lb-coat2:#C3CFDA; --lb-coat3:#7F92A4; --lb-seam:#7389A0; --lb-glass:rgba(168,208,236,.62);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .labwrap{
+    --lb-wall1:#1B3044; --lb-wall2:#0B1826; --lb-tile:rgba(255,255,255,.035); --lb-frame:#33475A;
+    --lb-top1:#5B6D7E; --lb-top2:#2B3A49; --lb-fr1:#1C2937; --lb-fr2:#0E1722;
+    --lb-coat1:#DDE6EE; --lb-coat2:#C3CFDA; --lb-coat3:#7F92A4; --lb-seam:#7389A0; --lb-glass:rgba(168,208,236,.62);
+  }
+}
+.labview{position:relative;aspect-ratio:720/520;overflow:hidden}
+.labview__l{position:absolute;inset:0;display:block;width:100%;height:100%}
+.lb-t{fill:#7FB9C6;font-family:var(--f-mono);font-size:9px;letter-spacing:.06em}
+.lb-n{fill:#E8FFFC;font-family:var(--f-display);font-weight:800;font-size:25px}
+.lb-d{font-family:var(--f-mono);font-weight:500;font-size:14px}
+.lb-d--r{fill:#FF8157}.lb-d--g{fill:#59E3A0;font-size:11.4px}
+.lb-shine{opacity:.8}
+.lb-hot{fill:#FF7A33;opacity:.75;animation:lb-hot 1.4s ease-in-out infinite}
+@keyframes lb-hot{50%{opacity:.5}}
+.lb-led{animation:lb-hot 1.1s steps(2) infinite}
+.lb-flow{stroke-dasharray:10 16;animation:lb-flow 1.1s linear infinite}
+.lb-flow--r{animation-direction:reverse}
+@keyframes lb-flow{to{stroke-dashoffset:-26}}
+.lb-man{transform-box:fill-box;transform-origin:50% 100%;animation:lb-breathe 4.6s ease-in-out infinite}
+@keyframes lb-breathe{50%{transform:scaleY(1.006)}}
+.lb-knob{transform-box:view-box;transform-origin:216px 423px;transition:transform 1s var(--ease-out)}
+.labview:hover .lb-knob{transform:rotate(110deg)}
+.lab__cap{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);text-align:center;padding:.75rem 1rem .8rem}
 
 /* ── 02 Experience: the voyage log ── */
 .log{display:flex;flex-direction:column;gap:1.1rem}
@@ -464,7 +541,46 @@ main{position:relative}
 .stamp small{font-family:var(--f-mono);font-size:.58rem;font-weight:500;letter-spacing:.17em;text-transform:uppercase}
 .stamp b{font-family:var(--f-display);font-size:1.08rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}
 
-/* ── 06 After hours: two containers ── */
+/* the certificates themselves: papers that tilt under the pointer and pop up (assets/lightbox.js) */
+.cert{--sc:var(--teal);position:relative;display:block;text-decoration:none;color:var(--ink);perspective:900px}
+.cert:nth-child(2n){--sc:var(--red)}
+.cert__paper{
+  position:relative;display:block;overflow:hidden;border-radius:5px;background:#fff;border:1px solid var(--rule);box-shadow:var(--shadow);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--rz,0px));transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out);
+}
+.cert__paper img{display:block;width:100%;height:auto}
+.cert__paper::after{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s ease;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.7),rgba(255,255,255,0) 42%),linear-gradient(120deg,rgba(11,122,132,.1),rgba(200,30,50,.1));
+}
+.cert:hover .cert__paper,.cert:focus-visible .cert__paper{--rz:26px;box-shadow:0 34px 50px -26px rgba(6,18,32,.62)}
+.cert:hover .cert__paper::after{opacity:1}
+.cert .stamp{pointer-events:none;transition:transform .5s var(--ease-out)}
+.cert:hover .stamp{transform:rotate(0) translateY(-3px) scale(1.03)}
+.certs{display:grid;gap:1.6rem 1.1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:700px){.certs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1060px){.certs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.certs .stamp{--sc:inherit;position:relative;z-index:1;display:flex;width:calc(100% - .7rem);min-height:4.6rem;justify-content:center;margin:-2.7rem auto 0;padding:.5rem .65rem}
+.certs .cert:nth-child(odd) .stamp{color:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--teal)}
+.certs .cert:nth-child(even) .stamp{--r:1.4deg;color:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--red)}
+.certs .stamp small{font-size:.54rem;letter-spacing:.1em}
+.certs .stamp b{font-size:1rem}
+.certs__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1.5rem;margin:clamp(2.2rem,5vw,3rem) 0 1.1rem}
+.cert--big{display:grid;gap:1.1rem;align-items:center}
+@media (min-width:560px){.cert--big{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.4rem}}
+.cert__t{display:block;font-family:var(--f-display);font-weight:800;font-size:clamp(1.5rem,2.6vw,1.9rem);line-height:1;letter-spacing:.01em;text-transform:uppercase}
+.cert__m{display:block;margin-top:.6rem;font-family:var(--f-mono);font-size:.74rem;line-height:1.6;color:var(--ink-3)}
+.cert__n{display:inline-block;margin-bottom:.7rem;padding:.16rem .5rem;border-radius:3px;background:var(--red);color:var(--on-red);font-family:var(--f-mono);font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.cert--big .go{margin-top:.9rem}
+.cert--big:hover .go span{translate:4px 0}
+:root[data-theme="dark"] .cert__paper img{filter:brightness(.86);transition:filter .4s ease}
+:root[data-theme="dark"] .cert:hover .cert__paper img{filter:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .cert__paper img{filter:brightness(.86);transition:filter .4s ease}
+  :root:not([data-theme="light"]) .cert:hover .cert__paper img{filter:none}
+}
+
+/* ── 06 After hours: three containers ── */
 .after__intro{display:grid;gap:1rem;max-width:68ch;color:var(--ink-2);margin-bottom:clamp(1.6rem,4vw,2.4rem)}
 .after__intro a{color:var(--red);text-underline-offset:3px}
 .yard{display:grid;gap:1.4rem}
@@ -508,6 +624,42 @@ main{position:relative}
 .crate:nth-child(2){--crc:var(--orange)}
 .crate:nth-child(3){--crc:var(--red)}
 
+/* the Sketchbook: drawings pegged to a mooring line. The script swings them when the row moves. */
+.box--art{margin-top:1.4rem}
+.hold--art{padding:0}
+.pegs{
+  --gap:clamp(1.1rem,2.6vw,2rem);position:relative;display:flex;gap:var(--gap);padding:2.5rem clamp(1.3rem,3vw,2.3rem) 1.9rem;overflow-x:auto;scrollbar-width:none;
+  background:repeating-linear-gradient(64deg,#D8B67C 0 3px,#9A7442 3px 5.5px) 0 1.72rem/100% 5px no-repeat local;
+}
+.pegs::-webkit-scrollbar{display:none}
+.sheet{position:relative;flex:none;width:clamp(9.6rem,17.4vw,12.9rem);text-decoration:none;color:inherit;transform:rotate(var(--a,0deg));transform-origin:50% -.7rem}
+.sheet__p{display:block;position:relative;transform-origin:50% -.7rem;animation:sway var(--sd,5s) ease-in-out var(--sl,0s) infinite alternate}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+.sheet__p::before,.sheet__p::after{
+  content:"";position:absolute;z-index:2;top:-1.15rem;left:18%;width:.5rem;height:1.75rem;border-radius:2px 2px 3px 3px;
+  background:linear-gradient(90deg,#E7C58E,#C2955A 60%,#A67A42);box-shadow:0 2px 3px rgba(0,0,0,.35),inset 0 -.62rem 0 -.5rem rgba(0,0,0,.35);
+}
+.sheet__p::after{left:auto;right:18%}
+.sheet__i{display:block;overflow:hidden;border-radius:2px;background:#F7F3EA;box-shadow:0 22px 26px -18px rgba(4,12,22,.6),0 2px 5px rgba(4,12,22,.18);transition:scale .55s var(--ease-out),box-shadow .55s var(--ease-out);transform-origin:50% 0}
+.sheet__i img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.sheet:hover .sheet__i,.sheet:focus-visible .sheet__i{scale:1.05;box-shadow:0 34px 34px -20px rgba(4,12,22,.7),0 2px 5px rgba(4,12,22,.2)}
+.sheet:focus-visible{outline-offset:8px}
+/* no dead gaps: on a moving line, every spot belongs to the nearest drawing */
+.sheet::before{content:"";position:absolute;inset:-1rem calc(var(--gap) / -2 - 1px) 0}
+.sheet__t{display:block;margin-top:1rem;text-align:center;line-height:1.25}
+.sheet__t b{display:block;font-family:var(--f-display);font-weight:700;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase}
+.sheet__t small{display:block;font-family:var(--f-mono);font-size:.64rem;color:var(--ink-3)}
+/* the ink arrives after the paper, as if it were being drawn */
+.js-motion .box--art.rv:not(.is-inked) .sheet__i img{-webkit-mask:linear-gradient(102deg,#000 44%,transparent 56%) 100% 0/260% 100% no-repeat;mask:linear-gradient(102deg,#000 44%,transparent 56%) 100% 0/260% 100% no-repeat}
+.js-motion .box--art.rv.is-in:not(.is-inked) .sheet__i img{-webkit-mask-position:0 0;mask-position:0 0;transition:mask-position 1.9s cubic-bezier(.45,.1,.3,1) var(--ink,.5s),-webkit-mask-position 1.9s cubic-bezier(.45,.1,.3,1) var(--ink,.5s)}
+.box__foot .mono{color:var(--ink-3)}
+.rowbtns{display:flex;gap:.45rem}
+.rowbtn{display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border-radius:50%;border:1.5px solid var(--rule-strong);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .25s ease,background-color .25s ease,color .25s ease}
+.rowbtn:hover{border-color:var(--red);background:var(--red);color:var(--on-red)}
+.rowbtn svg{width:1.05rem;height:1.05rem}
+.rowbtn .is-play,.rowbtn[aria-pressed="true"] .is-pause{display:none}
+.rowbtn[aria-pressed="true"] .is-play{display:block}
+
 /* ── 07 Contact: an RFQ ── */
 .rfq{
   position:relative;overflow:hidden;border-radius:16px;padding:clamp(1.6rem,4.5vw,3rem);
@@ -517,17 +669,35 @@ main{position:relative}
 .rfq__head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;color:var(--panel-ink-2);margin-bottom:1.4rem}
 .rfq__h{font-size:clamp(2rem,5.4vw,3.6rem);font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:.95;max-width:16ch}
 .rfq__p{margin-top:1.1rem;max-width:58ch;color:var(--panel-ink-2);font-size:1.05rem}
-.rfq__links{display:grid;gap:.6rem;margin-top:1.8rem}
-@media (min-width:760px){.rfq__links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rfq__links{display:grid;gap:.7rem;margin-top:2rem}
+@media (min-width:840px){.rfq__links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .clink{
-  display:flex;flex-direction:column;gap:.25rem;padding:.95rem 1rem;border-radius:10px;text-decoration:none;
+  --bc:var(--red);
+  position:relative;display:flex;align-items:center;gap:1rem;padding:.9rem 1rem .9rem .9rem;border-radius:14px;text-decoration:none;overflow:hidden;
   background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
-  transition:background-color .3s ease,border-color .3s ease,translate .5s var(--ease-out);
+  transition:border-color .3s ease,translate .5s var(--ease-out);
 }
-.clink:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.25);translate:0 -3px}
-.clink span{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--panel-ink-2)}
-.clink b{font-weight:600;font-size:1rem;overflow-wrap:anywhere;color:#fff}
-.colophon{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding:1.5rem 0 2.6rem;color:var(--ink-3)}
+/* the brand colour floods in from the logo */
+.clink::before{content:"";position:absolute;left:2.4rem;top:50%;width:2px;aspect-ratio:1;border-radius:50%;background:var(--bc);opacity:.34;scale:0;transition:scale .8s var(--ease-out);translate:-50% -50%}
+.clink:hover::before,.clink:focus-visible::before{scale:640}
+.clink:hover{border-color:rgba(255,255,255,.3);translate:0 -3px}
+.clink__logo{position:relative;flex:none;display:grid;place-items:center;width:3.3rem;height:3.3rem;border-radius:12px;background:var(--bg,var(--bc));color:var(--fc,#fff);box-shadow:0 10px 20px -10px rgba(0,0,0,.6);transition:transform .5s var(--ease-out),rotate .6s var(--ease-out)}
+.clink:hover .clink__logo{rotate:-6deg}
+.clink__logo svg{display:block;width:1.65rem;height:1.65rem}
+.clink__txt{position:relative;display:flex;flex-direction:column;gap:.15rem;min-width:0;flex:1}
+.clink small{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--panel-ink-2)}
+.clink b{font-weight:600;font-size:1.05rem;line-height:1.25;overflow-wrap:anywhere;color:#fff}
+@media (max-width:460px){.clink{gap:.8rem;padding:.8rem}.clink b{font-size:clamp(.8rem,3.9vw,1.05rem)}.clink__logo{width:3rem;height:3rem}}
+@media (max-width:385px){.clink__go{display:none}}
+.clink__go{position:relative;font-size:1.1rem;color:var(--panel-ink-2);transition:translate .4s var(--ease-out),color .3s ease}
+.clink:hover .clink__go{translate:3px -3px;color:#fff}
+.clink--mail{--bc:#D3283C}
+.clink--in{--bc:#0A66C2}
+.clink--gh{--bc:#8B96A3;--bg:#fff;--fc:#161B22}
+.clink--gh .clink__logo svg{width:2.1rem;height:2.1rem}
+.clink--ig{--bc:#D62976;--bg:radial-gradient(circle at 28% 106%,#FFD776 0,#F9A13A 22%,#F0503C 44%,#D62976 62%,#962FBF 84%,#4F5BD5 104%)}
+.rfq .rfq__cv{margin-top:1.1rem;--btn-bg:transparent;--btn-line:rgba(255,255,255,.3);color:#fff}
+.rfq .rfq__cv:hover{border-color:#fff}
 
 /* ═════════ MOTION ═════════
    Long, soft expo-out easing. Content rises a little as it arrives,
@@ -552,8 +722,8 @@ main{position:relative}
 <header class="top">
   <div class="top__in">
     <a class="brand" href="#hero" aria-label="Tushar Wararkar, back to the top">
-      <span class="brand__box" aria-hidden="true">TW</span>
-      <span class="brand__txt"><b>Tushar Wararkar</b><span>Sourcing &amp; procurement</span></span>
+      <svg class="twlogo" viewBox="-8 -1 238 102" aria-hidden="true"><path class="twlogo__t" d="M0 0L88 0L88 22L58 22L58 33.5L30 33.5L30 22L0 22ZM96 0L123 0L129.14 33.5L139.3 33.5L146 0L170 0L176.7 33.5L186.86 33.5L193 0L220 0L213.63 33.5L102.36 33.5Z"/><path class="twlogo__b" d="M58 66.5L58 100L30 100L30 66.5ZM207.37 66.5L201 100L171 100L163.49 66.5L152.51 66.5L145 100L115 100L108.64 66.5Z"/><g class="twlogo__hull"><path class="twlogo__red" d="M-7 37H229Q224 52 214 63H4Q-5 54 -7 37Z"/><path class="twlogo__name" d="M14 44.4H23.4M18.7 44.4V57M28.69 43V52.4Q28.69 55.6 31.89 55.6H32.09Q35.29 55.6 35.29 52.4V43M49.18 44.4H44.68Q41.98 44.4 41.98 47.2Q41.98 50 44.68 50H45.68Q48.38 50 48.38 52.8Q48.38 55.6 45.68 55.6H41.18M55.08 43V57M61.68 43V57M55.08 50H61.68M68.37 57V47.6Q68.37 44.4 71.57 44.4H71.77Q74.97 44.4 74.97 47.6V57M68.37 51.8H74.97M81.66 57V44.4H85.36Q88.26 44.4 88.26 47.2V48.2Q88.26 51 85.36 51H81.66M85.16 51L88.46 57M101.95 43V52.6Q101.95 55.6 104.45 55.6Q106.85 55.6 106.85 52.6V45.6M106.85 52.6Q106.85 55.6 109.25 55.6Q111.75 55.6 111.75 52.6V43M118.45 57V47.6Q118.45 44.4 121.65 44.4H121.85Q125.05 44.4 125.05 47.6V57M118.45 51.8H125.05M131.74 57V44.4H135.44Q138.34 44.4 138.34 47.2V48.2Q138.34 51 135.44 51H131.74M135.24 51L138.54 57M145.03 57V47.6Q145.03 44.4 148.23 44.4H148.43Q151.63 44.4 151.63 47.6V57M145.03 51.8H151.63M158.32 57V44.4H162.02Q164.92 44.4 164.92 47.2V48.2Q164.92 51 162.02 51H158.32M161.82 51L165.12 57M171.62 43V57M178.62 43L173.12 50L178.82 57M184.71 57V47.6Q184.71 44.4 187.91 44.4H188.11Q191.31 44.4 191.31 47.6V57M184.71 51.8H191.31M198 57V44.4H201.7Q204.6 44.4 204.6 47.2V48.2Q204.6 51 201.7 51H198M201.5 51L204.8 57"/></g></svg>
+      <span class="brand__txt">Sourcing &amp;<br>procurement</span>
     </a>
     <nav class="nav" id="nav" aria-label="Sections">
       <span class="nav__ind" id="navInd" aria-hidden="true"></span>
@@ -573,18 +743,19 @@ main{position:relative}
   </div>
 </header>
 
-<!-- ── HERO: the harbour, port to plant ── -->
-<header class="hero" id="hero">
+<!-- ── HERO: the harbour, port to plant. Scrolling through .voyage plays the scene. ── -->
+<div class="voyage" id="hero">
+<header class="hero" id="harbour">
   <div class="sky" aria-hidden="true">
     <span class="stars"></span><span class="stars stars--b"></span>
     <span class="cloud" style="--x:6vw;--y:13%;--w:9rem;--dur:95s;--dl:-20s"></span>
     <span class="cloud" style="--x:58vw;--y:30%;--w:6rem;--dur:70s;--dl:-52s"></span>
     <span class="cloud" style="--x:40vw;--y:6%;--w:5rem;--dur:120s;--dl:-85s"></span>
     <span class="cloud" style="--x:24vw;--y:44%;--w:11rem;--dur:140s;--dl:-10s"></span>
-    <span class="sun"></span><span class="moon"></span>
+    <span class="orb" id="orb"><span class="sun"></span><span class="moon"></span></span>
   </div>
 
-  <div class="hero__copy wrap">
+  <div class="hero__copy wrap" id="heroCopy">
     <div class="hero__eyebrow hi" style="--d:.05s">
       <span class="chip"><span class="led"></span><span><span class="full">Assistant</span><span class="short">Asst.</span> Manager · Common Commodities</span></span>
       <span class="hero__where">Mahindra · AFS · Mumbai</span>
@@ -601,20 +772,26 @@ main{position:relative}
         Résumé
       </a>
       <a class="btn" href="https://www.linkedin.com/in/tusharwararkarce/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5V17M7.5 7.4v.1M11.8 17v-3.6a2.2 2.2 0 0 1 4.4 0V17"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 1.5h16A2.5 2.5 0 0 1 22.5 4v16a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 20V4A2.5 2.5 0 0 1 4 1.5ZM5.3 9.6V18.5H8.2V9.6ZM6.75 5.1A1.7 1.7 0 1 0 6.75 8.5A1.7 1.7 0 1 0 6.75 5.1ZM10 9.6V18.5H12.9V13.9C12.9 12.7 13.5 11.9 14.6 11.9C15.7 11.9 16.1 12.7 16.1 13.9V18.5H19V13.4C19 10.7 17.6 9.4 15.7 9.4C14.3 9.4 13.3 10.1 12.800 11V9.6Z"/></svg>
         LinkedIn
       </a>
     </div>
   </div>
 
+  <!-- One giant word for each leg of the voyage. They rise behind the port. -->
+  <p class="leg" aria-hidden="true">Source.</p>
+  <p class="leg" aria-hidden="true">Negotiate.</p>
+  <p class="leg" aria-hidden="true">Expedite.</p>
+  <p class="leg leg--red" aria-hidden="true">Deliver.</p>
+
   <!-- The scene: a ship berths, the crane lifts a tank container onto a truck,
-       the truck takes it to the Auto & Farm plant, a tractor or an SUV rolls out.
-       Moving parts are driven by the script at the bottom of the page. -->
+       the truck takes it to the Auto & Farm plant, a tractor and an SUV roll out.
+       Moving parts and the camera are driven by the script at the bottom of the page. -->
   <div class="scene" id="scene">
-    <svg class="scene__svg" id="sceneSvg" viewBox="20 0 1600 520" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="sceneT">
-      <title id="sceneT">A container ship berths at the port, a crane lifts a chemical tank container onto a truck, and the truck drives it to an auto and farm plant, where a chemist runs a test and a new tractor or SUV rolls out.</title>
+    <svg class="scene__svg" id="sceneSvg" viewBox="20 0 1600 520" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="sceneT">
+      <title id="sceneT">A container ship berths at the port, a crane lifts a chemical tank container onto a truck, and the truck drives it to an auto and farm plant, where a chemist runs a test and a new tractor and an SUV roll out.</title>
       <defs>
-        <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="gSea" gradientUnits="userSpaceOnUse" x1="0" y1="424" x2="0" y2="620">
           <stop offset="0" style="stop-color:var(--sea-1)"/>
           <stop offset="1" style="stop-color:var(--sea-2)"/>
         </linearGradient>
@@ -622,6 +799,11 @@ main{position:relative}
         <pattern id="pLat" width="16" height="14" patternUnits="userSpaceOnUse"><path d="M0 1 8 13 16 1" fill="none" style="stroke:var(--crane-3)" stroke-width="1.6"/></pattern>
         <pattern id="pHaz" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="14" style="fill:var(--haz-1)"/><rect x="7" width="7" height="14" style="fill:var(--haz-2)"/></pattern>
         <pattern id="pWave" width="80" height="12" patternUnits="userSpaceOnUse"><path d="M0 7 Q20 1 40 7 T80 7" fill="none" style="stroke:var(--wave)" stroke-width="2" stroke-linecap="round"/></pattern>
+        <linearGradient id="gHead" x1="0" x2="1"><stop offset="0" stop-color="#FFECAA" stop-opacity=".5"/><stop offset=".45" stop-color="#FFECAA" stop-opacity=".16"/><stop offset="1" stop-color="#FFECAA" stop-opacity="0"/></linearGradient>
+        <linearGradient id="gLamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD478" stop-opacity=".34"/><stop offset="1" stop-color="#FFD478" stop-opacity=".05"/></linearGradient>
+        <pattern id="pCity" width="18" height="30" patternUnits="userSpaceOnUse"><path d="M3 4h2.4v3.4H3zM9 4h2.4v3.4H9zM3 14h2.4v3.4H3zM15 14h2.4v3.4H15zM9 24h2.4v3.4H9zM15 24h2.4v3.4H15z" style="fill:var(--citywin)"/></pattern>
+        <linearGradient id="gWall" gradientUnits="userSpaceOnUse" x1="0" y1="478" x2="0" y2="640"><stop offset="0" stop-color="#050F1A" stop-opacity="0"/><stop offset="1" stop-color="#050F1A" stop-opacity=".42"/></linearGradient>
+        <pattern id="pWall" x="770" y="483" width="96" height="38" patternUnits="userSpaceOnUse"><path d="M0 .5H96M.5 0V19M48.5 19V38M0 19.5H96" fill="none" stroke="rgba(0,0,0,.1)" stroke-width="1"/></pattern>
         <symbol id="box" viewBox="0 0 56 26">
           <rect width="56" height="26" rx="1"/>
           <rect width="56" height="26" fill="url(#pRib)"/>
@@ -640,7 +822,8 @@ main{position:relative}
         </symbol>
       </defs>
 
-      <!-- far shore: hills, a refinery, the city -->
+      <!-- far shore: hills, a refinery, the city (drifts a little as the camera moves) -->
+      <g id="far">
       <path class="k-far2" d="M-3000 422V394C-2400 382-1800 398-1200 388S-400 374 0 386C120 382 200 366 300 372C380 376 430 394 520 390C640 386 700 398 790 394L1160 394C1250 382 1330 374 1420 382C1500 388 1560 380 1600 386C2200 374 3000 394 4600 388V422Z"/>
       <g class="k-far">
         <rect x="38" y="356" width="36" height="36" rx="2"/><ellipse cx="56" cy="356" rx="18" ry="4.5"/>
@@ -652,18 +835,17 @@ main{position:relative}
         <rect x="256" y="300" width="4" height="92"/>
         <rect x="266" y="368" width="44" height="24"/>
         <rect x="1150" y="318" width="24" height="76"/><rect x="1178" y="296" width="20" height="98"/><rect x="1202" y="330" width="28" height="64"/>
-        <rect x="1258" y="262" width="26" height="60"/><rect x="1290" y="276" width="22" height="46"/><rect x="1330" y="252" width="30" height="70"/>
-        <rect x="1374" y="270" width="24" height="52"/><rect x="1410" y="258" width="18" height="64"/><rect x="1474" y="266" width="28" height="56"/>
-        <rect x="1520" y="280" width="24" height="42"/><rect x="1570" y="300" width="40" height="94"/><rect x="1630" y="322" width="30" height="72"/>
+        <rect x="1258" y="262" width="26" height="132"/><rect x="1290" y="276" width="22" height="118"/><rect x="1330" y="252" width="30" height="142"/>
+        <rect x="1374" y="270" width="24" height="124"/><rect x="1410" y="258" width="18" height="136"/><rect x="1474" y="266" width="28" height="128"/>
+        <rect x="1520" y="280" width="24" height="114"/><rect x="1570" y="300" width="40" height="94"/><rect x="1630" y="322" width="30" height="72"/>
         <rect x="1680" y="296" width="26" height="98"/><rect x="1740" y="330" width="44" height="64"/>
       </g>
+      <g fill="url(#pCity)"><rect x="1150" y="321" width="24" height="70"/><rect x="1178" y="299" width="20" height="92"/><rect x="1202" y="333" width="28" height="58"/><rect x="1258" y="265" width="26" height="126"/><rect x="1290" y="279" width="22" height="112"/><rect x="1330" y="255" width="30" height="136"/><rect x="1374" y="273" width="24" height="118"/><rect x="1410" y="261" width="18" height="130"/><rect x="1474" y="269" width="28" height="122"/><rect x="1520" y="283" width="24" height="108"/><rect x="1570" y="303" width="40" height="88"/><rect x="1630" y="325" width="30" height="66"/><rect x="1680" y="299" width="26" height="92"/><rect x="1740" y="333" width="44" height="58"/></g>
       <path class="k-flame" d="M258 300c-6-7-3-14 0-21 3 7 6 14 0 21z"/>
       <g class="n-only" fill="#FFC44D">
         <circle cx="56" cy="366" r="1.3"/><circle cx="95" cy="373" r="1.3"/><circle cx="167" cy="330" r="1.3"/><circle cx="167" cy="350" r="1.3"/>
         <circle cx="182" cy="346" r="1.3"/><circle cx="222" cy="354" r="1.3"/><circle cx="288" cy="378" r="1.3"/>
-        <circle cx="1186" cy="310" r="1.2"/><circle cx="1186" cy="330" r="1.2"/><circle cx="1216" cy="344" r="1.2"/><circle cx="1268" cy="276" r="1.2"/>
-        <circle cx="1344" cy="266" r="1.2"/><circle cx="1418" cy="272" r="1.2"/><circle cx="1488" cy="280" r="1.2"/><circle cx="1590" cy="316" r="1.2"/>
-        <circle cx="1692" cy="312" r="1.2"/><circle cx="1760" cy="344" r="1.2"/>
+      </g>
       </g>
 
       <!-- gulls by day -->
@@ -673,7 +855,7 @@ main{position:relative}
       </g>
 
       <!-- the sea -->
-      <rect class="k-sea" x="-3000" y="424" width="3780" height="96"/>
+      <rect class="k-sea" x="-3000" y="424" width="3780" height="1600"/>
 
       <!-- the ship -->
       <g id="ship">
@@ -710,9 +892,12 @@ main{position:relative}
       </g>
 
       <!-- water in front of the hull, and the waves -->
-      <rect class="k-seafront" x="-3000" y="430" width="3772" height="90"/>
-      <rect class="wavebelt" x="-3080" y="436" width="3860" height="12" fill="url(#pWave)"/>
-      <rect class="wavebelt wavebelt--b" x="-3080" y="466" width="3860" height="12" fill="url(#pWave)" opacity=".6"/>
+      <rect class="k-seafront" x="-3000" y="430" width="3772" height="1600"/>
+      <rect class="wavebelt" x="-3080" y="436" width="3950" height="12" fill="url(#pWave)"/>
+      <rect class="wavebelt wavebelt--b" x="-3080" y="466" width="3950" height="12" fill="url(#pWave)" opacity=".6"/>
+      <rect class="wavebelt" x="-3080" y="500" width="3950" height="12" fill="url(#pWave)" opacity=".4"/>
+      <rect class="wavebelt wavebelt--b" x="-3080" y="540" width="3950" height="12" fill="url(#pWave)" opacity=".28"/>
+      <rect class="wavebelt" x="-3080" y="588" width="3950" height="12" fill="url(#pWave)" opacity=".18"/>
       <g class="n-only">
         <rect class="k-refl" x="626" y="447" width="48" height="2" rx="1"/>
         <rect class="k-refl" x="635" y="454" width="32" height="2" rx="1" style="animation-delay:-.9s"/>
@@ -726,9 +911,10 @@ main{position:relative}
 
       <!-- the quay -->
       <rect class="k-quaytop" x="770" y="430" width="3830" height="48"/>
-      <rect class="k-quay" x="770" y="478" width="3830" height="42"/>
+      <rect class="k-quay" x="770" y="478" width="3830" height="1600"/>
+      <rect x="770" y="478" width="3830" height="1600" fill="url(#pWall)"/><rect x="770" y="478" width="3830" height="1600" fill="url(#gWall)"/>
       <rect x="770" y="478" width="3830" height="5" fill="url(#pHaz)"/>
-      <rect class="k-quay2" x="766" y="430" width="10" height="90"/>
+      <rect class="k-quay2" x="766" y="430" width="10" height="1600"/>
       <rect class="k-fender" x="759" y="436" width="9" height="26" rx="3"/>
       <path class="k-chassis" d="M786 430V423H796V430ZM783.5 422H798.5V418.5H783.5Z"/>
       <line class="k-lane" x1="800" y1="471" x2="4600" y2="471"/>
@@ -811,26 +997,34 @@ main{position:relative}
 
       <!-- finished vehicles waiting inside the plant (moved by the script) -->
       <g id="suv" visibility="hidden">
-        <path class="k-suv" d="M1412 448V434Q1412 429 1417 428L1430 426 1440 414Q1442 412 1445 412H1468Q1472 412 1474 416L1481 427Q1488 428 1488 434V448Z"/>
-        <path class="k-win" d="M1443 416H1456V426H1434ZM1459 416H1468Q1470 416 1471 418L1476 426H1459Z"/>
-        <rect class="k-chassis" x="1410" y="444" width="80" height="4" rx="2"/>
-        <rect class="k-light" x="1484" y="430" width="4" height="3" rx="1"/>
-        <path id="suvBeam" class="n-only k-headbeam" d="M1488 431.5 1580 420V452Z"/>
-        <g class="wheel" data-cx="1428" data-cy="454"><circle class="k-tyre" cx="1428" cy="454" r="8"/><circle class="k-hub" cx="1428" cy="454" r="3.4"/><rect class="k-tyre" x="1427.2" y="450.8" width="1.6" height="2.2"/></g>
-        <g class="wheel" data-cx="1472" data-cy="454"><circle class="k-tyre" cx="1472" cy="454" r="8"/><circle class="k-hub" cx="1472" cy="454" r="3.4"/><rect class="k-tyre" x="1471.2" y="450.8" width="1.6" height="2.2"/></g>
+        <rect class="k-tyre" x="1404.5" y="421" width="6" height="19" rx="3"/><rect class="k-hub" x="1404" y="428" width="2" height="5" rx="1"/>
+        <path class="k-suv" d="M1410 448V430Q1410 427 1412 426V411Q1412 407 1416 407H1455Q1458.5 407 1460 409.5L1468.5 425.5H1485Q1492 426 1492 433V448Z"/>
+        <path class="k-truck2" d="M1410 437H1492V448H1410Z"/>
+        <path class="k-win" d="M1416 411.5H1428V424.5H1416ZM1431 411.5H1443V424.5H1431ZM1446 411.5H1455.5L1462.5 424.5H1446Z"/>
+        <path d="M1418 411.5 1424 411.5 1419 424.5H1416V416ZM1449 411.5H1453L1449 424.5H1446Z" fill="rgba(255,255,255,.28)"/>
+        <path d="M1429.5 426V443M1444.5 426V443M1465 426V436" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1"/>
+        <path class="k-chassis" d="M1433 430H1438V431.5H1433ZM1448 430H1453V431.5H1448ZM1417 404H1454V405.5H1417ZM1420 405.5H1422V407H1420ZM1449 405.5H1451V407H1449ZM1408 443.5H1495V449H1408ZM1416 449A12 12 0 0 1 1440 449ZM1462 449A12 12 0 0 1 1486 449Z"/>
+        <path class="k-chassis" d="M1465.5 419H1470V424H1467.5Z"/>
+        <rect class="k-light" x="1487" y="429" width="5" height="4.5" rx="1"/><rect x="1410" y="429" width="2.6" height="5.5" rx=".8" fill="#FF9A8C"/>
+        <path id="suvBeam" class="n-only k-headbeam" d="M1492 431 1586 419V452Z"/>
+        <g class="wheel" data-cx="1428" data-cy="452.5" data-r="9.5"><circle class="k-tyre" cx="1428" cy="452.5" r="9.5"/><circle class="k-hub" cx="1428" cy="452.5" r="5"/><path d="M1428 448V457M1423.5 452.5H1432.5M1424.8 449.3 1431.2 455.7M1431.2 449.3 1424.8 455.7" style="stroke:var(--chassis)" stroke-width="1.2"/></g>
+        <g class="wheel" data-cx="1474" data-cy="452.5" data-r="9.5"><circle class="k-tyre" cx="1474" cy="452.5" r="9.5"/><circle class="k-hub" cx="1474" cy="452.5" r="5"/><path d="M1474 448V457M1469.5 452.5H1478.5M1470.8 449.3 1477.2 455.7M1477.2 449.3 1470.8 455.7" style="stroke:var(--chassis)" stroke-width="1.2"/></g>
       </g>
       <g id="tractor">
-        <path class="k-cage" d="M1411 418V392H1439V418"/>
-        <rect class="k-suv" x="1436" y="428" width="44" height="16" rx="3"/>
-        <path class="k-suv" d="M1406 448V430Q1406 418 1420 416H1440V448Z"/>
-        <rect class="k-chassis" x="1418" y="408" width="13" height="4" rx="1"/>
-        <path class="k-cage" d="M1434 413 1442 404" style="stroke-width:2.4"/>
-        <rect class="k-chassis" x="1470" y="412" width="3.5" height="17" rx="1"/>
-        <rect class="k-chassis" x="1477" y="431" width="5" height="11" rx="1"/>
-        <rect class="k-light" x="1478" y="428" width="4" height="3" rx="1"/>
-        <path id="tractorBeam" class="n-only k-headbeam" d="M1482 429.5 1570 418V450Z"/>
-        <g class="wheel" data-cx="1424" data-cy="448" data-r="14"><circle class="k-tyre" cx="1424" cy="448" r="14"/><circle class="k-hub" cx="1424" cy="448" r="6"/><rect class="k-tyre" x="1423" y="442" width="2" height="3.4"/></g>
-        <g class="wheel" data-cx="1468" data-cy="455" data-r="7"><circle class="k-tyre" cx="1468" cy="455" r="7"/><circle class="k-hub" cx="1468" cy="455" r="3"/><rect class="k-tyre" x="1467.3" y="452.3" width="1.4" height="2"/></g>
+        <path class="k-cage" d="M1410 420V391M1440 417V391"/>
+        <path class="k-suv" d="M1404 391Q1404 387 1408 387H1443Q1447 387 1447 391Z"/>
+        <path class="k-chassis" d="M1414 409H1426V413H1414ZM1412 401H1415.5V413H1412Z"/>
+        <path class="k-cage" d="M1435 414 1441 404M1437.5 402.5 1444.5 406.5" style="stroke-width:2"/>
+        <rect class="k-chassis" x="1428" y="440" width="50" height="7" rx="1.5"/>
+        <path class="k-suv" d="M1437 442V421Q1437 418 1440 418H1470Q1480 418.5 1482 424V442Z"/>
+        <path class="k-truck2" d="M1437 433H1482V442H1437Z"/>
+        <path d="M1444 422V430M1448 422V430M1452 422V430M1456 422V430" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.4" stroke-linecap="round"/>
+        <path class="k-chassis" d="M1477 424H1483V440H1477ZM1463 402H1467V419H1463ZM1462 400.5H1468.5V403H1462Z"/>
+        <path class="k-suv" d="M1405 441Q1404 424 1420 422H1437Q1443 424 1443 432L1438 433Q1436 429 1424 429Q1411 430 1410 443Z"/>
+        <rect class="k-light" x="1479" y="425.5" width="4.5" height="4" rx="1"/>
+        <path id="tractorBeam" class="n-only k-headbeam" d="M1483.5 427.5 1574 416V449Z"/>
+        <g class="wheel" data-cx="1424" data-cy="446" data-r="16"><circle class="k-tyre" cx="1424" cy="446" r="15"/><circle cx="1424" cy="446" r="14.6" fill="none" style="stroke:var(--tyre)" stroke-width="3" stroke-dasharray="3.1 3.02"/><circle class="k-hub" cx="1424" cy="446" r="8"/><circle class="k-chassis" cx="1424" cy="446" r="2.6"/><path d="M1424 439.5V442M1424 450V452.5M1417.5 446H1420M1428 446H1430.5" style="stroke:var(--chassis)" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g class="wheel" data-cx="1470" data-cy="453.5" data-r="8.5"><circle class="k-tyre" cx="1470" cy="453.5" r="7.8"/><circle cx="1470" cy="453.5" r="7.6" fill="none" style="stroke:var(--tyre)" stroke-width="1.8" stroke-dasharray="2 1.98"/><circle class="k-hub" cx="1470" cy="453.5" r="4"/><circle class="k-chassis" cx="1470" cy="453.5" r="1.4"/><path d="M1470 450.4V451.8M1470 455.2V456.6" style="stroke:var(--chassis)" stroke-width="1.1" stroke-linecap="round"/></g>
       </g>
 
       <!-- the Auto & Farm plant, with its QC lab -->
@@ -874,7 +1068,19 @@ main{position:relative}
       </g>
     </svg>
   </div>
+
+  <div class="note"><span class="label">Leg 1 of 4 · The ship berths</span><p>Specs, quantities, budget and timeline fixed. Vendors scouted, enquiries floated.</p></div>
+  <div class="note"><span class="label">Leg 2 of 4 · The crane lifts</span><p>Offers compared on technical and commercial merit. Price, payment and delivery terms settled.</p></div>
+  <div class="note"><span class="label">Leg 3 of 4 · The truck rolls</span><p>Order released, PO executed, then follow-up against the target dates.</p></div>
+  <div class="note"><span class="label">Leg 4 of 4 · At the plant</span><p>Material on site: to specification, on budget and on time.</p></div>
+
+  <a class="cue" id="cue" href="#cycle"><i aria-hidden="true"></i>Scroll to follow the cargo</a>
+  <div class="rail" id="rail" role="group" aria-label="Legs of the voyage">
+    <button type="button"><i></i>Source</button><button type="button"><i></i>Negotiate</button><button type="button"><i></i>Expedite</button><button type="button"><i></i>Deliver</button>
+    <a href="#main">Skip ↓</a>
+  </div>
 </header>
+</div>
 
 <main id="main" class="yardgrid">
 
@@ -884,9 +1090,9 @@ main{position:relative}
       <p class="intro__kicker"><i></i><span class="label">Manifest · four years at a glance</span></p>
       <p class="intro__lede">
         Four years in the industry, more than three of them owning <strong>end-to-end chemical procurement</strong> across domestic and international markets.
-        I run the whole cycle: specification capture, enquiry floating, techno-commercial evaluation, negotiation, order execution and expediting to site, plus the
-        full tender lifecycle. On a viscosity reduction project for <strong>OIL India</strong> I led a five-member team from client meetings through on-site execution and
-        <em>cut crude viscosity by 60%</em>. From January 2027 I'm <strong>Assistant Manager, Common Commodities at Mahindra AFS</strong>.
+        I run the whole cycle: specification capture, enquiry floating, techno-commercial evaluation, negotiation, order execution and expediting to site.
+        At Suvira Energy I also ran tenders from start to finish, and on a viscosity reduction project for <strong>OIL India</strong> I led a five-member team from client meetings
+        through on-site execution and <em>cut crude viscosity by 60%</em>. From January 2027 I'm <strong>Assistant Manager, Common Commodities at Mahindra AFS</strong>.
       </p>
       <ul class="stats">
         <li><b data-count="4">4</b><span>years in the industry</span></li>
@@ -896,14 +1102,9 @@ main{position:relative}
     </div>
 
     <aside class="pass" aria-label="At a glance">
-      <div class="pass__head"><span class="mono">Manifest</span><span class="mono">Mumbai · IN</span></div>
-      <div class="porthole">
-        <img src="assets/portrait.jpg" width="800" height="800" alt="Tushar Wararkar" decoding="async">
-        <i style="--a:0deg"></i><i style="--a:45deg"></i><i style="--a:90deg"></i><i style="--a:135deg"></i>
-        <i style="--a:180deg"></i><i style="--a:225deg"></i><i style="--a:270deg"></i><i style="--a:315deg"></i>
-      </div>
+      <div class="pass__photo"><img src="assets/portrait.jpg" width="800" height="800" alt="Tushar Wararkar" decoding="async"></div>
       <p class="pass__name">Tushar Wararkar</p>
-      <p class="pass__sub mono">B.Tech Chemical Engineering</p>
+      <p class="pass__sub mono">Chemical engineer · Mumbai, India</p>
       <dl class="board" id="board">
         <div><dt>Role</dt><dd>Asst. Manager · Common Commodities</dd></div>
         <div><dt>Company</dt><dd>Mahindra · Automotive &amp; Farm Sector</dd></div>
@@ -939,7 +1140,7 @@ main{position:relative}
         </ol>
       </div>
     </div>
-    <p class="route__cap mono"><b>This is the job, end to end.</b> Tendering runs alongside it: documentation, enquiry floating, bid evaluation, award and execution.</p>
+    <p class="route__cap mono"><b>This is the job, end to end:</b> from a requirement on paper to material on site, to specification, on budget and on time.</p>
   </section>
 
   <!-- ── 01 PROFILE ── -->
@@ -949,75 +1150,204 @@ main{position:relative}
       <ul class="bullets">
         <li><strong>Assistant Manager, Common Commodities at Mahindra</strong> (Automotive &amp; Farm Sector) from January 2027.</li>
         <li>Chemical engineer with <strong>four years in oil, gas and petrochemicals</strong>, including more than three years owning end-to-end chemical procurement across domestic and international markets.</li>
-        <li>Runs the full buying cycle and the <strong>complete tender lifecycle</strong>: documentation, enquiry floating, bid evaluation, award and execution.</li>
+        <li>Runs the <strong>full buying cycle</strong>, from requirement to delivery. At Suvira Energy that included the complete tender lifecycle: documentation, enquiry floating, bid evaluation, award and execution.</li>
         <li>Strong in vendor identification and development, market and technology sourcing, and <strong>procurement data analysis</strong> for cost control and decision support.</li>
         <li>Track record of delivering materials and projects <em>on specification, on budget and on time</em> for clients including OIL India.</li>
         <li>Currently reading for an <strong>MBA in Logistics &amp; Supply Chain Management</strong> alongside the full-time role.</li>
       </ul>
 
+      <!-- The in-house lab. Two SVG layers (room and person behind, glassware in front) with a
+           canvas between them for everything wet: assets/lab.js boils, condenses, drips and stirs. -->
       <figure class="labwrap">
-        <svg class="lab" viewBox="0 0 520 300" role="img"
-             aria-label="Tushar in a lab coat at a laboratory bench: a flask heating over a burner with vapour rising into a condenser and a beaker, and a screen showing test data.">
-          <line class="rule-l" x1="28" y1="64" x2="200" y2="64"/>
-          <rect class="bottle" x="42"  y="38" width="20" height="26" rx="3" fill="var(--surface-2)"/>
-          <rect class="bottle" x="70"  y="30" width="18" height="34" rx="3" fill="var(--glow)"/>
-          <rect class="bottle" x="96"  y="44" width="22" height="20" rx="3" fill="var(--hl)"/>
-          <rect class="bottle" x="126" y="34" width="16" height="30" rx="3" fill="var(--surface-2)"/>
-          <rect class="bench" x="16" y="228" width="488" height="16" rx="3"/>
-          <rect class="bench" x="40" y="244" width="12" height="44"/>
-          <rect class="bench" x="468" y="244" width="12" height="44"/>
-          <line class="rule-l" x1="70" y1="228" x2="70" y2="96"/>
-          <line class="rule-l" x1="70" y1="126" x2="110" y2="126"/>
-          <clipPath id="flaskClip"><circle cx="125" cy="148" r="30"/></clipPath>
-          <rect class="liquid" x="95" y="150" width="60" height="32" clip-path="url(#flaskClip)"/>
-          <g clip-path="url(#flaskClip)">
-            <circle class="bub" cx="115" cy="172" r="3"   style="animation-delay:0s"/>
-            <circle class="bub" cx="127" cy="176" r="2.4" style="animation-delay:.7s"/>
-            <circle class="bub" cx="135" cy="170" r="3.2" style="animation-delay:1.4s"/>
-            <circle class="bub" cx="121" cy="178" r="2"   style="animation-delay:2s"/>
-          </g>
-          <circle class="glass" cx="125" cy="148" r="30"/>
-          <path class="glass" d="M117 120v-14h16v14"/>
-          <rect class="bench" x="107" y="214" width="36" height="14" rx="2"/>
-          <path class="flame" d="M125 214c-8-9-4-18 0-26 4 8 8 17 0 26z"/>
-          <path class="glass" d="M133 108 178 92"/>
-          <path class="glass" d="M178 92 212 176"/>
-          <path class="vap" d="M200 186q-5 -8 0 -14" style="animation-delay:.2s"/>
-          <path class="vap" d="M210 184q-5 -8 0 -14" style="animation-delay:1.1s"/>
-          <path class="vap" d="M220 187q-5 -8 0 -14" style="animation-delay:2s"/>
-          <path class="glass" d="M196 190h32v33a5 5 0 0 1-5 5h-22a5 5 0 0 1-5-5z"/>
-          <path class="liquid-2" d="M198 208h28v15a5 5 0 0 1-5 5h-18a5 5 0 0 1-5-5z"/>
-          <g>
-            <rect class="coat" x="284" y="148" width="78" height="82" rx="16"/>
-            <path class="coat" d="M308 150 323 176 338 150"/>
-            <rect class="badge" x="341" y="168" width="11" height="14" rx="2"/>
-            <g class="arm">
-              <rect class="coat" x="252" y="196" width="52" height="14" rx="7"/>
-              <circle class="skin" cx="252" cy="203" r="8.5"/>
+        <div class="labview" id="lab" role="img" aria-label="Tushar at work in the in-house laboratory: liquid boils in a distillation flask, its vapour condenses and drips into a receiving flask, and he adds drops from a pipette to a stirred beaker until it turns pink. A wall screen plots crude viscosity falling by 60 percent.">
+          <svg class="labview__l" viewBox="0 0 720 520" aria-hidden="true">
+            <defs>
+              <linearGradient id="lbWall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lb-wall1)"/><stop offset="1" style="stop-color:var(--lb-wall2)"/></linearGradient>
+              <linearGradient id="lbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-top)"/><stop offset=".7" style="stop-color:var(--sky-low)"/></linearGradient>
+              <linearGradient id="lbShaft" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="lbLampG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3A0" stop-opacity=".42"/><stop offset="1" stop-color="#FFE3A0" stop-opacity="0"/></linearGradient>
+              <linearGradient id="lbRod" x1="0" x2="1"><stop offset="0" stop-color="#5C6976"/><stop offset=".35" stop-color="#E8EDF1"/><stop offset=".6" stop-color="#9AA7B3"/><stop offset="1" stop-color="#4A5662"/></linearGradient>
+              <linearGradient id="lbCoat" x1="0" x2="1"><stop offset="0" style="stop-color:var(--lb-coat1)"/><stop offset=".55" style="stop-color:var(--lb-coat2)"/><stop offset="1" style="stop-color:var(--lb-coat3)"/></linearGradient>
+              <linearGradient id="lbSkin" x1="0" x2="1"><stop offset="0" stop-color="#D39A6C"/><stop offset=".55" stop-color="#BE8254"/><stop offset="1" stop-color="#95603A"/></linearGradient>
+              <linearGradient id="lbGlove" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FB9EE"/><stop offset="1" stop-color="#2B70AE"/></linearGradient>
+              <linearGradient id="lbTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lb-top1)"/><stop offset="1" style="stop-color:var(--lb-top2)"/></linearGradient>
+              <linearGradient id="lbFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lb-fr1)"/><stop offset="1" style="stop-color:var(--lb-fr2)"/></linearGradient>
+              <linearGradient id="lbAmber" x1="0" x2="1"><stop offset="0" stop-color="#7A3A10"/><stop offset=".3" stop-color="#C6762B"/><stop offset="1" stop-color="#5E2B0B"/></linearGradient>
+              <pattern id="lbTile" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" style="stroke:var(--lb-tile)" stroke-width="1.5"/></pattern>
+              <filter id="lbSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.1"/></filter>
+              <filter id="lbShade" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+              <filter id="lbBeam" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+              <linearGradient id="lbBeard" x1="0" x2="1"><stop offset="0" stop-color="#2A221C"/><stop offset=".5" stop-color="#17120E"/><stop offset="1" stop-color="#0C0907"/></linearGradient>
+              <clipPath id="lbHeadC"><path d="M575 152C572 114 645 114 642 152L640 180C637 204 623 219 608.5 219C594 219 580 204 577 180Z"/></clipPath>
+              <clipPath id="lbEyeC"><path d="M587 164.5Q594 158 601 164.5Q594 169.5 587 164.5ZM617 164.5Q624 158 631 164.5Q624 169.5 617 164.5Z"/></clipPath>
+              <clipPath id="lbScr"><rect x="290" y="48" width="130" height="86" rx="3"/></clipPath>
+            </defs>
+
+            <!-- the room -->
+            <rect width="720" height="520" fill="url(#lbWall)"/><rect width="720" height="440" fill="url(#lbTile)"/>
+            <g>
+              <rect x="30" y="30" width="216" height="186" rx="5" style="fill:var(--lb-frame)"/>
+              <rect x="38" y="38" width="200" height="170" fill="url(#lbSky)"/>
+              <g style="fill:var(--far)"><rect x="46" y="164" width="22" height="44"/><rect x="72" y="150" width="16" height="58"/><rect x="92" y="172" width="30" height="36"/><rect x="196" y="158" width="18" height="50"/><rect x="216" y="174" width="22" height="34"/></g>
+              <g fill="none" style="stroke:var(--crane)" stroke-width="3"><path d="M140 208V118M166 208V118M136 118H170M112 104H200M153 104V86M153 86 114 104M153 86 198 104" /><path d="M140 160 166 134M166 160 140 134" stroke-width="1.6"/></g>
+              <g class="n-only" fill="#FFD98A"><rect x="50" y="170" width="3" height="3"/><rect x="58" y="180" width="3" height="3"/><rect x="77" y="158" width="3" height="3"/><rect x="99" y="180" width="3" height="3"/><rect x="201" y="168" width="3" height="3"/><rect x="224" y="184" width="3" height="3"/><circle cx="153" cy="84" r="2.6" fill="#FF5C6B"/></g>
+              <path d="M138 38V208M38 122H238" style="stroke:var(--lb-frame)" stroke-width="6"/>
+              <rect x="24" y="214" width="228" height="9" rx="2" style="fill:var(--lb-frame)"/>
             </g>
-            <rect class="skin" x="314" y="132" width="16" height="22" rx="7"/>
-            <circle class="skin" cx="322" cy="116" r="26"/>
-            <path class="hair" d="M296 112a26 26 0 0 1 52-2c-6-5-10-2-16-6-7 5-14 2-20 6-5 3-11 0-16 2z"/>
-            <circle class="hair" cx="300" cy="100" r="7"/>
-            <circle class="hair" cx="316" cy="92"  r="8"/>
-            <circle class="hair" cx="334" cy="95"  r="7"/>
-            <circle class="hair" cx="345" cy="106" r="6"/>
-            <g class="specs">
-              <rect x="303" y="111" width="16" height="13" rx="4"/>
-              <rect x="325" y="111" width="16" height="13" rx="4"/>
-              <line x1="319" y1="117.5" x2="325" y2="117.5"/>
+            <g class="d-only"><path d="M44 44H232L500 430H200Z" fill="url(#lbShaft)" filter="url(#lbBeam)"/></g>
+
+            <!-- wall screen: the viscosity trace -->
+            <g>
+              <rect x="282" y="40" width="146" height="102" rx="7" fill="#10181F"/><rect x="290" y="48" width="130" height="86" rx="3" fill="#0B2230"/>
+              <g clip-path="url(#lbScr)">
+                <path d="M290 76H420M290 95H420M290 114H420M316 66V134M342 66V134M368 66V134M394 66V134" stroke="#1D4557" stroke-width="1"/>
+                <path id="labArea" d="" fill="rgba(63,224,207,.16)"/><path id="labTrace" d="" fill="none" stroke="#3FE0CF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+                <circle id="labDot" r="3.6" fill="#D8FFFA"/>
+              </g>
+              <text x="296" y="61" class="lb-t">CRUDE VISCOSITY</text><text id="labPct" x="415" y="86" text-anchor="end" class="lb-n">0%</text>
+              <circle cx="414" cy="57" r="2.4" fill="#35D07F" class="lb-led"/>
+              <rect x="348" y="142" width="14" height="10" fill="#10181F"/>
             </g>
-            <path class="hair" d="M312 138q10 8 20 0-4 10-20 0z"/>
-          </g>
-          <rect class="screen" x="386" y="138" width="104" height="70" rx="4"/>
-          <rect class="bench" x="424" y="208" width="28" height="18" rx="2"/>
-          <rect class="bench" x="404" y="224" width="68" height="6" rx="3"/>
-          <rect class="bar" x="398" y="168" width="10" height="30" style="animation-delay:0s"/>
-          <rect class="bar" x="414" y="158" width="10" height="40" style="animation-delay:.5s"/>
-          <rect class="bar" x="430" y="176" width="10" height="22" style="animation-delay:1s"/>
-          <rect class="bar" x="446" y="150" width="10" height="48" style="animation-delay:1.5s"/>
-          <rect class="bar" x="462" y="164" width="10" height="34" style="animation-delay:2s"/>
-        </svg>
+
+            <!-- the reagent shelf, a little out of focus -->
+            <g filter="url(#lbSoft)" transform="translate(6 -14)">
+              <g><path d="M474 92V56q0-6 6-8V38h14v10q6 2 6 8v36z" fill="url(#lbAmber)"/><rect x="478" y="33" width="18" height="7" rx="1.5" fill="#20272E"/><rect x="474" y="64" width="26" height="16" fill="#F1ECDF"/></g>
+              <g><path d="M508 92V62q0-5 5-7V46h11v9q5 2 5 7v30z" fill="url(#lbAmber)"/><rect x="511" y="41" width="15" height="6" rx="1.5" fill="#20272E"/><rect x="508" y="68" width="21" height="13" fill="#F1ECDF"/></g>
+              <g><rect x="538" y="52" width="24" height="40" rx="4" fill="#E9F1F6"/><rect x="543" y="44" width="14" height="9" rx="2" fill="#2F7FC4"/><rect x="538" y="64" width="24" height="14" fill="#CFE0EC"/></g>
+              <g><path d="M590 92q-12 0-12-11t9-16V38h12v27q9 5 9 16t-12 11z" fill="rgba(255,255,255,.5)" stroke="rgba(70,100,130,.5)" stroke-width="1.5"/><path d="M579 80h28q1 12-11 12h-6q-12 0-11-12z" fill="#2BB3A8"/></g>
+              <g><rect x="622" y="48" width="26" height="44" rx="4" fill="#F4F7FA"/><rect x="626" y="40" width="18" height="9" rx="2" fill="#C81E32"/><rect x="622" y="60" width="26" height="16" fill="#F2C94C"/><path d="M635 63l6 10h-12z" fill="#20272E"/></g>
+              <g><path d="M660 92V60q0-6 6-8V42h13v10q6 2 6 8v32z" fill="url(#lbAmber)"/><rect x="664" y="37" width="17" height="6" rx="1.5" fill="#20272E"/><rect x="660" y="66" width="25" height="15" fill="#F1ECDF"/></g>
+              <rect x="456" y="92" width="248" height="8" rx="1.5" style="fill:var(--lb-frame)"/><rect x="456" y="100" width="248" height="5" fill="rgba(0,0,0,.18)"/>
+            </g>
+
+            <!-- a lamp comes on at night -->
+            <g class="n-only"><path d="M492 -10H532L676 440H340Z" fill="url(#lbLampG)" filter="url(#lbBeam)"/></g>
+
+            <!-- the bench -->
+            <rect x="0" y="428" width="720" height="26" fill="url(#lbTop)"/><rect x="0" y="452" width="720" height="68" fill="url(#lbFront)"/>
+            <rect x="0" y="452" width="720" height="5" fill="rgba(0,0,0,.28)"/>
+            <path d="M180 460V520M360 460V520M540 460V520" stroke="rgba(0,0,0,.2)" stroke-width="2"/>
+            <g fill="rgba(255,255,255,.35)"><rect x="72" y="474" width="36" height="5" rx="2.5"/><rect x="252" y="474" width="36" height="5" rx="2.5"/><rect x="432" y="474" width="36" height="5" rx="2.5"/><rect x="612" y="474" width="36" height="5" rx="2.5"/></g>
+
+            <!-- the chemist -->
+            <g class="lb-man">
+              <ellipse cx="612" cy="430" rx="92" ry="16" fill="rgba(0,0,0,.28)" filter="url(#lbShade)"/>
+              <path d="M582 220C560 226 540 230 532 250C524 300 524 380 526 432H696C698 380 698 300 688 250C680 230 658 226 636 220Z" fill="url(#lbCoat)"/>
+              <path d="M583 216 609 280 635 216Q609 230 583 216Z" fill="#1E2C46"/><path d="M588 214Q609 232 630 214L632 220Q609 240 586 220Z" fill="#2B3C5C"/>
+              <path d="M583 215 566 232 584 262 578 270 608 318 609 282ZM635 215 652 232 634 262 640 270 610 318 609 282Z" style="fill:var(--lb-coat1);stroke:var(--lb-seam)" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M609 318V432" style="stroke:var(--lb-seam)" stroke-width="1.6"/><g style="fill:var(--lb-seam)"><circle cx="614" cy="342" r="2.2"/><circle cx="614" cy="374" r="2.2"/><circle cx="614" cy="406" r="2.2"/></g>
+              <path d="M640 306H676V336Q658 346 640 336Z" fill="none" style="stroke:var(--lb-seam)" stroke-width="1.6"/><rect x="647" y="296" width="4" height="16" rx="1.5" fill="#C81E32"/><rect x="655" y="298" width="4" height="14" rx="1.5" fill="#1E4F86"/>
+              <!-- resting arm -->
+              <path d="M686 250C704 280 712 330 704 368C698 396 680 414 662 420L652 402C666 394 676 380 676 356C676 320 668 290 664 270Z" fill="url(#lbCoat)" style="stroke:var(--lb-seam)" stroke-width="1"/>
+              <path d="M662 398Q672 408 668 420L652 432Q640 436 634 432Q640 422 650 412Q654 402 662 398Z" fill="url(#lbGlove)"/>
+              <!-- head -->
+              <g class="lb-head" id="labHead">
+                <path d="M592 196H626V220Q609 236 592 220Z" fill="#8A5834"/>
+                <ellipse cx="573" cy="170" rx="6.5" ry="11" fill="#B0764A"/><ellipse cx="644" cy="170" rx="6.5" ry="11" fill="#8F5B37"/>
+                <path d="M575 152C572 114 645 114 642 152L640 180C637 204 623 219 608.5 219C594 219 580 204 577 180Z" fill="url(#lbSkin)"/>
+                <g clip-path="url(#lbHeadC)">
+                  <path d="M572 158C577 172 583 186 594 189Q608 183 623 189C634 186 640 172 645 158V226H572Z" fill="url(#lbBeard)"/>
+                  <path d="M592 189Q608 179 625 189Q616 194 608.5 192Q601 194 592 189Z" fill="#0F0C0A"/>
+                  <path d="M599 197.5Q608.5 201.5 618 197.5Q615 203.5 608.5 203.5Q602 203.5 599 197.5Z" fill="#EFE8E0"/><path d="M597.5 196.8Q608.5 201.5 619.5 196.8M602 204.2Q608.5 206.6 615 204.2" fill="none" stroke="#8A4B3C" stroke-width="1.7" stroke-linecap="round"/>
+                  <path d="M628 112Q652 150 640 220H670V110Z" fill="rgba(40,16,4,.2)"/>
+                </g>
+                <path d="M609 162 605 179Q609 183 614 179" fill="none" stroke="#8A5533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <g><path d="M587 164.5Q594 158 601 164.5Q594 169.5 587 164.5ZM617 164.5Q624 158 631 164.5Q624 169.5 617 164.5Z" fill="#F3EFE9"/>
+                  <g clip-path="url(#lbEyeC)"><g id="labEyes"><circle cx="594" cy="164" r="3.7" fill="#2A1A10"/><circle cx="624" cy="164" r="3.7" fill="#2A1A10"/><circle cx="592.8" cy="162.7" r="1.1" fill="#fff"/><circle cx="622.8" cy="162.7" r="1.1" fill="#fff"/></g></g>
+                  <g id="labLids"><path d="M585 157H603V165Q594 171 585 165Z" fill="#B97D50"/><path d="M615 157H633V165Q624 171 615 165Z" fill="#A86F45"/></g>
+                  <path d="M586 164.2Q594 157.2 602 164.2M616 164.2Q624 157.2 632 164.2" fill="none" stroke="#1C120B" stroke-width="1.9" stroke-linecap="round"/><path d="M588 159.6Q594 156.2 600 159.6M618 159.6Q624 156.2 630 159.6" fill="none" stroke="#8A5533" stroke-width="1" opacity=".7"/></g>
+                <path d="M571 138H583L580 172Q575 170 573 160ZM646 138H634L637 172Q642 170 644 160Z" fill="#14110F"/>
+                <path d="M583 151Q593 145 603 149M614 149Q625 145 635 151" fill="none" stroke="#15110E" stroke-width="4" stroke-linecap="round"/>
+                <g fill="rgba(190,225,240,.14)" stroke="#12161B" stroke-width="3.2"><rect x="581" y="154" width="25" height="20" rx="6"/><rect x="612" y="154" width="25" height="20" rx="6"/><path d="M606 161Q609 158 612 161M581 160 573 158M637 160 644 158" fill="none"/></g>
+                <path d="M586 170 594 157M617 170 625 157" stroke="rgba(255,255,255,.4)" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- curls -->
+                <g fill="#14110F"><path d="M571 160C562 128 572 104 594 98C612 90 640 96 648 114C656 130 650 146 645 160C643 148 640 140 632 134C620 142 606 134 594 139C582 141 574 148 571 160Z"/>
+                  <circle cx="576" cy="126" r="11"/><circle cx="586" cy="110" r="12"/><circle cx="603" cy="101" r="12"/><circle cx="621" cy="101" r="12"/><circle cx="637" cy="110" r="12"/><circle cx="645" cy="126" r="10"/><circle cx="596" cy="131" r="9"/><circle cx="614" cy="130" r="9"/><circle cx="630" cy="130" r="9"/><circle cx="571" cy="142" r="7"/><circle cx="647" cy="142" r="7"/></g>
+                <g fill="none" stroke="#4A433D" stroke-width="1.7" stroke-linecap="round" opacity=".85"><path d="M577 118q5-8 12-5M590 104q7-7 14-1M608 97q8-4 13 3M628 104q8-2 10 6M583 131q3-8 11-6M600 122q6-7 13-1M620 122q7-5 12 2M638 122q6 0 7 7"/></g>
+              </g>
+              <!-- working arm, glove and pipette (moved by assets/lab.js) -->
+              <path d="M520 350C536 344 556 316 574 296L584 262L566 244L540 300Z" fill="rgba(30,50,72,.3)" filter="url(#lbShade)"/>
+              <g id="labArm">
+                <path d="M541 237C519 252 498 300 493 336C493 352 512 356 524 344C536 322 548 292 562 262Z" fill="url(#lbCoat)" style="stroke:var(--lb-seam)" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M494 344C492 332 500 320 510 312L536 277L561 294L543 332C534 350 520 364 507 362C499 360 495 353 494 344Z" style="fill:var(--lb-coat1);stroke:var(--lb-seam)" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M508 352C520 344 532 324 545 300" fill="none" style="stroke:var(--lb-coat3)" stroke-width="7" stroke-linecap="round" opacity=".7"/><path d="M505 322Q511 326 512 334M512 316Q518 321 518 328" fill="none" style="stroke:var(--lb-seam)" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M533.5 274.5 562.5 294 557 302.5 528 283Z" style="fill:var(--lb-coat2);stroke:var(--lb-seam)" stroke-width="1.3" stroke-linejoin="round"/>
+                <g id="labDropper"><path d="M556 262V296L559 312H561L564 296V262Z" fill="rgba(235,246,252,.75)" stroke="rgba(60,90,120,.7)" stroke-width="1.3"/><path d="M557.5 282V296L559.5 307H560.5L562.5 296V282Z" fill="#E0377F"/>
+                  <rect x="554.5" y="254" width="11" height="9" rx="1.5" fill="#20272E"/><path id="labBulb" d="M555 254C551 242 552 228 560 228C568 228 569 242 565 254Z" fill="#D2452F"/></g>
+                <path d="M548 270C544 262 548 250 555 246C560 243 566 244 570 247C574 250 574 256 570 258C574 260 575 266 570 268C573 271 572 277 567 278C566 286 562 296 555 294C547 291 538 283 540 276Z" fill="url(#lbGlove)"/>
+                <path d="M556 257Q563 259 570 258M555 267Q563 269 570 268M556 277Q562 279 567 278" fill="none" stroke="rgba(12,50,90,.4)" stroke-width="1.4" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- retort stand, thermometer -->
+            <g>
+              <rect x="66" y="428" width="96" height="9" rx="2.5" fill="#39444F"/><rect x="84" y="96" width="7" height="334" fill="url(#lbRod)"/>
+              <rect x="80" y="244" width="15" height="16" rx="2" fill="#5B6875"/><rect x="92" y="249" width="58" height="6" fill="url(#lbRod)"/><path d="M148 242h10v20h-10z" fill="#46525E"/>
+              <rect x="80" y="172" width="15" height="14" rx="2" fill="#5B6875"/><rect x="92" y="176" width="58" height="5" fill="url(#lbRod)"/><path d="M148 170h8v17h-8z" fill="#46525E"/>
+              <circle cx="87.5" cy="96" r="4.5" fill="#8E9BA7"/>
+            </g>
+          </svg>
+
+          <canvas class="labview__l" id="labFx" aria-hidden="true"></canvas>
+
+          <svg class="labview__l" viewBox="0 0 720 520" aria-hidden="true">
+            <defs>
+              <linearGradient id="lbEdge" x1="0" x2="1"><stop offset="0" style="stop-color:var(--lb-glass)"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" style="stop-color:var(--lb-glass)"/></linearGradient>
+              <radialGradient id="lbBall" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset=".93" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".42"/></radialGradient>
+              <linearGradient id="lbDev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F6F8"/><stop offset=".5" stop-color="#CBD5DD"/><stop offset="1" stop-color="#97A5B1"/></linearGradient>
+              <linearGradient id="lbBlock" x1="0" x2="1"><stop offset="0" stop-color="#55616C"/><stop offset=".3" stop-color="#C9D2DA"/><stop offset=".6" stop-color="#8996A2"/><stop offset="1" stop-color="#3F4A55"/></linearGradient>
+            </defs>
+            <!-- hoses -->
+            <g fill="none" stroke-linecap="round"><path d="M241 197C238 176 262 164 270 186C284 226 246 300 262 380C266 404 262 420 258 430" stroke="rgba(40,100,150,.42)" stroke-width="7"/><path class="lb-flow" d="M241 197C238 176 262 164 270 186C284 226 246 300 262 380C266 404 262 420 258 430" stroke="rgba(200,235,255,.8)" stroke-width="2.4"/>
+              <path d="M348 282C346 310 320 340 318 380C317 404 320 420 324 430" stroke="rgba(40,100,150,.42)" stroke-width="7"/><path class="lb-flow lb-flow--r" d="M348 282C346 310 320 340 318 380C317 404 320 420 324 430" stroke="rgba(200,235,255,.8)" stroke-width="2.4"/></g>
+
+            <!-- hotplate and block -->
+            <ellipse cx="168" cy="441" rx="86" ry="6" fill="rgba(0,0,0,.3)"/>
+            <path d="M122 402 128 380H208L214 402Z" fill="url(#lbBlock)"/><path class="lb-hot" d="M128 380Q168 398 208 380L209.5 386Q168 404 126.5 386Z"/>
+            <rect x="98" y="401" width="140" height="7" rx="2" fill="#F7F9FA"/><rect x="94" y="407" width="148" height="33" rx="5" fill="url(#lbDev)"/>
+            <rect x="104" y="413" width="66" height="20" rx="3" fill="#11181E"/><text id="labTemp" x="164" y="428" text-anchor="end" class="lb-d lb-d--r">78.4°C</text>
+            <circle cx="216" cy="423" r="9" fill="#3A4651"/><path class="lb-knob" d="M216 423V415.5" stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"/><circle class="lb-led" cx="188" cy="423" r="3" fill="#FF6A3A"/>
+
+            <!-- distillation flask, still head, thermometer -->
+            <g>
+              <circle cx="168" cy="338" r="56" fill="url(#lbBall)"/>
+              <path d="M156 226V282.5A56 56 0 1 0 180 282.5V226" fill="none" style="stroke:var(--lb-glass)" stroke-width="2.6"/>
+              <path d="M152 220H184V232H152Z" fill="rgba(255,255,255,.35)" style="stroke:var(--lb-glass)" stroke-width="1.6"/>
+              <path d="M157 220V152M179 220V196L226 217M179 152V180L230 202.5" fill="none" style="stroke:var(--lb-glass)" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M155 146H181V157H155Z" fill="rgba(255,255,255,.35)" style="stroke:var(--lb-glass)" stroke-width="1.5"/><rect x="161" y="136" width="14" height="11" rx="2" fill="#2F3B46"/>
+              <rect x="165.5" y="64" width="5" height="136" rx="2.5" fill="rgba(255,255,255,.75)" style="stroke:var(--lb-glass)" stroke-width="1"/><path d="M168 197V104" stroke="#D2232F" stroke-width="2"/><circle cx="168" cy="198" r="3.6" fill="#D2232F"/>
+              <path d="M170 76h4M170 84h4M170 92h4M170 100h4M170 108h4M170 116h4M170 124h4" style="stroke:var(--lb-glass)" stroke-width="1"/>
+              <!-- shine: the window, bent round the glass -->
+              <g fill="#fff" class="lb-shine"><path d="M127 318Q132 302 144 296L147 303Q138 308 134 320Z"/><path d="M125 325 132.5 326.5Q131 336 133 345L126 346Q123 336 125 325Z"/><path d="M150 292.5Q153 291 156 290.5L157 297.5Q154 298 152 299.5Z" opacity=".8"/></g>
+              <path d="M210 362Q202 378 188 386" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+              <path d="M160.5 238V276M160.5 160V214" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+            </g>
+
+            <!-- condenser -->
+            <g transform="translate(214 202.5) rotate(23.8)">
+              <rect x="22" y="-14" width="152" height="28" rx="8" fill="rgba(120,195,235,.22)" style="stroke:var(--lb-glass)" stroke-width="2.2"/>
+              <path d="M8 -5.5H200M8 5.5H200" style="stroke:var(--lb-glass)" stroke-width="1.7"/>
+              <path d="M30 -9.5H164" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/><path d="M40 10H150" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".4"/>
+              <rect x="12" y="-8" width="14" height="16" rx="3" fill="rgba(255,255,255,.4)" style="stroke:var(--lb-glass)" stroke-width="1.4"/><rect x="170" y="-8" width="14" height="16" rx="3" fill="rgba(255,255,255,.4)" style="stroke:var(--lb-glass)" stroke-width="1.4"/>
+            </g>
+            <path d="M399 277.5Q413.5 286 413.5 304V324L410 331H406L402.5 324V306Q402.5 294 395 288" fill="rgba(255,255,255,.2)" style="stroke:var(--lb-glass)" stroke-width="1.8" stroke-linejoin="round"/>
+
+            <!-- receiving flask -->
+            <g><ellipse cx="408" cy="441" rx="50" ry="5" fill="rgba(0,0,0,.26)"/>
+              <path d="M395 322V350L365 426Q360 440 374 440H442Q456 440 451 426L421 350V322" fill="rgba(255,255,255,.1)" style="stroke:var(--lb-glass)" stroke-width="2.6" stroke-linejoin="round"/><path d="M398 326V350" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M391 321H425" style="stroke:var(--lb-glass)" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M397 358 376 412" stroke="#fff" stroke-width="4" stroke-linecap="round" class="lb-shine"/><path d="M436 402 443 422" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+              <path d="M428 392h9M424 380h8M432 404h9M436 416h9" style="stroke:var(--lb-glass)" stroke-width="1.2"/></g>
+
+            <!-- magnetic stirrer and beaker -->
+            <g><ellipse cx="560" cy="441" rx="76" ry="6" fill="rgba(0,0,0,.3)"/>
+              <rect x="500" y="406" width="120" height="6" rx="2" fill="#F7F9FA"/><rect x="496" y="411" width="128" height="29" rx="5" fill="url(#lbDev)"/>
+              <rect x="506" y="416" width="58" height="18" rx="3" fill="#11181E"/><text id="labRpm" x="559" y="429" text-anchor="end" class="lb-d lb-d--g">640 rpm</text>
+              <circle cx="602" cy="425" r="8" fill="#3A4651"/><path d="M602 425 607 419.5" stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"/><circle class="lb-led" cx="579" cy="425" r="2.8" fill="#35D07F"/>
+              <path d="M512 312Q517 314 517 322V396Q517 406 527 406H593Q603 406 603 396V318Q603 313 607 311" fill="rgba(255,255,255,.08)" stroke="url(#lbEdge)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="560" cy="313" rx="44" ry="4.5" fill="none" style="stroke:var(--lb-glass)" stroke-width="1.7"/>
+              <path d="M525 326V388" stroke="#fff" stroke-width="4.6" stroke-linecap="round" class="lb-shine"/><path d="M533 326V350" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/><path d="M596 340V392" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+              <path d="M586 340h10M590 352h6M586 364h10M590 376h6M586 388h10" style="stroke:var(--lb-glass)" stroke-width="1.4"/></g>
+          </svg>
+        </div>
         <figcaption class="lab__cap">In-house lab · testing &amp; R&amp;D</figcaption>
       </figure>
     </div>
@@ -1040,14 +1370,14 @@ main{position:relative}
           <p class="entry__org">Mahindra &amp; Mahindra · Automotive &amp; Farm Sector (AFS)</p>
           <ul class="bullets">
             <li>Part of the <strong>Common Commodities</strong> sourcing team for Mahindra's <strong>Automotive and Farm Sector</strong>.</li>
-            <li>Brings chemical-category depth, the full tender lifecycle and <strong>vendor development</strong> experience to commodity sourcing at group scale.</li>
+            <li>Brings chemical-category depth, negotiation and <strong>vendor development</strong> experience to commodity sourcing at group scale.</li>
           </ul>
         </div>
       </article>
 
       <article class="entry">
         <div class="entry__meta">
-          <span class="logo"><img class="logo__l" src="assets/logos/suvira-energy.png" alt="Suvira Energy" width="121" height="76" loading="lazy" decoding="async"><img class="logo__d" src="assets/logos/suvira-energy-dark.png" alt="Suvira Energy" width="121" height="76" loading="lazy" decoding="async"></span>
+          <span class="logo"><img class="logo__l" src="assets/logos/suvira-energy.svg" alt="Suvira Energy" width="872" height="524" loading="lazy" decoding="async"><img class="logo__d" src="assets/logos/suvira-energy-dark.svg" alt="Suvira Energy" width="872" height="524" loading="lazy" decoding="async"></span>
           <span class="entry__when">Sep 2023 – Dec 2026</span>
           <span class="entry__tag">Procurement</span>
         </div>
@@ -1192,27 +1522,63 @@ main{position:relative}
           </div>
         </div>
         <p class="mono" style="margin-top:.9rem;color:var(--ink-3);line-height:1.6">Relevant coursework: Computational Fluid Dynamics; Piping &amp; Instrumentation Diagrams (P&amp;ID).</p>
+        <p class="label" style="margin:1.7rem 0 .8rem">Also certified</p>
+        <div class="stamps"><span class="stamp"><small>Certificate · Apr 2026</small><b>Global Logistics &amp; Supply Chain Management</b></span></div>
       </div>
       <div>
-        <p class="label" style="margin-bottom:1rem">Certifications</p>
-        <div class="stamps">
-          <span class="stamp"><small>Rutgers · May 2026</small><b>Strategic Sourcing</b></span>
-          <span class="stamp"><small>Rutgers · Jul 2026</small><b>Supplier Management</b></span>
-          <span class="stamp"><small>Rutgers · May 2026</small><b>Procurement Basics</b></span>
-          <span class="stamp"><small>Rutgers · May 2026</small><b>Procurement &amp; Sourcing Introduction</b></span>
-          <span class="stamp"><small>Certificate · Apr 2026</small><b>Global Logistics &amp; Supply Chain Management</b></span>
-        </div>
+        <p class="label" style="margin-bottom:1rem">Specialization</p>
+        <a class="cert cert--big" href="assets/certificates/global-procurement-and-sourcing.webp" data-cursor="Open" data-title="Global Procurement and Sourcing" data-sub="Specialization, 7 courses · Rutgers University via Coursera · 27 September 2026" data-link="https://coursera.org/verify/specialization/M4APLVNXZMPK" data-link-text="Verify on Coursera">
+          <span class="cert__paper"><img src="assets/certificates/global-procurement-and-sourcing-s.webp" width="560" height="433" alt="Specialization certificate: Global Procurement and Sourcing, Rutgers University" loading="lazy" decoding="async"></span>
+          <span>
+            <span class="cert__n">7 courses</span>
+            <span class="cert__t">Global Procurement and Sourcing</span>
+            <span class="cert__m">Rutgers University, via Coursera<br>Completed September 2026</span>
+            <span class="go">See the certificate <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
       </div>
+    </div>
+
+    <div class="certs__head">
+      <p class="label">Course certificates</p>
+      <p class="mono" style="color:var(--ink-3)">Open one to see it full size.</p>
+    </div>
+    <div class="certs">
+        <a class="cert" href="assets/certificates/procurement-and-sourcing-introduction.webp" data-cursor="Open" data-title="Procurement &amp; Sourcing Introduction" data-sub="Rutgers University via Coursera · 25 May 2026" data-link="https://coursera.org/verify/634842KWRPQ7" data-link-text="Verify on Coursera">
+          <span class="cert__paper"><img src="assets/certificates/procurement-and-sourcing-introduction-s.webp" width="560" height="430" alt="Certificate: Procurement &amp; Sourcing Introduction, Rutgers University" loading="lazy" decoding="async"></span>
+          <span class="stamp"><small>May 2026</small><b>Procurement &amp; Sourcing Introduction</b></span>
+        </a>
+        <a class="cert" href="assets/certificates/procurement-basics.webp" data-cursor="Open" data-title="Procurement Basics" data-sub="Rutgers University via Coursera · 27 May 2026" data-link="https://coursera.org/verify/M9N5RJ6UEKVB" data-link-text="Verify on Coursera">
+          <span class="cert__paper"><img src="assets/certificates/procurement-basics-s.webp" width="560" height="430" alt="Certificate: Procurement Basics, Rutgers University" loading="lazy" decoding="async"></span>
+          <span class="stamp"><small>May 2026</small><b>Procurement Basics</b></span>
+        </a>
+        <a class="cert" href="assets/certificates/strategic-sourcing.webp" data-cursor="Open" data-title="Strategic Sourcing" data-sub="Rutgers University via Coursera · 31 May 2026" data-link="https://coursera.org/verify/5WKNL8LV62CH" data-link-text="Verify on Coursera">
+          <span class="cert__paper"><img src="assets/certificates/strategic-sourcing-s.webp" width="560" height="430" alt="Certificate: Strategic Sourcing, Rutgers University" loading="lazy" decoding="async"></span>
+          <span class="stamp"><small>May 2026</small><b>Strategic Sourcing</b></span>
+        </a>
+        <a class="cert" href="assets/certificates/supplier-management.webp" data-cursor="Open" data-title="Supplier Management" data-sub="Rutgers University via Coursera · 25 July 2026" data-link="https://coursera.org/verify/69HD7DBQSUGI" data-link-text="Verify on Coursera">
+          <span class="cert__paper"><img src="assets/certificates/supplier-management-s.webp" width="560" height="430" alt="Certificate: Supplier Management, Rutgers University" loading="lazy" decoding="async"></span>
+          <span class="stamp"><small>Jul 2026</small><b>Supplier Management</b></span>
+        </a>
+        <a class="cert" href="assets/certificates/supply-market-analysis.webp" data-cursor="Open" data-title="Supply Market Analysis" data-sub="Rutgers University via Coursera · 16 August 2026" data-link="https://coursera.org/verify/YZ5TKSSNMEDG" data-link-text="Verify on Coursera">
+          <span class="cert__paper"><img src="assets/certificates/supply-market-analysis-s.webp" width="560" height="430" alt="Certificate: Supply Market Analysis, Rutgers University" loading="lazy" decoding="async"></span>
+          <span class="stamp"><small>Aug 2026</small><b>Supply Market Analysis</b></span>
+        </a>
+        <a class="cert" href="assets/certificates/procurement-negotiation.webp" data-cursor="Open" data-title="Procurement Negotiation" data-sub="Rutgers University via Coursera · 27 September 2026" data-link="https://coursera.org/verify/75JYR8WIT3SG" data-link-text="Verify on Coursera">
+          <span class="cert__paper"><img src="assets/certificates/procurement-negotiation-s.webp" width="560" height="430" alt="Certificate: Procurement Negotiation, Rutgers University" loading="lazy" decoding="async"></span>
+          <span class="stamp"><small>Sep 2026</small><b>Procurement Negotiation</b></span>
+        </a>
     </div>
   </section>
 
-  <!-- ── 06 AFTER HOURS: two containers ── -->
+  <!-- ── 06 AFTER HOURS: three containers ── -->
   <section class="sec wrap" id="reading">
     <header class="sec__head"><span class="sec__no">06</span><div class="sec__titles"><span class="sec__kicker">Bay 06 · Off the clock</span><h2 class="sec__title">After hours</h2></div><span class="sec__rule"></span></header>
     <div class="after__intro">
       <p>Reading is the hobby that stuck. It started with history and never really narrowed. These days it runs from a Ladakhi chronicle to a Bombay courtroom memoir to Fromm on
       having and being, with the occasional thriller in between. There's no reading plan; whatever looks interesting next is what gets read.</p>
       <p>The other habit is building. Three small apps I made for myself sit in <a href="workshop.html">the Workshop</a>: one for the chemistry I trained in, and two for keeping track of money.</p>
+      <p>And I draw: anime characters, mostly, in ink on paper. They hang in <a href="#art">the Sketchbook</a> below.</p>
     </div>
 
     <div class="yard">
@@ -1249,6 +1615,19 @@ main{position:relative}
         <div class="box__foot"><a class="go" href="workshop.html">Enter the Workshop <span aria-hidden="true">→</span></a></div>
       </article>
     </div>
+
+    <!-- The Sketchbook. The drawings are listed in data/art.js: add yours there. -->
+    <article class="box box--art" id="art" aria-labelledby="boxArtT">
+      <div class="cbox" style="--cc:var(--c4)"><h3 class="box__title" id="boxArtT">The Sketchbook</h3><span class="cbox__code">Cargo: <span id="artCount">7</span> drawings · ink on paper</span></div>
+      <div class="hold hold--art">
+        <div class="pegs" id="artRow"></div>
+        <div class="hold__floor" style="margin:0"></div>
+      </div>
+      <div class="box__foot" style="padding-top:1rem">
+        <span class="mono">Fan art, drawn by hand. The characters belong to their creators.</span>
+        <span class="rowbtns" id="artBtns"><button class="rowbtn" type="button" aria-label="Earlier drawings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rowbtn" id="artPause" type="button" aria-label="Pause the moving drawings" aria-pressed="false"><svg class="is-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg><svg class="is-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.8v14.4L19.5 12z"/></svg></button><button class="rowbtn" type="button" aria-label="More drawings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span>
+      </div>
+    </article>
   </section>
 
   <!-- ── 07 CONTACT ── -->
@@ -1259,22 +1638,56 @@ main{position:relative}
       <h3 class="rfq__h">Send me a specification and a deadline.</h3>
       <p class="rfq__p">Now sourcing common commodities at Mahindra AFS. Always glad to talk sourcing, commodities, chemicals and supply chain with suppliers, fellow buyers and engineers. Based in Mumbai.</p>
       <div class="rfq__links">
-        <a class="clink" href="mailto:twararkar8380@gmail.com"><span>Email</span><b>twararkar8380@gmail.com</b></a>
-        <a class="clink" href="https://www.linkedin.com/in/tusharwararkarce/" target="_blank" rel="noopener"><span>LinkedIn</span><b>/in/tusharwararkarce</b></a>
-        <a class="clink" href="Tushar_Wararkar_Resume.pdf" target="_blank" rel="noopener"><span>Document</span><b>Résumé (PDF)</b></a>
+        <a class="clink clink--mail" href="mailto:twararkar8380@gmail.com">
+          <span class="clink__logo" data-magnet=".3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.6"/><path d="m3.4 6.6 7.3 5.7a2.1 2.1 0 0 0 2.6 0l7.3-5.7"/></svg></span>
+          <span class="clink__txt"><small>Email</small><b>twararkar8380@gmail.com</b></span>
+          <span class="clink__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="clink clink--in" href="https://www.linkedin.com/in/tusharwararkarce/" target="_blank" rel="noopener">
+          <span class="clink__logo" data-magnet=".3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></span>
+          <span class="clink__txt"><small>LinkedIn</small><b>/in/tusharwararkarce</b></span>
+          <span class="clink__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="clink clink--gh" href="https://github.com/TusharWararkar" target="_blank" rel="noopener">
+          <span class="clink__logo" data-magnet=".3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+          <span class="clink__txt"><small>GitHub</small><b>@TusharWararkar</b></span>
+          <span class="clink__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="clink clink--ig" href="https://www.instagram.com/the.aboe/" target="_blank" rel="noopener">
+          <span class="clink__logo" data-magnet=".3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor" stroke="none"/></svg></span>
+          <span class="clink__txt"><small>Instagram</small><b>@the.aboe</b></span>
+          <span class="clink__go" aria-hidden="true">↗</span>
+        </a>
       </div>
-    </div>
-    <div class="colophon mono">
-      <span>Tushar Wararkar · Sourcing &amp; Procurement</span>
-      <span>Rev. 3.0 · Mumbai, India</span>
+      <a class="btn rfq__cv" href="Tushar_Wararkar_Resume.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></svg>
+        Résumé (PDF)
+      </a>
     </div>
   </section>
 
 </main>
 
+<!-- ── THE SIGN: the name, standing in the harbour (assets/sign.js) ── -->
+<footer class="sign" data-sign>
+  <div class="sign__stage"><p class="sign__name">Tushar</p></div>
+  <div class="sign__sea">
+    <div class="wrap sign__foot mono">
+      <span>Tushar Wararkar · Sourcing &amp; Procurement · Mumbai, India</span>
+      <span class="sign__hint"><span class="m">Move to carry the box. Click to let it go.</span><span class="t">Tap to drop the box.</span></span>
+      <a href="#hero">Back to the top ↑</a>
+    </div>
+  </div>
+</footer>
+
 <script src="assets/theme-switch.js"></script>
+<script src="assets/effects.js"></script>
 <script src="assets/auto-scroll.js"></script>
+<script src="assets/lab.js"></script>
+<script src="assets/sign.js"></script>
+<script src="assets/lightbox.js"></script>
 <script src="data/books.js"></script>
+<script src="data/art.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1298,18 +1711,22 @@ main{position:relative}
     try { localStorage.setItem("tw-theme", next); } catch(e){}
   });
 
-  /* ═══ The harbour scene: port to plant, on a 20-second loop ═══
-     0-5s     the ship berths; the empty truck backs out of the plant, and
-              the vehicle parked outside from the last loop drives away
-     5-9s     the trolley runs out over the ship and lifts the tank container
-     9-13s    it carries it landward and lowers it onto the truck
-     13-17s   the truck drives into the plant; the ship sails away
-     16-20s   a finished tractor (or, the next time, an SUV) rolls out and parks
-     On narrow screens the camera pans to follow the action. */
+  /* ═══ The harbour scene: port to plant ═══
+     One film, two ways to play it:
+       scroll   (class "pin" on <html>) the hero stays put while the page scrolls
+                through .voyage. The scroll position is the film: scroll back and
+                it rewinds. The camera closes in on whatever matters.
+       loop     (windows too short to pin) the same film on a 20-second loop.
+     The film, in seconds:
+     0-5      the ship berths; the empty truck backs out of the plant
+     5-9      the trolley runs out over the ship and lifts the tank container
+     9-13     it carries it landward and lowers it onto the truck
+     13-17    the truck drives into the plant; the ship sails away
+     16-20    a finished tractor and an SUV roll out and park */
   (function(){
-    var scene = document.getElementById("scene"), svg = document.getElementById("sceneSvg");
-    if (!scene || !svg) return;
     function $(id){ return document.getElementById(id); }
+    var voyage = $("hero"), hero = $("harbour"), copy = $("heroCopy"), scene = $("scene"), svg = $("sceneSvg"), orb = $("orb"), far = $("far");
+    if (!voyage || !hero || !scene || !svg) return;
     var ship = $("ship"), trolley = $("trolley"), spreader = $("spreader"), cA = $("cableA"), cB = $("cableB"),
         hook = $("hookBox"), onShip = $("tankShip"), onTruck = $("tankTruck"), truck = $("truck"),
         rev = $("revLight"), latch = $("latch"), suv = $("suv"), tractor = $("tractor"),
@@ -1321,7 +1738,7 @@ main{position:relative}
     }
     var truckWheels = wheelsOf(truck), suvWheels = wheelsOf(suv), tractorWheels = wheelsOf(tractor);
     var T = 20, SHIP_OFF = -1300, LAND = 865, SEA = 660, UP = 214, AT_SHIP = 352, AT_TRUCK = 408, PLANT = 450,
-        PARK = 102, AWAY = 900, VB_X = 20, A = 600, B = 1200, START = 1.4;
+        PARK = 102, AWAY = 900, QUAY = 478, A = 600, B = 1200, START = 1.4;
 
     function c01(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
     function seg(t, a, b){ return c01((t - a) / (b - a)); }
@@ -1329,79 +1746,193 @@ main{position:relative}
     function oc(p){ return 1 - Math.pow(1 - p, 3); }
     function ic(p){ return p * p * p; }
     function mix(a, b, p){ return a + (b - a) * p; }
-    function show(el, on){ el.setAttribute("visibility", on ? "visible" : "hidden"); }
+    /* only touch the page when something really changed */
+    function set(el, name, v){ var k = "_" + name; if (el[k] !== v) { el[k] = v; el.setAttribute(name, v); } }
+    function css(el, name, v){ var k = "_s" + name; if (el[k] !== v) { el[k] = v; el.style[name] = v; } }
+    function show(el, on){ set(el, "visibility", on ? "visible" : "hidden"); }
     function spin(list, dist){
-      list.forEach(function(w){ w.el.setAttribute("transform", "rotate(" + (dist / w.r * 57.2958).toFixed(1) + " " + w.cx + " " + w.cy + ")"); });
+      list.forEach(function(w){ set(w.el, "transform", "rotate(" + (dist / w.r * 57.2958).toFixed(1) + " " + w.cx + " " + w.cy + ")"); });
     }
 
-    var W = 0, V = 0;
-    function measure(){ V = scene.clientWidth; W = svg.getBoundingClientRect().width; }
+    /* the film: draw second t. In the loop, tractor and SUV take turns; in the scroll, both roll out. */
+    function render(t, clock, loop, both){
+      var sx = t < 5 ? SHIP_OFF * (1 - oc(seg(t, 0, 5))) : t < 14 ? 0 : SHIP_OFF * ic(seg(t, 14, 18.5));
+      var amp = t < 5 ? 1.6 * (1 - seg(t, 4.2, 5)) : t < 14 ? 0 : 1.6 * seg(t, 14, 14.8);
+      set(ship, "transform", "translate(" + sx.toFixed(2) + " " + (amp * Math.sin(clock * 1.7)).toFixed(2) + ")");
+      set(shipRefl, "transform", "translate(" + sx.toFixed(2) + " 0)");
+
+      var tx = t < 5 ? LAND : t < 6.4 ? mix(LAND, SEA, io(seg(t, 5, 6.4))) : t < 9 ? SEA : t < 10.8 ? mix(SEA, LAND, io(seg(t, 9, 10.8))) : LAND;
+      set(trolley, "transform", "translate(" + tx.toFixed(2) + " 0)");
+      var sy = t < 6.4 ? UP : t < 7.4 ? mix(UP, AT_SHIP, io(seg(t, 6.4, 7.4))) : t < 7.8 ? AT_SHIP : t < 9 ? mix(AT_SHIP, UP, io(seg(t, 7.8, 9))) :
+               t < 10.8 ? UP : t < 11.8 ? mix(UP, AT_TRUCK, io(seg(t, 10.8, 11.8))) : t < 12.2 ? AT_TRUCK : t < 13.2 ? mix(AT_TRUCK, UP, io(seg(t, 12.2, 13.2))) : UP;
+      set(spreader, "transform", "translate(0 " + sy.toFixed(2) + ")");
+      set(cA, "y2", sy.toFixed(2)); set(cB, "y2", sy.toFixed(2));
+      show(onShip, t < 7.8); show(hook, t >= 7.8 && t < 11.8); show(onTruck, t >= 11.8);
+      set(latch, "class", t >= 7.4 && t < 11.8 ? "k-ok" : "k-wait");
+
+      var kx = t < .6 ? PLANT : t < 5 ? mix(PLANT, 0, io(seg(t, .6, 5))) : t < 12.8 ? 0 : t < 16.8 ? mix(0, PLANT, io(seg(t, 12.8, 16.8))) : PLANT;
+      set(truck, "transform", "translate(" + kx.toFixed(2) + " 0)");
+      spin(truckWheels, kx);
+      show(rev, t >= .6 && t < 5);
+      show(truckBeam, kx < 400);
+
+      var ax, bx, a = true, b = true;      /* how far the tractor and the SUV have come */
+      if (both) {
+        ax = (PARK + 98) * io(seg(t, 16.4, 18.5)); bx = PARK * io(seg(t, 17.3, 19.2));
+      } else {
+        /* the vehicle from the last loop leaves first; this loop's waits inside */
+        var leaving = loop > 0 && t < 1.6, useSuv = (leaving ? loop - 1 : loop) % 2 === 1;
+        ax = bx = leaving ? PARK + AWAY * ic(seg(t, 0, 1.6)) : t < 16.4 ? 0 : PARK * io(seg(t, 16.4, 18.4));
+        a = !useSuv; b = useSuv;
+      }
+      show(tractor, a); show(suv, b);
+      if (a) { set(tractor, "transform", "translate(" + ax.toFixed(2) + " 0)"); spin(tractorWheels, ax); }
+      if (b) { set(suv, "transform", "translate(" + bx.toFixed(2) + " 0)"); spin(suvWheels, bx); }
+      show(tractorBeam, a && ax > 16); show(suvBeam, b && bx > 16);
+    }
+
+    /* the camera: scene x in the middle of the screen, scene units across it, and
+       how many pixels of quay wall to leave under the hazard stripe */
+    var V = 1, H = 1, topH = 0, w0 = 1600, x0 = 820, pad0 = 38, keys = null;
+    function look(x, w, pad){
+      var h = w * H / V;
+      set(svg, "viewBox", (x - w / 2).toFixed(2) + " " + (QUAY + pad * w / V - h).toFixed(2) + " " + w.toFixed(2) + " " + h.toFixed(2));
+      set(far, "transform", "translate(" + ((x - 820) * .3).toFixed(1) + " 0)");
+      css(orb, "transform", "translate3d(" + ((820 - x) * .09).toFixed(1) + "px,0,0)");
+    }
+
+    /* scroll 0-1 → second of the film, camera x, closeness (0 the opening wide shot, 1 close on the hook) */
+    var REEL = [
+      [0,   1.4,  0,    0],    [.05, 1.6,  0,    .04],
+      [.15, 3,    540,  .6],   [.26, 5,    630,  .9],
+      [.32, 6.7,  668,  1.04], [.37, 7.8,  668,  1.12], [.43, 9.1,  690,  1],
+      [.49, 10.8, 850,  1],    [.54, 12.2, 880,  1.08],
+      [.6,  13.9, 945,  1.14], [.67, 15,   1175, 1.08], [.73, 16,   1320, .96],
+      [.79, 17,   1410, .92],  [.88, 19.2, 1505, .94],  [1,   20,   900,  -.03]
+    ];
+    var CUTS = [.05, .27, .55, .78], MID = [.2, .42, .67, .88];
+
+    /* smooth curves through the reel, never overshooting (monotone cubic) */
+    function curve(xs, ys){
+      var n = xs.length, d = [], m = [], i;
+      for (i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+      m.push(0);
+      for (i = 1; i < n - 1; i++) m.push(d[i - 1] * d[i] <= 0 ? 0 : 3 * (xs[i + 1] - xs[i - 1]) / ((2 * xs[i + 1] - xs[i] - xs[i - 1]) / d[i - 1] + (xs[i + 1] + xs[i] - 2 * xs[i - 1]) / d[i]));
+      m.push(0);
+      return function(x){
+        var i = 0;
+        while (i < n - 2 && x > xs[i + 1]) i++;
+        var h = xs[i + 1] - xs[i], u = c01((x - xs[i]) / h), u2 = u * u, u3 = u2 * u;
+        return ys[i] * (2 * u3 - 3 * u2 + 1) + h * m[i] * (u3 - 2 * u2 + u) + ys[i + 1] * (3 * u2 - 2 * u3) + h * m[i + 1] * (u3 - u2);
+      };
+    }
+
+    var pin = root.classList.contains("pin") && !noMotion;
+    var legs = Array.prototype.slice.call(hero.querySelectorAll(".leg")), notes = Array.prototype.slice.call(hero.querySelectorAll(".note")),
+        cue = $("cue"), rail = $("rail"), stops = Array.prototype.slice.call(rail.querySelectorAll("button")), bars = stops.map(function(b){ return b.firstChild; });
+
+    function measure(){
+      var top = document.querySelector(".top"), rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+      topH = top ? top.offsetHeight : 0;
+      if (root._top !== topH) { root._top = topH; root.style.setProperty("--top-h", topH + "px"); }
+      V = scene.clientWidth || 1; H = scene.clientHeight || 1;
+      if (!pin) {
+        w0 = V * 520 / H; pad0 = 42 * V / w0;
+        x0 = w0 > 1500 ? 820 : A;
+        return;
+      }
+      /* the opening shot: as large as it can be without the crane poking the copy */
+      var hidden = Math.max(0, H + topH - window.innerHeight), copyEnd = copy.offsetTop + copy.offsetHeight,
+          full = Math.max(15 * rem, Math.min(.325 * window.innerWidth, 31 * rem)),
+          under = (V < 640 ? 56 : 62) + hidden, free = H - under - copyEnd + (V >= 900 ? 58 : -6),
+          sh = Math.max(150, Math.min(full, free / .765));
+      w0 = V * 520 / sh; pad0 = under;
+      x0 = Math.max(A, Math.min(820, 20 + w0 / 2));
+      /* the close-ups: from the crane's boom down to the quay, with room below for the caption */
+      var card = 0; notes.forEach(function(n){ card = Math.max(card, n.offsetHeight); });
+      var pad1 = V < 760 ? card + 4.3 * rem + 16 + hidden : Math.max(118, H * .17), w1 = Math.max(400, 322 * V / (H - pad1)), xs = [], ts = [], cx = [], cw = [], cp = [];
+      REEL.forEach(function(k, i){
+        var w = w0 * Math.pow(Math.min(1, w1 / w0), k[3]);
+        xs.push(k[0]); ts.push(k[1]); cw.push(Math.log(w));
+        cx.push(i < 2 ? x0 : i === REEL.length - 1 ? Math.max(900, 1720 - w / 2) : k[2]);
+        cp.push(mix(pad0, pad1, c01(k[3] * 1.6)));
+      });
+      keys = { t:curve(xs, ts), x:curve(xs, cx), w:curve(xs, cw), pad:curve(xs, cp) };
+    }
+
+    /* words, captions, progress rail */
+    function captions(p){
+      var k = seg(p, .008, .062), i;
+      css(copy, "opacity", (1 - k).toFixed(3)); css(copy, "transform", k ? "translate3d(0," + (-70 * k).toFixed(1) + "px,0)" : ""); css(copy, "pointerEvents", k > .5 ? "none" : "");
+      cue.classList.toggle("is-off", p > .012); rail.classList.toggle("is-on", p > .045);
+      for (i = 0; i < 4; i++) {
+        var a = CUTS[i], b = i < 3 ? CUTS[i + 1] : 9, q = oc(seg(p, a + .012, a + .075)), r = ic(seg(p, b - .05, b)), n = oc(seg(p, a + .03, a + .085)), on = q > 0 && r < 1;
+        css(legs[i], "visibility", on ? "visible" : "hidden"); css(notes[i], "visibility", on && n > 0 ? "visible" : "hidden");
+        if (on) {
+          css(legs[i], "opacity", (q * (1 - r)).toFixed(3)); css(legs[i], "transform", "translate3d(0," + ((1 - q) * 62 - r * 46).toFixed(2) + "%,0)");
+          css(notes[i], "opacity", (n * (1 - r)).toFixed(3)); css(notes[i], "transform", "translate3d(0," + ((1 - n) * 26 - r * 18).toFixed(1) + "px,0)");
+        }
+        var f = seg(p, a, i < 3 ? b : 1).toFixed(3);
+        if (bars[i]._f !== f) { bars[i]._f = f; bars[i].style.setProperty("--f", f); }
+      }
+    }
+
+    function where(){ return c01((topH - voyage.getBoundingClientRect().top) / Math.max(1, voyage.offsetHeight - hero.offsetHeight)); }
+    function goTo(p, how){
+      var y = window.scrollY + voyage.getBoundingClientRect().top - topH + p * (voyage.offsetHeight - hero.offsetHeight);
+      window.scrollTo({ top:Math.round(y), behavior:how || "smooth" });
+    }
+
+    var clock = START, last = 0, running = false, seen = true, raf = 0, at = 0;
     function focus(t, loop){
+      if (w0 > 1500) return 820;
       if (t < 1.6) return loop ? B : A;
       if (t < 3.4) return loop ? mix(B, A, io(seg(t, 1.6, 3.4))) : A;
       if (t < 12.8) return A;
       if (t < 15) return mix(A, B, io(seg(t, 12.8, 15)));
       return B;
     }
-
-    function render(t, clock, loop){
-      var sx = t < 5 ? SHIP_OFF * (1 - oc(seg(t, 0, 5))) : t < 14 ? 0 : SHIP_OFF * ic(seg(t, 14, 18.5));
-      var amp = t < 5 ? 1.6 * (1 - seg(t, 4.2, 5)) : t < 14 ? 0 : 1.6 * seg(t, 14, 14.8);
-      ship.setAttribute("transform", "translate(" + sx.toFixed(2) + " " + (amp * Math.sin(clock * 1.7)).toFixed(2) + ")");
-      shipRefl.setAttribute("transform", "translate(" + sx.toFixed(2) + " 0)");
-
-      var tx = t < 5 ? LAND : t < 6.4 ? mix(LAND, SEA, io(seg(t, 5, 6.4))) : t < 9 ? SEA : t < 10.8 ? mix(SEA, LAND, io(seg(t, 9, 10.8))) : LAND;
-      trolley.setAttribute("transform", "translate(" + tx.toFixed(2) + " 0)");
-      var sy = t < 6.4 ? UP : t < 7.4 ? mix(UP, AT_SHIP, io(seg(t, 6.4, 7.4))) : t < 7.8 ? AT_SHIP : t < 9 ? mix(AT_SHIP, UP, io(seg(t, 7.8, 9))) :
-               t < 10.8 ? UP : t < 11.8 ? mix(UP, AT_TRUCK, io(seg(t, 10.8, 11.8))) : t < 12.2 ? AT_TRUCK : t < 13.2 ? mix(AT_TRUCK, UP, io(seg(t, 12.2, 13.2))) : UP;
-      spreader.setAttribute("transform", "translate(0 " + sy.toFixed(2) + ")");
-      cA.setAttribute("y2", sy.toFixed(2)); cB.setAttribute("y2", sy.toFixed(2));
-      show(onShip, t < 7.8); show(hook, t >= 7.8 && t < 11.8); show(onTruck, t >= 11.8);
-      latch.setAttribute("class", t >= 7.4 && t < 11.8 ? "k-ok" : "k-wait");
-
-      var kx = t < .6 ? PLANT : t < 5 ? mix(PLANT, 0, io(seg(t, .6, 5))) : t < 12.8 ? 0 : t < 16.8 ? mix(0, PLANT, io(seg(t, 12.8, 16.8))) : PLANT;
-      truck.setAttribute("transform", "translate(" + kx.toFixed(2) + " 0)");
-      spin(truckWheels, kx);
-      show(rev, t >= .6 && t < 5);
-      show(truckBeam, kx < 400);
-
-      /* the vehicle from the last loop leaves first; this loop's waits inside */
-      var leaving = loop > 0 && t < 1.6, useSuv = (leaving ? loop - 1 : loop) % 2 === 1, prod = useSuv ? suv : tractor;
-      var px = leaving ? PARK + AWAY * ic(seg(t, 0, 1.6)) : t < 16.4 ? 0 : PARK * io(seg(t, 16.4, 18.4));
-      show(useSuv ? tractor : suv, false); show(prod, true);
-      prod.setAttribute("transform", "translate(" + px.toFixed(2) + " 0)");
-      spin(useSuv ? suvWheels : tractorWheels, px);
-      show(suvBeam, useSuv && px > 16); show(tractorBeam, !useSuv && px > 16);
-
-      if (W > V + 1) {
-        var p = V / 2 - (focus(t, loop) - VB_X) * (W / 1600);
-        p = Math.max(V - W, Math.min(0, p));
-        svg.style.transform = "translate3d(" + p.toFixed(1) + "px,0,0)";
-      } else if (svg.style.transform) svg.style.transform = "";
+    function draw(){
+      if (pin) { render(keys.t(at), clock, 0, true); look(keys.x(at), Math.exp(keys.w(at)), keys.pad(at)); captions(at); }
+      else { var t = clock % T, loop = Math.floor(clock / T); render(t, clock, loop); look(focus(t, loop), w0, pad0); }
     }
-
-    var clock = START, last = 0, running = false, seen = true, raf = 0;
     function frame(now){
       raf = 0;
       if (!running) return;
       var dt = last ? Math.min(now - last, 50) : 16;
-      last = now;
-      clock += dt / 1000;
-      render(clock % T, clock, Math.floor(clock / T));
+      last = now; clock += dt / 1000;
+      if (pin) { var to = where(); at += (to - at) * (1 - Math.exp(-dt / 95)); if (Math.abs(to - at) < .00004) at = to; }
+      draw();
       raf = requestAnimationFrame(frame);
     }
     function sync(){
       var go = seen && !document.hidden && !noMotion;
-      if (go && !running) { running = true; last = 0; raf = requestAnimationFrame(frame); }
+      if (go && !running) { running = true; last = 0; if (pin) at = where(); raf = requestAnimationFrame(frame); }
       if (!go && running) { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
     }
+    function fit(){
+      /* a phone turned on its side has no room to pin; hysteresis keeps address bars from flipping it */
+      var want = !noMotion && (pin ? window.innerHeight >= 430 : window.innerHeight >= 500);
+      if (want !== pin) {
+        pin = want; root.classList.toggle("pin", pin);
+        ["opacity", "transform", "pointerEvents"].forEach(function(n){ css(copy, n, ""); });
+      }
+      measure();
+      if (noMotion) { render(9.6, 9.6, 0); look(x0, w0, pad0); } else if (!running) draw();
+    }
 
-    measure();
-    window.addEventListener("resize", function(){ measure(); if (!running) render(noMotion ? 9.6 : clock % T, clock, Math.floor(clock / T)); });
-    if (noMotion) { render(9.6, 9.6, 0); return; }
-    render(START, START, 0);
+    fit();
+    if (pin) at = where();
+    if (!noMotion) draw();
+    window.addEventListener("resize", fit);
+    window.addEventListener("load", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if (noMotion) return;
+    stops.forEach(function(b, i){ b.addEventListener("click", function(){ goTo(MID[i]); }); });
+    cue.addEventListener("click", function(e){ e.preventDefault(); goTo(MID[0]); });
+    copy.addEventListener("focusin", function(){ if (pin && at > .03) goTo(0, "auto"); });
     document.addEventListener("visibilitychange", sync);
-    if (hasIO) new IntersectionObserver(function(es){ seen = es[es.length - 1].isIntersecting; sync(); }, { threshold:0 }).observe(scene);
+    if (hasIO) new IntersectionObserver(function(es){ seen = es[es.length - 1].isIntersecting; sync(); }, { threshold:0 }).observe(hero);
     sync();
   })();
 
@@ -1432,6 +1963,125 @@ main{position:relative}
     });
     var n = document.getElementById("bookCount");
     if (n && BOOKS.length) n.textContent = BOOKS.length;
+  })();
+
+  /* ═══ The certificates: papers that tilt under the pointer, and pop up ═══ */
+  (function(){
+    var certs = document.querySelectorAll(".cert");
+    if (window.Lightbox) Lightbox.add(certs);
+    if (noMotion) return;
+    Array.prototype.forEach.call(certs, function(a){
+      var paper = a.querySelector(".cert__paper");
+      a.addEventListener("pointermove", function(e){
+        if (e.pointerType !== "mouse") return;
+        var r = paper.getBoundingClientRect(), u = c01((e.clientX - r.left) / r.width), v = c01((e.clientY - r.top) / r.height);
+        paper.style.setProperty("--ry", ((u - .5) * 16).toFixed(1) + "deg"); paper.style.setProperty("--rx", ((.5 - v) * 13).toFixed(1) + "deg");
+        paper.style.setProperty("--gx", (u * 100).toFixed(0) + "%"); paper.style.setProperty("--gy", (v * 100).toFixed(0) + "%");
+      });
+      a.addEventListener("pointerleave", function(){ paper.style.removeProperty("--rx"); paper.style.removeProperty("--ry"); });
+    });
+    function c01(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  })();
+
+  /* ═══ The Sketchbook: drawings from data/art.js, pegged to a line ═══
+     The line keeps moving on its own, round and round: a second copy of the
+     drawings follows the first, and the row slips back one set unnoticed.
+     It waits a moment after someone moves the mouse over a drawing, scrolls,
+     swipes or tabs through, and while a drawing is open; the button stops it.
+     Each sheet is also a small pendulum, so it swings when the row speeds up. */
+  (function(){
+    var row = document.getElementById("artRow"), box = document.getElementById("art"), ART = window.ART || [];
+    if (!row || !box) return;
+    if (!ART.length) { box.hidden = true; return; }
+    var PACE = 46;      /* how fast the line moves, pixels a second */
+
+    var sheets = ART.map(function(d, i){
+      var a = document.createElement("a"), p = document.createElement("span"), paper = document.createElement("span"), img = new Image(), t = document.createElement("span"),
+          b = document.createElement("b"), f = document.createElement("small");
+      a.className = "sheet"; a.href = d.img; a.setAttribute("data-cursor", "View"); a.draggable = false;
+      a.setAttribute("data-title", d.t); a.setAttribute("data-sub", (d.from ? d.from + " · fan art, " : "") + "ink on paper");
+      p.className = "sheet__p"; p.style.setProperty("--sd", (4.2 + (i * 1.37) % 2.4).toFixed(2) + "s"); p.style.setProperty("--sl", (-(i * 1.9) % 5).toFixed(2) + "s");
+      paper.className = "sheet__i"; paper.style.setProperty("--ink", (.35 + Math.min(i, 6) * .16).toFixed(2) + "s");
+      img.width = 640; img.height = 800; img.loading = "lazy"; img.decoding = "async"; img.alt = "Ink drawing of " + d.t + (d.from ? " from " + d.from : ""); img.src = d.small || d.img; img.draggable = false;
+      t.className = "sheet__t"; b.textContent = d.t; t.appendChild(b); if (d.from) { f.textContent = d.from; t.appendChild(f); }
+      paper.appendChild(img); p.appendChild(paper); a.appendChild(p); a.appendChild(t); row.appendChild(a);
+      return a;
+    });
+    var twins = noMotion ? [] : sheets.map(function(a){
+      var c = a.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; row.appendChild(c); return c;
+    });
+    var swing = sheets.map(function(a, i){ return { el:[a].concat(twins[i] || []), a:0, v:0, k:.85 + (i * .37) % .3 }; });
+    document.getElementById("artCount").textContent = ART.length;
+    if (window.Lightbox) Lightbox.add(sheets, twins.length ? twins : null);
+
+    var btns = document.getElementById("artBtns"), pauseBtn = document.getElementById("artPause"), arrows = [btns.firstElementChild, btns.lastElementChild];
+    var loop = false, setW = 0, pos = 0, was = 0, speed = 0, todo = 0, waitTo = 0, paused = false, touching = false, seen = !hasIO, raf = 0, last = 0;
+    function measure(){
+      twins.forEach(function(t){ t.hidden = false; });
+      setW = twins.length ? twins[0].offsetLeft - sheets[0].offsetLeft : 0;
+      loop = setW >= row.clientWidth;                   /* a few drawings that all fit don't need to move */
+      twins.forEach(function(t){ t.hidden = !loop; });
+      btns.style.visibility = loop || row.scrollWidth - row.clientWidth > 4 ? "" : "hidden";
+      pauseBtn.hidden = !loop;
+      wake();
+    }
+    function hold(ms){ waitTo = Math.max(waitTo, performance.now() + ms); }
+    function wake(){ if (!raf && seen && !noMotion) { last = 0; raf = requestAnimationFrame(frame); } }
+    function frame(now){
+      raf = 0;
+      var dt = last ? Math.min(now - last, 50) : 16, cur = row.scrollLeft; last = now;
+      if (Math.abs(cur - pos) > 1.5) pos = cur;         /* a hand moved it */
+      if (loop) {
+        var stop = paused || touching || now < waitTo || !!document.querySelector("dialog[open]");
+        speed += ((stop ? 0 : PACE) - speed) * (1 - Math.exp(-dt / 300));
+        var jump = Math.abs(todo) < .5 ? todo : todo * (1 - Math.exp(-dt / 190));
+        todo -= jump; pos += speed * dt / 1000 + jump;
+        if (!touching) {
+          if (pos >= setW + 40) { pos -= setW; was -= setW; }
+          else if (pos < 0) { pos += setW; was += setW; }
+        }
+        if (Math.abs(pos - cur) > .01) row.scrollLeft = pos;
+      }
+      var push = Math.max(-46, Math.min(46, pos - was)); was = pos;
+      swing.forEach(function(s){
+        s.v += push * .019 * s.k - s.a * .034 * s.k; s.v *= .95; s.a = Math.max(-6, Math.min(6, s.a + s.v));
+        var v = s.a.toFixed(2) + "deg";
+        if (s.t !== v) { s.t = v; s.el.forEach(function(el){ el.style.setProperty("--a", v); }); }
+      });
+      if (seen) raf = requestAnimationFrame(frame);
+    }
+
+    arrows.forEach(function(b, i){
+      b.addEventListener("click", function(){
+        var d = (i ? 1 : -1) * Math.min(row.clientWidth * .7, 720);
+        if (loop) { todo += d; hold(1600); } else row.scrollBy({ left:d, behavior:noMotion ? "auto" : "smooth" });
+      });
+    });
+    pauseBtn.addEventListener("click", function(){
+      paused = !paused; pauseBtn.setAttribute("aria-pressed", String(paused));
+    });
+    /* a mouse that is really moving over a drawing holds the line; one that is only resting there does not */
+    row.addEventListener("pointermove", function(e){ if (e.pointerType === "mouse" && (e.movementX || e.movementY) && e.target.closest(".sheet")) hold(3000); });
+    row.addEventListener("pointerover", function(e){
+      var s = e.pointerType === "mouse" && e.target.closest(".sheet"), i = s ? Math.max(sheets.indexOf(s), twins.indexOf(s)) : -1;
+      if (i >= 0 && !s.contains(e.relatedTarget)) swing[i].v += Math.max(-.7, Math.min(.7, (e.movementX || 0) * .05));
+    });
+    row.addEventListener("wheel", function(e){ if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) hold(1200); }, { passive:true });
+    row.addEventListener("touchstart", function(){ touching = true; }, { passive:true });
+    ["touchend", "touchcancel"].forEach(function(t){ row.addEventListener(t, function(e){ touching = e.touches.length > 0; hold(1600); }, { passive:true }); });
+    row.addEventListener("focusin", function(e){ if (e.target.matches(":focus-visible")) hold(9000); });
+    row.addEventListener("keydown", function(){ hold(9000); });
+
+    measure();
+    window.addEventListener("resize", measure); window.addEventListener("load", measure);
+    if (noMotion) return;
+    if (hasIO) {
+      new IntersectionObserver(function(l){ seen = l[l.length - 1].isIntersecting; wake(); }, { threshold:0 }).observe(row);
+      /* once the ink has dried, drop the mask that drew it */
+      var ink = new IntersectionObserver(function(l){ if (l[l.length - 1].isIntersecting) { ink.disconnect(); setTimeout(function(){ box.classList.add("is-inked"); }, 4200); } }, { rootMargin:"0px 0px -8% 0px" });
+      ink.observe(box);
+    }
+    wake();
   })();
 
   /* ═══ The buying cycle: the little ship sails from stop to stop ═══ */
@@ -1510,8 +2160,8 @@ main{position:relative}
       ".intro__main > *", ".pass", ".route__head", ".route", ".route__cap",
       ".sec__head", ".sec__rule", ".prof .bullets > li", ".labwrap",
       ".entry", ".card", ".legend", ".ctag", ".tools",
-      ".split .label", ".edu__row", ".split .mono", ".stamp",
-      ".after__intro > p", ".box", ".rfq", ".colophon"
+      ".split .label", ".edu__row", ".split .mono", ".split .stamp", ".cert", ".certs__head",
+      ".after__intro > p", ".box", ".rfq"
     ];
     var pieces = Array.prototype.slice.call(document.querySelectorAll("main " + RV.join(", main ")));
     if (noMotion || !hasIO) return;
@@ -1557,7 +2207,8 @@ main{position:relative}
     var nav = document.getElementById("nav"), ind = document.getElementById("navInd");
     if (!nav) return;
     var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
-    var watched = [document.getElementById("hero")].concat(links.map(function(a){ return document.querySelector(a.getAttribute("href")); }))
+    /* the hero and the summary have no menu entry: reaching them clears the highlight. The big name counts as Contact. */
+    var sign = document.querySelector("[data-sign]"), watched = [document.getElementById("hero"), document.querySelector(".intro"), sign].concat(links.map(function(a){ return document.querySelector(a.getAttribute("href")); }))
       .filter(function(s, i, all){ return s && all.indexOf(s) === i; });
     var current = null;
     function place(){
@@ -1582,7 +2233,7 @@ main{position:relative}
     }
     if (hasIO) {
       var spy = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id); });
+        entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target === sign ? "contact" : e.target.id); });
       }, { rootMargin:"-30% 0px -62% 0px", threshold:0 });
       watched.forEach(function(s){ spy.observe(s); });
     }

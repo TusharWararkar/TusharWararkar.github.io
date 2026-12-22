@@ -48,7 +48,7 @@
   /* the scene, by day */
   --sky-top:#86C7EF; --sky-mid:#C4E5F9; --sky-low:#EAF6FD;
   --sea-1:#3A8CC4; --sea-2:#1A5D93; --wave:rgba(255,255,255,.55);
-  --far:#9DB6CB; --far-2:#BCCFDF;
+  --far:#9DB6CB; --far-2:#BCCFDF; --citywin:rgba(255,255,255,.3);
   --quay:#AEB9C5; --quay-2:#8D9AA8; --quay-top:#D3DBE3; --lane:#FFFFFF;
   --crane:#F2B705; --crane-2:#D29A00; --crane-3:#8C6600;
   --hull:#173A5E; --boot:#C81E32; --white:#F4F7FA; --win:#5E7C99; --glass:#CFE7F6;
@@ -83,7 +83,7 @@
     --haz-1:#C99A12; --haz-2:#0B1118;
     --sky-top:#030A14; --sky-mid:#0A1E35; --sky-low:#173A5C;
     --sea-1:#0E2D49; --sea-2:#05182A; --wave:rgba(150,190,235,.22);
-    --far:#12273B; --far-2:#0E2033;
+    --far:#12273B; --far-2:#0E2033; --citywin:rgba(255,205,112,.62);
     --quay:#1A2735; --quay-2:#121D2A; --quay-top:#243444; --lane:#46596D;
     --crane:#B48A12; --crane-2:#8A6709; --crane-3:#5A4406;
     --hull:#1D3954; --boot:#8C1A28; --white:#A9B6C3; --win:#FFD27A; --glass:#FFE6AA;
@@ -111,7 +111,7 @@
   --haz-1:#C99A12; --haz-2:#0B1118;
   --sky-top:#030A14; --sky-mid:#0A1E35; --sky-low:#173A5C;
   --sea-1:#0E2D49; --sea-2:#05182A; --wave:rgba(150,190,235,.22);
-  --far:#12273B; --far-2:#0E2033;
+  --far:#12273B; --far-2:#0E2033; --citywin:rgba(255,205,112,.62);
   --quay:#1A2735; --quay-2:#121D2A; --quay-top:#243444; --lane:#46596D;
   --crane:#B48A12; --crane-2:#8A6709; --crane-3:#5A4406;
   --hull:#1D3954; --boot:#8C1A28; --white:#A9B6C3; --win:#FFD27A; --glass:#FFE6AA;
@@ -196,6 +196,23 @@ img{max-width:100%}
 .go span{transition:translate .35s var(--ease-out)}
 .go:hover span{translate:4px 0}
 
+/* ── the logo: TW, cut through the middle by a ship's hull that carries the name ── */
+.twlogo{display:block;flex:none;width:auto;overflow:visible}
+.twlogo__t,.twlogo__b{fill:var(--ink);transition:transform .6s var(--ease-out),fill .6s ease}
+.twlogo__red{fill:var(--red);transition:fill .6s ease}
+.twlogo__name{fill:none;stroke:var(--on-red);stroke-width:2.8;transition:stroke .6s ease}
+.twlogo__hull{transform-box:fill-box;transform-origin:50% 60%}
+a:hover > .twlogo .twlogo__t{transform:translateY(-4px)}
+a:hover > .twlogo .twlogo__b{transform:translateY(4px)}
+a:hover > .twlogo .twlogo__hull{animation:logo-bob 1.5s ease-in-out infinite}
+@keyframes logo-bob{25%{transform:rotate(-1.6deg) translateY(-1px)}75%{transform:rotate(1.6deg) translateY(1px)}}
+.js-motion .twlogo__t{animation:logo-t 1s var(--ease-out) .1s backwards}
+.js-motion .twlogo__b{animation:logo-b 1s var(--ease-out) .1s backwards}
+.js-motion .twlogo__hull{animation:logo-sail 1.4s var(--ease-out) .45s backwards}
+@keyframes logo-t{from{opacity:0;transform:translateY(-22px)}}
+@keyframes logo-b{from{opacity:0;transform:translateY(22px)}}
+@keyframes logo-sail{from{opacity:0;transform:translateX(-90px)}}
+
 /* ── the top bar of the sub-pages (Reading Room, Workshop) ── */
 .bar{
   position:sticky;top:0;z-index:30;border-bottom:1px solid var(--rule);
@@ -204,11 +221,7 @@ img{max-width:100%}
 }
 .bar__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:3.6rem}
 .back{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
-.back__box{
-  display:grid;place-items:center;width:2.5rem;height:1.5rem;border-radius:3px;flex:none;
-  background:var(--red);color:#fff;font-family:var(--f-stencil);font-size:.88rem;letter-spacing:.08em;
-  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1.5px,transparent 1.5px 5px);
-}
+.back .twlogo{height:2.45rem}
 .back__txt{display:flex;flex-direction:column;line-height:1.1}
 .back__txt small{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.08em;color:var(--ink-3);transition:color .2s ease}
 .back__txt b{font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase}
