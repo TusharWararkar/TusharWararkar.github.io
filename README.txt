@@ -55,8 +55,10 @@ projects/kyc/           Know Your Chemical, served live from the portfolio
 projects/money-meter/   Money meter, served live from the portfolio, with its
                         Android app (MoneyMeter.apk, 107 KB). Copied from
                         "MT V2/money-meter-app"; copy again after changing the app.
-Spendly APK             54 MB, too big for the site itself: kept as a GitHub
-                        Release (tag spendly-v1.0.0), linked from workshop.html
+Spendly APK             54 MB, too big for the site itself: belongs in a GitHub
+                        Release (tag spendly-v1.0.0). Not uploaded yet, so its
+                        download button is hidden in workshop.html; the note
+                        there says how to bring it back.
 Tushar_Wararkar_Resume.pdf
                         the résumé, next to index.html (keep this exact name)
 
