@@ -12,10 +12,10 @@ A drawing           1. put the picture in assets/art/
                     It then hangs in the Sketchbook, moves with the others and
                     opens in the pop-up viewer.
 A book              add it at the bottom of data/books.js
-A certificate       put the picture in assets/certificates/, then in index.html
-                    find "certs" and copy one <a class="cert"> block. Change the
-                    link, the picture and the text; it joins the pop-up viewer
-                    by itself.
+A certificate       put the picture (name.webp) and a small copy 560 pixels wide
+                    (name-s.webp) in assets/certificates/, then in index.html
+                    find "To add a certificate" and copy one <li>. Only the
+                    name shows; the dock and the viewer pick up the rest.
 A project           copy one <article class="build"> block in workshop.html
 
 WHAT MOVES ON THE HOME PAGE
@@ -36,6 +36,8 @@ assets/harbour.css      colours, type and the shared pieces, day and night
 assets/effects.css/.js  the round cursor, the rippling background and the styles
                         of the pop-up viewer and the big name; on every page
 assets/lightbox.js      the pop-up viewer (drawings and certificates)
+assets/dock.js          the certificate names and the crane that brings each
+                        certificate in
 assets/theme-switch.css/.js
                         the sun/moon theme switch, on every page
 assets/auto-scroll.js   moves the subject chips in the Reading Room, and tells

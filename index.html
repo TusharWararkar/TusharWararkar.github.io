@@ -519,66 +519,85 @@ main{position:relative}
 .tools{margin-top:2.2rem}
 .tools .legend{gap:.35rem}
 
-/* ── 05 Education: records and stamps ── */
-.split{display:grid;gap:2.6rem}
-@media (min-width:960px){.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+/* ── 05 Education: records, and the certificate dock (assets/dock.js) ── */
+@media (min-width:860px){.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem}}
 .edu__row{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px dashed var(--rule-strong)}
 .edu__row:first-child{border-top:1px dashed var(--rule-strong)}
+@media (min-width:860px){.edu__row{border-top:1px dashed var(--rule-strong)}}
 .edu__deg{display:block;font-family:var(--f-display);font-weight:700;font-size:1.3rem;letter-spacing:.02em;text-transform:uppercase;line-height:1.1}
 .edu__where{display:block;color:var(--ink-3);font-size:.92rem;margin-top:.25rem}
 .edu__score{display:block;font-family:var(--f-mono);font-size:.78rem;font-weight:500;color:var(--red);text-align:right;white-space:nowrap}
 .edu__year{display:block;font-family:var(--f-mono);font-size:.68rem;color:var(--ink-3);text-align:right;white-space:nowrap}
-.stamps{display:flex;flex-wrap:wrap;gap:1.1rem .9rem;padding-top:.3rem}
-.stamp{
-  --sc:var(--teal);display:inline-flex;flex-direction:column;gap:.12rem;padding:.6rem .85rem;border-radius:6px;
-  color:var(--sc);background:var(--surface);border:2px solid var(--sc);
-  box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--sc);
-  transform:rotate(var(--r,-1.5deg));transition:transform .5s var(--ease-out);
-}
-.stamp:hover{transform:rotate(0) scale(1.03)}
-.stamp:nth-child(2n){--sc:var(--red);--r:1.4deg}
-.stamp:nth-child(3n){--r:-.6deg}
-.stamp small{font-family:var(--f-mono);font-size:.58rem;font-weight:500;letter-spacing:.17em;text-transform:uppercase}
-.stamp b{font-family:var(--f-display);font-size:1.08rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}
 
-/* the certificates themselves: papers that tilt under the pointer and pop up (assets/lightbox.js) */
-.cert{--sc:var(--teal);position:relative;display:block;text-decoration:none;color:var(--ink);perspective:900px}
-.cert:nth-child(2n){--sc:var(--red)}
-.cert__paper{
-  position:relative;display:block;overflow:hidden;border-radius:5px;background:#fff;border:1px solid var(--rule);box-shadow:var(--shadow);
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--rz,0px));transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out);
+/* the names: the only thing on the page until one is pointed at */
+.certs__head{margin:clamp(2.2rem,5vw,3rem) 0 1.1rem}
+.manifest{display:grid;gap:clamp(1.3rem,3.4vw,3rem)}
+@media (min-width:640px){.manifest.has-dock{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:start}}
+@media (min-width:960px){.manifest.has-dock{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}}
+.mani{list-style:none;margin:0;padding:0;border-top:1px dashed var(--rule-strong)}
+.mani li{--cc:var(--c1);border-bottom:1px dashed var(--rule-strong)}
+.mani li:nth-child(5n+2){--cc:var(--c2)}.mani li:nth-child(5n+3){--cc:var(--c3)}.mani li:nth-child(5n+4){--cc:var(--c4)}.mani li:nth-child(5n){--cc:var(--c5)}
+.mani__a{
+  position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.9rem;min-height:3.4rem;padding:.55rem .3rem;
+  color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:padding .45s var(--ease-out),color .25s ease;
 }
-.cert__paper img{display:block;width:100%;height:auto}
-.cert__paper::after{
-  content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s ease;
-  background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.7),rgba(255,255,255,0) 42%),linear-gradient(120deg,rgba(11,122,132,.1),rgba(200,30,50,.1));
+.mani__n{
+  display:grid;place-items:center;width:2.5rem;height:1.6rem;border-radius:2px;color:#fff;font-family:var(--f-stencil);font-size:.86rem;letter-spacing:.04em;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.18) 1px 2px,transparent 2px 6px),var(--cc);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.25);transition:translate .45s var(--ease-out);
 }
-.cert:hover .cert__paper,.cert:focus-visible .cert__paper{--rz:26px;box-shadow:0 34px 50px -26px rgba(6,18,32,.62)}
-.cert:hover .cert__paper::after{opacity:1}
-.cert .stamp{pointer-events:none;transition:transform .5s var(--ease-out)}
-.cert:hover .stamp{transform:rotate(0) translateY(-3px) scale(1.03)}
-.certs{display:grid;gap:1.6rem 1.1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (min-width:700px){.certs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1060px){.certs{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.certs .stamp{--sc:inherit;position:relative;z-index:1;display:flex;width:calc(100% - .7rem);min-height:4.6rem;justify-content:center;margin:-2.7rem auto 0;padding:.5rem .65rem}
-.certs .cert:nth-child(odd) .stamp{color:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--teal)}
-.certs .cert:nth-child(even) .stamp{--r:1.4deg;color:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--red)}
-.certs .stamp small{font-size:.54rem;letter-spacing:.1em}
-.certs .stamp b{font-size:1rem}
-.certs__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1.5rem;margin:clamp(2.2rem,5vw,3rem) 0 1.1rem}
-.cert--big{display:grid;gap:1.1rem;align-items:center}
-@media (min-width:560px){.cert--big{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.4rem}}
-.cert__t{display:block;font-family:var(--f-display);font-weight:800;font-size:clamp(1.5rem,2.6vw,1.9rem);line-height:1;letter-spacing:.01em;text-transform:uppercase}
-.cert__m{display:block;margin-top:.6rem;font-family:var(--f-mono);font-size:.74rem;line-height:1.6;color:var(--ink-3)}
-.cert__n{display:inline-block;margin-bottom:.7rem;padding:.16rem .5rem;border-radius:3px;background:var(--red);color:var(--on-red);font-family:var(--f-mono);font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
-.cert--big .go{margin-top:.9rem}
-.cert--big:hover .go span{translate:4px 0}
-:root[data-theme="dark"] .cert__paper img{filter:brightness(.86);transition:filter .4s ease}
-:root[data-theme="dark"] .cert:hover .cert__paper img{filter:none}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .cert__paper img{filter:brightness(.86);transition:filter .4s ease}
-  :root:not([data-theme="light"]) .cert:hover .cert__paper img{filter:none}
+.mani__t{font-family:var(--f-display);font-weight:700;font-size:clamp(1.12rem,2vw,1.32rem);line-height:1.12;letter-spacing:.02em;text-transform:uppercase}
+.mani__a>span:last-child{color:var(--red);font-weight:700;opacity:0;translate:-8px 0;transition:opacity .25s ease,translate .45s var(--ease-out)}
+@media (max-width:639px),(hover:none){.mani__a>span:last-child{opacity:.55;translate:0 0}}
+@media (max-width:639px){.mani__a.is-on>span:last-child{rotate:90deg}}
+.mani__a:hover,.mani__a.is-on{padding-left:.9rem;color:var(--red)}
+.mani__a:hover .mani__n,.mani__a.is-on .mani__n{translate:0 -3px}
+.mani__a:hover>span:last-child,.mani__a.is-on>span:last-child{opacity:1;translate:0 0}
+
+.dock{--cc:var(--c3);container-type:inline-size;overflow:hidden;border:1px solid var(--rule);border-radius:10px;background:var(--surface);box-shadow:var(--shadow)}
+@media (min-width:640px){.dock{position:sticky;top:calc(var(--top-h,5rem) + 1rem)}}
+@media (max-width:639px){.manifest>.dock{display:none}.mani .dock{margin:.2rem 0 1rem}}
+.dock__scene{position:relative;height:104cqw;overflow:hidden;background:linear-gradient(var(--sky-top),var(--sky-mid) 40%,var(--sky-low) 64%)}
+.is-open .dock__scene{cursor:pointer}
+.dock__bg{position:absolute;inset:0;width:100%;height:100%}
+.dock__beam{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none}
+.dock__box{position:absolute;left:17cqw;bottom:13.6cqw;width:66cqw;height:43cqw;perspective:190cqw;transition:transform .42s cubic-bezier(.33,0,.3,1)}
+.dock__rope{position:absolute;left:22%;bottom:100%;width:.6cqw;height:100cqw;background:var(--cable);opacity:0;transition:opacity .15s ease}
+.dock__rope--r{left:auto;right:22%}
+.is-hooked .dock__box .dock__rope,.dock__cert .dock__rope{opacity:1}
+.is-up .dock__box{transform:translateY(-92cqw);transition:transform .32s cubic-bezier(.6,0,.9,.5)}
+.dock__in{position:absolute;inset:0;border:1.6cqw solid var(--cc);border-radius:.6cqw;background:radial-gradient(90% 70% at 50% 100%,rgba(255,214,120,.42),transparent 70%),repeating-linear-gradient(90deg,#1c242d 0 1.6cqw,#131a21 1.6cqw 3.2cqw)}
+.dock__in::after{content:"";position:absolute;inset:-1.6cqw;border:1.6cqw solid rgba(0,0,0,.24);border-radius:.6cqw}
+.dock__door{
+  position:absolute;top:1.6cqw;bottom:1.6cqw;width:calc(50% - 1.6cqw);display:grid;place-items:center;color:#fff;
+  background:
+    linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) 26% 0/.7cqw 100% no-repeat,
+    linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) 76% 0/.7cqw 100% no-repeat,
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)) 26% 74%/5cqw 1.1cqw no-repeat,
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)) 76% 74%/5cqw 1.1cqw no-repeat,
+    repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 .7cqw,rgba(0,0,0,.15) .7cqw 1.3cqw,transparent 1.3cqw 3.4cqw),
+    var(--cc);
+  box-shadow:inset 0 0 0 .5cqw rgba(0,0,0,.28);transition:transform .32s cubic-bezier(.4,0,.6,1);
 }
+.dock__door{transform-style:preserve-3d}
+.dock__door--l{left:1.6cqw;transform-origin:0 50%}
+.dock__door--r{right:1.6cqw;transform-origin:100% 50%}
+.dock__door b{font-family:var(--f-stencil);font-weight:400;font-size:11cqw;line-height:1;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-shadow:0 .4cqw 0 rgba(0,0,0,.3)}
+.is-open .dock__door{transition:transform .55s var(--ease-out)}
+.is-open .dock__door--l{transform:rotateY(-116deg)}
+.is-open .dock__door--r{transform:rotateY(116deg)}
+.dock__cert{
+  position:absolute;left:8.5cqw;top:12.5cqw;width:83cqw;visibility:hidden;opacity:0;transform:translateY(29cqw) scale(.52);
+  transition:transform .22s cubic-bezier(.5,0,.9,.5),opacity .1s linear .12s,visibility 0s linear .22s;
+}
+.is-out .dock__cert{visibility:visible;opacity:1;transform:none;transition:transform .72s cubic-bezier(.2,.9,.25,1.04),opacity .12s linear,visibility 0s}
+.dock__cert .dock__rope{height:40cqw}
+.dock__paper{position:relative;display:block;transform-origin:50% -12cqw;border-radius:.7cqw;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(11,26,42,.14),0 5cqw 7cqw -4cqw rgba(6,18,32,.7)}
+.dock__paper img{display:block;width:100%;height:auto;max-height:66cqw;object-fit:contain}
+.dock__cap{display:grid;align-items:center;min-height:4.1rem;padding:.6rem 1rem;border-top:1px solid var(--rule);font-family:var(--f-mono);font-size:.72rem;line-height:1.55;color:var(--ink-2)}
+.dock__ship{animation:dock-bob 5s ease-in-out infinite}
+@keyframes dock-bob{50%{transform:translateY(2.5px) rotate(.5deg)}}
+.is-still *,.is-still *::after{transition:none!important;animation:none!important}
 
 /* ── 06 After hours: three containers ── */
 .after__intro{display:grid;gap:1rem;max-width:68ch;color:var(--ink-2);margin-bottom:clamp(1.6rem,4vw,2.4rem)}
@@ -1502,72 +1521,40 @@ main{position:relative}
   <!-- ── 05 EDUCATION ── -->
   <section class="sec wrap" id="education">
     <header class="sec__head"><span class="sec__no">05</span><div class="sec__titles"><span class="sec__kicker">Bay 05 · Certified</span><h2 class="sec__title">Education &amp; certification</h2></div><span class="sec__rule"></span></header>
-    <div class="split">
-      <div>
-        <p class="label" style="margin-bottom:.85rem">Academic record</p>
-        <div class="edu">
-          <div class="edu__row">
-            <div>
-              <span class="edu__deg">MBA, Logistics &amp; Supply Chain Management</span>
-              <span class="edu__where">MIT School of Distance Education · alongside full-time role</span>
-            </div>
-            <div><span class="edu__score">Pursuing</span><span class="edu__year">Aug 2025 – Aug 2027</span></div>
-          </div>
-          <div class="edu__row">
-            <div>
-              <span class="edu__deg">B.Tech, Chemical Engineering</span>
-              <span class="edu__where">MIT World Peace University, Pune</span>
-            </div>
-            <div><span class="edu__score">CGPA 8.12</span><span class="edu__year">Jun 2019 – Jun 2023</span></div>
-          </div>
+    <p class="label" style="margin-bottom:.85rem">Academic record</p>
+    <div class="edu">
+      <div class="edu__row">
+        <div>
+          <span class="edu__deg">MBA, Logistics &amp; Supply Chain Management</span>
+          <span class="edu__where">MIT School of Distance Education · alongside full-time role</span>
         </div>
-        <p class="mono" style="margin-top:.9rem;color:var(--ink-3);line-height:1.6">Relevant coursework: Computational Fluid Dynamics; Piping &amp; Instrumentation Diagrams (P&amp;ID).</p>
-        <p class="label" style="margin:1.7rem 0 .8rem">Also certified</p>
-        <div class="stamps"><span class="stamp"><small>Certificate · Apr 2026</small><b>Global Logistics &amp; Supply Chain Management</b></span></div>
+        <div><span class="edu__score">Pursuing</span><span class="edu__year">Aug 2025 – Aug 2027</span></div>
       </div>
-      <div>
-        <p class="label" style="margin-bottom:1rem">Specialization</p>
-        <a class="cert cert--big" href="assets/certificates/global-procurement-and-sourcing.webp" data-cursor="Open" data-title="Global Procurement and Sourcing" data-sub="Specialization, 7 courses · Rutgers University via Coursera · 27 September 2026" data-link="https://coursera.org/verify/specialization/M4APLVNXZMPK" data-link-text="Verify on Coursera">
-          <span class="cert__paper"><img src="assets/certificates/global-procurement-and-sourcing-s.webp" width="560" height="433" alt="Specialization certificate: Global Procurement and Sourcing, Rutgers University" loading="lazy" decoding="async"></span>
-          <span>
-            <span class="cert__n">7 courses</span>
-            <span class="cert__t">Global Procurement and Sourcing</span>
-            <span class="cert__m">Rutgers University, via Coursera<br>Completed September 2026</span>
-            <span class="go">See the certificate <span aria-hidden="true">→</span></span>
-          </span>
-        </a>
+      <div class="edu__row">
+        <div>
+          <span class="edu__deg">B.Tech, Chemical Engineering</span>
+          <span class="edu__where">MIT World Peace University, Pune</span>
+        </div>
+        <div><span class="edu__score">CGPA 8.12</span><span class="edu__year">Jun 2019 – Jun 2023</span></div>
       </div>
     </div>
+    <p class="mono" style="margin-top:.9rem;color:var(--ink-3);line-height:1.6">Relevant coursework: Computational Fluid Dynamics; Piping &amp; Instrumentation Diagrams (P&amp;ID).</p>
 
-    <div class="certs__head">
-      <p class="label">Course certificates</p>
-      <p class="mono" style="color:var(--ink-3)">Open one to see it full size.</p>
-    </div>
-    <div class="certs">
-        <a class="cert" href="assets/certificates/procurement-and-sourcing-introduction.webp" data-cursor="Open" data-title="Procurement &amp; Sourcing Introduction" data-sub="Rutgers University via Coursera · 25 May 2026" data-link="https://coursera.org/verify/634842KWRPQ7" data-link-text="Verify on Coursera">
-          <span class="cert__paper"><img src="assets/certificates/procurement-and-sourcing-introduction-s.webp" width="560" height="430" alt="Certificate: Procurement &amp; Sourcing Introduction, Rutgers University" loading="lazy" decoding="async"></span>
-          <span class="stamp"><small>May 2026</small><b>Procurement &amp; Sourcing Introduction</b></span>
-        </a>
-        <a class="cert" href="assets/certificates/procurement-basics.webp" data-cursor="Open" data-title="Procurement Basics" data-sub="Rutgers University via Coursera · 27 May 2026" data-link="https://coursera.org/verify/M9N5RJ6UEKVB" data-link-text="Verify on Coursera">
-          <span class="cert__paper"><img src="assets/certificates/procurement-basics-s.webp" width="560" height="430" alt="Certificate: Procurement Basics, Rutgers University" loading="lazy" decoding="async"></span>
-          <span class="stamp"><small>May 2026</small><b>Procurement Basics</b></span>
-        </a>
-        <a class="cert" href="assets/certificates/strategic-sourcing.webp" data-cursor="Open" data-title="Strategic Sourcing" data-sub="Rutgers University via Coursera · 31 May 2026" data-link="https://coursera.org/verify/5WKNL8LV62CH" data-link-text="Verify on Coursera">
-          <span class="cert__paper"><img src="assets/certificates/strategic-sourcing-s.webp" width="560" height="430" alt="Certificate: Strategic Sourcing, Rutgers University" loading="lazy" decoding="async"></span>
-          <span class="stamp"><small>May 2026</small><b>Strategic Sourcing</b></span>
-        </a>
-        <a class="cert" href="assets/certificates/supplier-management.webp" data-cursor="Open" data-title="Supplier Management" data-sub="Rutgers University via Coursera · 25 July 2026" data-link="https://coursera.org/verify/69HD7DBQSUGI" data-link-text="Verify on Coursera">
-          <span class="cert__paper"><img src="assets/certificates/supplier-management-s.webp" width="560" height="430" alt="Certificate: Supplier Management, Rutgers University" loading="lazy" decoding="async"></span>
-          <span class="stamp"><small>Jul 2026</small><b>Supplier Management</b></span>
-        </a>
-        <a class="cert" href="assets/certificates/supply-market-analysis.webp" data-cursor="Open" data-title="Supply Market Analysis" data-sub="Rutgers University via Coursera · 16 August 2026" data-link="https://coursera.org/verify/YZ5TKSSNMEDG" data-link-text="Verify on Coursera">
-          <span class="cert__paper"><img src="assets/certificates/supply-market-analysis-s.webp" width="560" height="430" alt="Certificate: Supply Market Analysis, Rutgers University" loading="lazy" decoding="async"></span>
-          <span class="stamp"><small>Aug 2026</small><b>Supply Market Analysis</b></span>
-        </a>
-        <a class="cert" href="assets/certificates/procurement-negotiation.webp" data-cursor="Open" data-title="Procurement Negotiation" data-sub="Rutgers University via Coursera · 27 September 2026" data-link="https://coursera.org/verify/75JYR8WIT3SG" data-link-text="Verify on Coursera">
-          <span class="cert__paper"><img src="assets/certificates/procurement-negotiation-s.webp" width="560" height="430" alt="Certificate: Procurement Negotiation, Rutgers University" loading="lazy" decoding="async"></span>
-          <span class="stamp"><small>Sep 2026</small><b>Procurement Negotiation</b></span>
-        </a>
+    <!-- To add a certificate: copy one <li> and change the link, the small picture, its size and the words.
+         Only the names show; assets/dock.js brings the certificate in when a name is pointed at. -->
+    <p class="label certs__head">Certificates</p>
+    <div class="manifest" id="manifest">
+      <ol class="mani">
+        <li><a class="mani__a" href="assets/certificates/global-procurement-and-sourcing.webp" data-small="assets/certificates/global-procurement-and-sourcing-s.webp" data-w="560" data-h="433" data-title="Global Procurement and Sourcing" data-sub="Specialization, 7 courses · Rutgers University via Coursera · 27 September 2026" data-link="https://coursera.org/verify/specialization/M4APLVNXZMPK" data-link-text="Verify on Coursera"><span class="mani__n" aria-hidden="true">01</span><span class="mani__t">Global Procurement and Sourcing</span><span aria-hidden="true">→</span></a></li>
+        <li><a class="mani__a" href="assets/certificates/procurement-and-sourcing-introduction.webp" data-small="assets/certificates/procurement-and-sourcing-introduction-s.webp" data-w="560" data-h="430" data-title="Procurement &amp; Sourcing Introduction" data-sub="Rutgers University via Coursera · 25 May 2026" data-link="https://coursera.org/verify/634842KWRPQ7" data-link-text="Verify on Coursera"><span class="mani__n" aria-hidden="true">02</span><span class="mani__t">Procurement &amp; Sourcing Introduction</span><span aria-hidden="true">→</span></a></li>
+        <li><a class="mani__a" href="assets/certificates/procurement-basics.webp" data-small="assets/certificates/procurement-basics-s.webp" data-w="560" data-h="430" data-title="Procurement Basics" data-sub="Rutgers University via Coursera · 27 May 2026" data-link="https://coursera.org/verify/M9N5RJ6UEKVB" data-link-text="Verify on Coursera"><span class="mani__n" aria-hidden="true">03</span><span class="mani__t">Procurement Basics</span><span aria-hidden="true">→</span></a></li>
+        <li><a class="mani__a" href="assets/certificates/strategic-sourcing.webp" data-small="assets/certificates/strategic-sourcing-s.webp" data-w="560" data-h="430" data-title="Strategic Sourcing" data-sub="Rutgers University via Coursera · 31 May 2026" data-link="https://coursera.org/verify/5WKNL8LV62CH" data-link-text="Verify on Coursera"><span class="mani__n" aria-hidden="true">04</span><span class="mani__t">Strategic Sourcing</span><span aria-hidden="true">→</span></a></li>
+        <li><a class="mani__a" href="assets/certificates/supplier-management.webp" data-small="assets/certificates/supplier-management-s.webp" data-w="560" data-h="430" data-title="Supplier Management" data-sub="Rutgers University via Coursera · 25 July 2026" data-link="https://coursera.org/verify/69HD7DBQSUGI" data-link-text="Verify on Coursera"><span class="mani__n" aria-hidden="true">05</span><span class="mani__t">Supplier Management</span><span aria-hidden="true">→</span></a></li>
+        <li><a class="mani__a" href="assets/certificates/supply-market-analysis.webp" data-small="assets/certificates/supply-market-analysis-s.webp" data-w="560" data-h="430" data-title="Supply Market Analysis" data-sub="Rutgers University via Coursera · 16 August 2026" data-link="https://coursera.org/verify/YZ5TKSSNMEDG" data-link-text="Verify on Coursera"><span class="mani__n" aria-hidden="true">06</span><span class="mani__t">Supply Market Analysis</span><span aria-hidden="true">→</span></a></li>
+        <li><a class="mani__a" href="assets/certificates/procurement-negotiation.webp" data-small="assets/certificates/procurement-negotiation-s.webp" data-w="560" data-h="430" data-title="Procurement Negotiation" data-sub="Rutgers University via Coursera · 27 September 2026" data-link="https://coursera.org/verify/75JYR8WIT3SG" data-link-text="Verify on Coursera"><span class="mani__n" aria-hidden="true">07</span><span class="mani__t">Procurement Negotiation</span><span aria-hidden="true">→</span></a></li>
+        <li><a class="mani__a" href="assets/certificates/global-logistics-and-supply-chain-management.webp" data-small="assets/certificates/global-logistics-and-supply-chain-management-s.webp" data-w="560" data-h="396" data-title="Global Logistics &amp; Supply Chain Management" data-sub="One-day workshop · MIT School of Distance Education · 18 April 2026"><span class="mani__n" aria-hidden="true">08</span><span class="mani__t">Global Logistics &amp; Supply Chain Management</span><span aria-hidden="true">→</span></a></li>
+        <li><a class="mani__a" href="assets/certificates/become-a-data-analyst.webp" data-small="assets/certificates/become-a-data-analyst-s.webp" data-w="560" data-h="416" data-title="Become a Data Analyst: Excel, SQL &amp; Tableau" data-sub="26 hours · Start-Tech Academy via Udemy · 8 June 2023" data-link="https://ude.my/UC-1e3b55d7-0f5d-4d05-bbe6-6aebf1291107" data-link-text="Verify on Udemy"><span class="mani__n" aria-hidden="true">09</span><span class="mani__t">Become a Data Analyst: Excel, SQL &amp; Tableau</span><span aria-hidden="true">→</span></a></li>
+      </ol>
     </div>
   </section>
 
@@ -1686,6 +1673,7 @@ main{position:relative}
 <script src="assets/lab.js"></script>
 <script src="assets/sign.js"></script>
 <script src="assets/lightbox.js"></script>
+<script src="assets/dock.js"></script>
 <script src="data/books.js"></script>
 <script src="data/art.js"></script>
 <script>
@@ -1965,24 +1953,6 @@ main{position:relative}
     if (n && BOOKS.length) n.textContent = BOOKS.length;
   })();
 
-  /* ═══ The certificates: papers that tilt under the pointer, and pop up ═══ */
-  (function(){
-    var certs = document.querySelectorAll(".cert");
-    if (window.Lightbox) Lightbox.add(certs);
-    if (noMotion) return;
-    Array.prototype.forEach.call(certs, function(a){
-      var paper = a.querySelector(".cert__paper");
-      a.addEventListener("pointermove", function(e){
-        if (e.pointerType !== "mouse") return;
-        var r = paper.getBoundingClientRect(), u = c01((e.clientX - r.left) / r.width), v = c01((e.clientY - r.top) / r.height);
-        paper.style.setProperty("--ry", ((u - .5) * 16).toFixed(1) + "deg"); paper.style.setProperty("--rx", ((.5 - v) * 13).toFixed(1) + "deg");
-        paper.style.setProperty("--gx", (u * 100).toFixed(0) + "%"); paper.style.setProperty("--gy", (v * 100).toFixed(0) + "%");
-      });
-      a.addEventListener("pointerleave", function(){ paper.style.removeProperty("--rx"); paper.style.removeProperty("--ry"); });
-    });
-    function c01(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
-  })();
-
   /* ═══ The Sketchbook: drawings from data/art.js, pegged to a line ═══
      The line keeps moving on its own, round and round: a second copy of the
      drawings follows the first, and the row slips back one set unnoticed.
@@ -2160,7 +2130,7 @@ main{position:relative}
       ".intro__main > *", ".pass", ".route__head", ".route", ".route__cap",
       ".sec__head", ".sec__rule", ".prof .bullets > li", ".labwrap",
       ".entry", ".card", ".legend", ".ctag", ".tools",
-      ".split .label", ".edu__row", ".split .mono", ".split .stamp", ".cert", ".certs__head",
+      "#education .label", ".edu__row", "#education .mono", ".mani > li", ".manifest > .dock",
       ".after__intro > p", ".box", ".rfq"
     ];
     var pieces = Array.prototype.slice.call(document.querySelectorAll("main " + RV.join(", main ")));

@@ -16,6 +16,10 @@
    `twins` (optional) are second copies of the same links, in the same
    order, for rows that loop. They open the original's picture.
 
+   Links without an <img> (the certificate names) carry data-small, data-w
+   and data-h instead. `links.pic(i)` may return the picture to grow out
+   of, or null when none is on show (see assets/dock.js).
+
    Without JavaScript the link simply opens the picture.
    ═══════════════════════════════════════════════════════════════════ */
 window.Lightbox = (function () {
@@ -60,6 +64,7 @@ window.Lightbox = (function () {
   /* the small picture on the page; of two copies, the one nearer the middle of the screen */
   function copies(i) { return [set[i]].concat(set.twins ? [set.twins[i]] : []); }
   function thumb(i) {
+    if (set.pic) return set.pic(i);
     return copies(i).map(function (a) { var m = a.querySelector("img"), r = m.getBoundingClientRect(); return { m:m, d:Math.abs(r.left + r.width / 2 - window.innerWidth / 2) }; })
       .sort(function (a, b) { return a.d - b.d; })[0].m;
   }
@@ -67,14 +72,14 @@ window.Lightbox = (function () {
 
   /* size the picture ourselves, so it doesn't jump when the big file replaces the small one */
   function fit() {
-    var t = thumb(at), w = t.naturalWidth || +t.getAttribute("width") || 4, h = t.naturalHeight || +t.getAttribute("height") || 5;
+    var a = set[at], t = set.pic ? null : thumb(at), w = +a.getAttribute("data-w") || t && (t.naturalWidth || +t.getAttribute("width")) || 4, h = +a.getAttribute("data-h") || t && (t.naturalHeight || +t.getAttribute("height")) || 5;
     var k = Math.min(stage.clientWidth / w, stage.clientHeight / h, 1500 / Math.max(w, h));
     img.style.width = Math.round(w * k) + "px"; img.style.height = Math.round(h * k) + "px";
   }
   function fill(i) {
     at = i;
     var a = set[i], t = thumb(i), mine = ++token, big = new Image();
-    img.src = t.currentSrc || t.src; img.alt = t.alt || a.getAttribute("data-title") || "";
+    img.src = a.getAttribute("data-small") || t.currentSrc || t.src; img.alt = t && t.alt || a.getAttribute("data-title") || "";
     big.src = a.href;
     (big.decode ? big.decode() : new Promise(function (ok, no) { big.onload = ok; big.onerror = no; }))
       .then(function () { if (mine === token) img.src = big.src; }, function () {});
@@ -89,11 +94,12 @@ window.Lightbox = (function () {
   }
   /* where the picture has to start from to look like it was the one on the page */
   function from(t) {
+    if (!t) return "translateY(40px) scale(.8)";
     var a = t.getBoundingClientRect(), b = img.getBoundingClientRect();
     if (!a.width || a.bottom < 0 || a.top > window.innerHeight || a.right < 0 || a.left > window.innerWidth) return "translateY(40px) scale(.8)";
     return "translate(" + (a.left + a.width / 2 - b.left - b.width / 2) + "px," + (a.top + a.height / 2 - b.top - b.height / 2) + "px) scale(" + a.width / b.width + ")";
   }
-  function hide(i, on) { if (set[i]) copies(i).forEach(function (a) { a.querySelector("img").style.visibility = on ? "hidden" : ""; }); }
+  function hide(i, on) { if (set.pic) { var p = set.pic(i); if (p) p.style.visibility = on ? "hidden" : ""; } else if (set[i]) copies(i).forEach(function (a) { a.querySelector("img").style.visibility = on ? "hidden" : ""; }); }
 
   function open(list, i) {
     if (!box) build();
@@ -114,9 +120,9 @@ window.Lightbox = (function () {
     if (calm) { box.close(); return; }
     busy = true; paper.style.transform = "";
     var t = thumb(at), i = at;
-    t.scrollIntoView({ block:"nearest", inline:"nearest", behavior:"instant" });
+    if (t) t.scrollIntoView({ block:"nearest", inline:"nearest", behavior:"instant" });
     box.classList.add("is-closing");
-    var back = img.animate([{ transform:getComputedStyle(img).transform }, { transform:from(t) }], { duration:300, easing:"cubic-bezier(.5,0,.2,1)", fill:"forwards" });
+    var back = img.animate([{ transform:getComputedStyle(img).transform }, { transform:from(t), opacity:t ? 1 : 0 }], { duration:300, easing:"cubic-bezier(.5,0,.2,1)", fill:"forwards" });
     setTimeout(function () { box.close(); box.classList.remove("is-closing"); back.cancel(); img.style.transform = ""; hide(i, false); busy = false; }, 290);
   }
   function go(d) {
@@ -165,7 +171,9 @@ window.Lightbox = (function () {
   }
 
   function add(links, twins) {
+    var pic = links.pic;
     links = Array.prototype.slice.call(links);
+    links.pic = pic;
     if (twins) links.twins = Array.prototype.slice.call(twins);
     links.concat(links.twins || []).forEach(function (a, i) {
       a.addEventListener("click", function (e) {
